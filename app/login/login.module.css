@@ -61,6 +61,7 @@
 }
 
 .mockNotice,
+.liveNotice,
 .codeNotice {
   display: grid;
   gap: 5px;
@@ -75,8 +76,15 @@
 }
 
 .mockNotice strong,
+.liveNotice strong,
 .codeNotice strong {
   font-size: 13px;
+}
+
+.liveNotice {
+  border-color: #d7e3f0;
+  background: #eef4fb;
+  color: #1f4e79;
 }
 
 .form {

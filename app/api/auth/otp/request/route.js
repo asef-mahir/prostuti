@@ -1,21 +1,79 @@
-import { getApplinkOtpAdapter } from "../../../../../lib/applink/index.js";
+import { getApplinkOtpAdapter, getAuthMode } from "../../../../../lib/applink/index.js";
+import { createOtpChallenge } from "../../../../../lib/applink/challenges.js";
+import { createOtpChallengeCookie } from "../../../../../lib/auth/otp-cookie.js";
 import { mockAuthIsAvailable, normalizePhoneE164, readJsonObject } from "../../../../../lib/auth/validation.js";
 
+const NO_STORE = { "Cache-Control": "no-store" };
+
+function requestFailure(result) {
+  if (result.statusCode === "E1343") {
+    return Response.json(
+      { error: "This number is not enabled for testing yet." },
+      { status: 403, headers: NO_STORE },
+    );
+  }
+
+  if (result.statusCode === "E1312" || result.statusCode === "E1856") {
+    return Response.json(
+      { error: "The phone number was rejected." },
+      { status: 400, headers: NO_STORE },
+    );
+  }
+
+  return Response.json(
+    { error: "OTP request is unavailable." },
+    { status: 503, headers: NO_STORE },
+  );
+}
+
 export async function POST(request) {
-  if (!mockAuthIsAvailable()) {
-    return Response.json({ error: "Mock OTP is available only in development." }, { status: 503 });
+  const mode = getAuthMode();
+
+  if (mode === "mock" && !mockAuthIsAvailable()) {
+    return Response.json(
+      { error: "Mock OTP is available only in development." },
+      { status: 503, headers: NO_STORE },
+    );
   }
 
   const body = await readJsonObject(request);
   const phoneE164 = normalizePhoneE164(body?.phoneE164);
   if (!phoneE164) {
-    return Response.json({ error: "Enter a phone number in E.164 format." }, { status: 400 });
+    return Response.json(
+      { error: "Enter a phone number in E.164 format." },
+      { status: 400, headers: NO_STORE },
+    );
   }
 
   try {
     const result = await getApplinkOtpAdapter().requestOtp({ phoneE164 });
-    if (!result.accepted) {
-      return Response.json({ error: "A phone number is required." }, { status: 400 });
+    if (!result.accepted) return requestFailure(result);
+
+    if (mode === "applink") {
+      const challenge = await createOtpChallenge({
+        phoneE164,
+        referenceNo: result.referenceNo,
+      });
+
+      if (challenge.limited) {
+        return Response.json(
+          { error: "Too many code requests. Try again later." },
+          { status: 429, headers: NO_STORE },
+        );
+      }
+
+      const headers = new Headers(NO_STORE);
+      headers.append("Set-Cookie", createOtpChallengeCookie(challenge.id));
+
+      return Response.json(
+        {
+          accepted: true,
+          mode: "applink",
+          delivery: "sms",
+          message: "OTP sent by SMS.",
+        },
+        { headers },
+      );
     }
 
     const response = {
@@ -29,8 +87,11 @@ export async function POST(request) {
       response.developmentCode = result.developmentCode;
     }
 
-    return Response.json(response, { headers: { "Cache-Control": "no-store" } });
+    return Response.json(response, { headers: NO_STORE });
   } catch {
-    return Response.json({ error: "OTP request is unavailable." }, { status: 503 });
+    return Response.json(
+      { error: "OTP request is unavailable." },
+      { status: 503, headers: NO_STORE },
+    );
   }
 }

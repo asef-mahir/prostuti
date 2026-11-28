@@ -5,8 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./login.module.css";
 
-export default function LoginClient() {
+export default function LoginClient({ mode = "mock" }) {
   const router = useRouter();
+  const isLive = mode === "applink";
   const [phoneE164, setPhoneE164] = useState("");
   const [code, setCode] = useState("");
   const [developmentCode, setDevelopmentCode] = useState("");
@@ -30,14 +31,24 @@ export default function LoginClient() {
       if (response.status === 400) {
         throw new Error("বাংলাদেশি মোবাইল নম্বরটি ১১ সংখ্যায় লিখুন, যেমন 019XXXXXXXX।");
       }
+      if (response.status === 403) {
+        throw new Error("এই নম্বরটি এখনো AppLink পরীক্ষার জন্য চালু হয়নি।");
+      }
+      if (response.status === 429) {
+        throw new Error("অনেকবার কোড চাওয়া হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
+      }
       if (response.status === 503) {
-        throw new Error("মক OTP শুধু স্থানীয় ডেভেলপমেন্টে কাজ করে। বাস্তব Applink OTP এখনো চালু হয়নি।");
+        throw new Error(
+          isLive
+            ? "OTP সেবা এখন উপলব্ধ নয়। একটু পরে আবার চেষ্টা করুন।"
+            : "মক OTP শুধু স্থানীয় ডেভেলপমেন্টে কাজ করে। বাস্তব AppLink OTP এখনো চালু হয়নি।",
+        );
       }
       if (!response.ok) {
         throw new Error("কোডের অনুরোধ করা যায়নি। আবার চেষ্টা করুন।");
       }
 
-      setDevelopmentCode(result.developmentCode ?? "");
+      setDevelopmentCode(isLive ? "" : (result.developmentCode ?? ""));
       setStep("code");
     } catch (requestError) {
       setError(requestError.message || "কোডের অনুরোধ করা যায়নি। আবার চেষ্টা করুন।");
@@ -60,10 +71,18 @@ export default function LoginClient() {
       const result = await response.json();
 
       if (response.status === 503) {
-        throw new Error("মক OTP শুধু স্থানীয় ডেভেলপমেন্টে কাজ করে। বাস্তব Applink OTP এখনো চালু হয়নি।");
+        throw new Error(
+          isLive
+            ? "OTP সেবা এখন উপলব্ধ নয়। একটু পরে আবার চেষ্টা করুন।"
+            : "মক OTP শুধু স্থানীয় ডেভেলপমেন্টে কাজ করে। বাস্তব AppLink OTP এখনো চালু হয়নি।",
+        );
       }
       if (response.status === 401) {
-        throw new Error("কোডটি সঠিক নয়। আবার চেষ্টা করুন।");
+        throw new Error(
+          isLive
+            ? "কোডটি সঠিক নয় বা মেয়াদ শেষ হয়েছে। নতুন কোড নিন।"
+            : "কোডটি সঠিক নয়। আবার চেষ্টা করুন।",
+        );
       }
       if (!response.ok || !result.authenticated) {
         throw new Error("সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
@@ -90,13 +109,22 @@ export default function LoginClient() {
         <p className={styles.intro}>
           {step === "phone"
             ? "আপনার ফোন নম্বর দিয়ে অনুশীলন শুরু করুন।"
-            : `${phoneE164} নম্বরের জন্য কোড দিন।`}
+            : isLive
+              ? `${phoneE164} নম্বরে কোড পাঠানো হয়েছে।`
+              : `${phoneE164} নম্বরের জন্য কোড দিন।`}
         </p>
 
-        <div className={styles.mockNotice} role="note">
-          <strong>ডেভেলপমেন্ট মক মোড</strong>
-          <span>এটি আসল Applink OTP নয়; কোনো SMS পাঠানো হয় না।</span>
-        </div>
+        {isLive ? (
+          <div className={styles.liveNotice} role="note">
+            <strong>AppLink OTP</strong>
+            <span>আপনার নম্বরে SMS-এ একটি কোড পাঠানো হবে।</span>
+          </div>
+        ) : (
+          <div className={styles.mockNotice} role="note">
+            <strong>ডেভেলপমেন্ট মক মোড</strong>
+            <span>এটি আসল AppLink OTP নয়; কোনো SMS পাঠানো হয় না।</span>
+          </div>
+        )}
 
         {step === "phone" ? (
           <form className={styles.form} onSubmit={requestOtp}>
@@ -113,7 +141,7 @@ export default function LoginClient() {
               required
             />
             <button className={styles.submitButton} type="submit" disabled={busy}>
-              {busy ? "অনুরোধ করা হচ্ছে…" : "মক কোড নিন"}
+              {busy ? "অনুরোধ করা হচ্ছে…" : isLive ? "কোড পাঠান" : "মক কোড নিন"}
             </button>
           </form>
         ) : (

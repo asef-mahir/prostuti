@@ -16,6 +16,18 @@ model User {
   attempts    QuizAttempt[]
 }
 
+model OtpChallenge {
+  id          String   @id @default(uuid())
+  phoneE164   String
+  referenceNo String
+  attempts    Int      @default(0)
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([phoneE164, createdAt])
+  @@index([expiresAt])
+}
+
 model Question {
   id                 String   @id @default(uuid())
   examTrack          String
