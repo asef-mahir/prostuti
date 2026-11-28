@@ -40,12 +40,13 @@ export async function POST(request) {
         startedAt: new Date(),
         status: "in_progress",
       },
-      select: { id: true },
+      select: { id: true, startedAt: true },
     });
 
     return Response.json(
       {
         attemptId: attempt.id,
+        startedAt: attempt.startedAt.toISOString(),
         questions: selectedQuestions.map(({ id, prompt, options }) => ({ id, prompt, options })),
       },
       { status: 201, headers: { "Cache-Control": "no-store" } },

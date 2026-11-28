@@ -22,7 +22,8 @@ test("signed sessions validate and expire", () => {
 test("tampered session tokens are rejected", () => {
   const token = createSessionToken("user-test-2");
   const [payload, signature] = token.split(".");
-  const tampered = `${payload}.${signature.slice(0, -1)}${signature.endsWith("a") ? "b" : "a"}`;
+  const firstSignatureCharacter = signature[0] === "A" ? "B" : "A";
+  const tampered = `${payload}.${firstSignatureCharacter}${signature.slice(1)}`;
 
   assert.equal(verifySessionToken(tampered), null);
 });

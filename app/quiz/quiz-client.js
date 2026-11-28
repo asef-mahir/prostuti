@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { QUESTION_TARGET_SECONDS, QUIZ_DURATION_SECONDS, QUIZ_SIZE } from "../../lib/quiz/rules.js";
+import {
+  getTimerAction,
+  QUESTION_TARGET_SECONDS,
+  QUIZ_DURATION_SECONDS,
+  QUIZ_SIZE,
+} from "../../lib/quiz/rules.js";
 import styles from "./quiz.module.css";
 
 const OPTION_LABELS = ["ক", "খ", "গ", "ঘ"];
@@ -26,20 +31,49 @@ export default function QuizClient() {
   const [questionDeadline, setQuestionDeadline] = useState(0);
   const [attemptDeadline, setAttemptDeadline] = useState(0);
   const [error, setError] = useState("");
+  const submitInFlight = useRef(false);
+  const autoSubmitPaused = useRef(false);
+  const handledTimerActions = useRef(new Set());
+  const submitAnswersRef = useRef(null);
 
   useEffect(() => {
     if (state !== "active" || !questionDeadline || !attemptDeadline) return undefined;
 
     const updateTimer = () => {
       const now = Date.now();
-      setQuestionSecondsLeft(Math.max(0, Math.ceil((questionDeadline - now) / 1000)));
-      setAttemptSecondsLeft(Math.max(0, Math.ceil((attemptDeadline - now) / 1000)));
+      const questionRemaining = Math.max(0, Math.ceil((questionDeadline - now) / 1000));
+      const attemptRemaining = Math.max(0, Math.ceil((attemptDeadline - now) / 1000));
+      setQuestionSecondsLeft(questionRemaining);
+      setAttemptSecondsLeft(attemptRemaining);
+
+      const action = getTimerAction({
+        questionSecondsLeft: questionRemaining,
+        attemptSecondsLeft: attemptRemaining,
+        questionIndex,
+        questionCount: questions.length,
+      });
+      if (action === "wait") return;
+
+      const actionKey = attemptRemaining === 0
+        ? `attempt:${attemptDeadline}`
+        : `question:${questionDeadline}`;
+      if (handledTimerActions.current.has(actionKey)) return;
+      handledTimerActions.current.add(actionKey);
+
+      if (action === "advance") {
+        setQuestionIndex((index) => Math.min(questions.length - 1, index + 1));
+        setQuestionDeadline(Date.now() + QUESTION_TARGET_SECONDS * 1000);
+        return;
+      }
+
+      if (autoSubmitPaused.current) return;
+      submitAnswersRef.current?.();
     };
     updateTimer();
     const timerId = window.setInterval(updateTimer, 250);
 
     return () => window.clearInterval(timerId);
-  }, [state, attemptId, questionDeadline, attemptDeadline]);
+  }, [state, attemptId, questionDeadline, attemptDeadline, questionIndex, questions.length]);
 
   function moveToQuestion(nextIndex) {
     setQuestionIndex(nextIndex);
@@ -68,11 +102,15 @@ export default function QuizClient() {
       setQuestionIndex(0);
       setAnswers({});
       setError("");
-      const startedAt = Date.now();
-      setQuestionDeadline(startedAt + QUESTION_TARGET_SECONDS * 1000);
+      submitInFlight.current = false;
+      autoSubmitPaused.current = false;
+      handledTimerActions.current.clear();
+      const parsedStartedAt = Date.parse(result.startedAt);
+      const startedAt = Number.isFinite(parsedStartedAt) ? parsedStartedAt : Date.now();
+      setQuestionDeadline(Date.now() + QUESTION_TARGET_SECONDS * 1000);
       setAttemptDeadline(startedAt + QUIZ_DURATION_SECONDS * 1000);
       setQuestionSecondsLeft(QUESTION_TARGET_SECONDS);
-      setAttemptSecondsLeft(QUIZ_DURATION_SECONDS);
+      setAttemptSecondsLeft(Math.max(0, Math.ceil((startedAt + QUIZ_DURATION_SECONDS * 1000 - Date.now()) / 1000)));
       setState("active");
     } catch (startError) {
       setError(startError.message || "কুইজ শুরু করা যায়নি। আবার চেষ্টা করুন।");
@@ -80,7 +118,9 @@ export default function QuizClient() {
     }
   }
 
-  async function submitAnswers() {
+  const submitAnswers = useCallback(async () => {
+    if (!attemptId || submitInFlight.current) return;
+    submitInFlight.current = true;
     setState("submitting");
     setError("");
 
@@ -114,6 +154,7 @@ export default function QuizClient() {
       }
       if (!response.ok) {
         setError(result.error || "উত্তর জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
+        autoSubmitPaused.current = true;
         setState(response.status === 410 ? "error" : "active");
         return;
       }
@@ -121,9 +162,16 @@ export default function QuizClient() {
       router.push(`/result/${encodeURIComponent(attemptId)}`);
     } catch (submitError) {
       setError(submitError.message || "উত্তর জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
+      autoSubmitPaused.current = true;
       setState("active");
+    } finally {
+      submitInFlight.current = false;
     }
-  }
+  }, [answers, attemptId, router]);
+
+  useEffect(() => {
+    submitAnswersRef.current = submitAnswers;
+  }, [submitAnswers]);
 
   const question = questions[questionIndex];
 
@@ -212,7 +260,7 @@ export default function QuizClient() {
             >
               ← আগের প্রশ্ন
             </button>
-            {questionIndex < questions.length - 1 ? (
+            {questionIndex < questions.length - 1 && !error ? (
               <button
                 className={styles.primaryButton}
                 type="button"
@@ -223,7 +271,7 @@ export default function QuizClient() {
               </button>
             ) : (
               <button className={styles.primaryButton} type="button" onClick={submitAnswers} disabled={state === "submitting"}>
-                {state === "submitting" ? "সার্ভারে জমা হচ্ছে…" : "উত্তর জমা দিন"}
+                {state === "submitting" ? "সার্ভারে জমা হচ্ছে…" : error ? "আবার জমা দিন" : "উত্তর জমা দিন"}
               </button>
             )}
           </div>

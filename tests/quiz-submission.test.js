@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { evaluateSubmittedAnswers } from "../lib/quiz/submission.js";
-import { QUIZ_DURATION_SECONDS, NETWORK_GRACE_SECONDS, isSubmissionExpired } from "../lib/quiz/rules.js";
+import {
+  getTimerAction,
+  QUIZ_DURATION_SECONDS,
+  NETWORK_GRACE_SECONDS,
+  isSubmissionExpired,
+} from "../lib/quiz/rules.js";
 
 function makeQuestions() {
   return Array.from({ length: 10 }, (_, index) => ({
@@ -87,4 +92,23 @@ test("submission deadline includes the documented network grace", () => {
 
   assert.equal(isSubmissionExpired(startedAt, new Date(graceDeadline)), false);
   assert.equal(isSubmissionExpired(startedAt, new Date(graceDeadline + 1)), true);
+});
+
+test("question timer advances unanswered questions and submits when the attempt timer ends", () => {
+  assert.equal(
+    getTimerAction({ questionSecondsLeft: 0, attemptSecondsLeft: 90, questionIndex: 2, questionCount: 10 }),
+    "advance",
+  );
+  assert.equal(
+    getTimerAction({ questionSecondsLeft: 8, attemptSecondsLeft: 0, questionIndex: 2, questionCount: 10 }),
+    "submit",
+  );
+  assert.equal(
+    getTimerAction({ questionSecondsLeft: 0, attemptSecondsLeft: 20, questionIndex: 9, questionCount: 10 }),
+    "submit",
+  );
+  assert.equal(
+    getTimerAction({ questionSecondsLeft: 10, attemptSecondsLeft: 120, questionIndex: 0, questionCount: 10 }),
+    "wait",
+  );
 });
