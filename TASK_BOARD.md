@@ -53,4 +53,4 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Submit before deadline
 
 ## Current blocker / next task
-Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. Next: Phase 3 requires confirmed Applink app approval, official OTP request/verify documentation, and usable credentials before any live adapter work. Keep mock OTP labelled and do not guess provider details.
+Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. The mock login accepts local Bangladeshi `01...` numbers and normalizes them server-side. Next: Phase 3 requires confirmed Applink app approval, official OTP request/verify documentation, and usable credentials before any live adapter work. Keep mock OTP labelled and do not guess provider details.

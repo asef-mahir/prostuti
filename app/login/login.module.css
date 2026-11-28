@@ -91,6 +91,13 @@
   font-weight: 700;
 }
 
+.inputHint {
+  margin-top: -5px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 .form input {
   width: 100%;
   min-height: 48px;

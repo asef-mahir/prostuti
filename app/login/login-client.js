@@ -88,18 +88,21 @@ export default function LoginClient() {
 
         {step === "phone" ? (
           <form className={styles.form} onSubmit={requestOtp}>
-            <label htmlFor="phone">ফোন নম্বর (আন্তর্জাতিক ফরম্যাট)</label>
+            <label htmlFor="phone">মোবাইল নম্বর</label>
             <input
               id="phone"
               name="phoneE164"
               type="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="+8801XXXXXXXXX"
+              placeholder="01XXXXXXXXX"
               value={phoneE164}
               onChange={(event) => setPhoneE164(event.target.value)}
               required
             />
+            <p className={styles.inputHint}>
+              যেমন 01712345678। আন্তর্জাতিক ফরম্যাটে পরিবর্তন সার্ভার করবে।
+            </p>
             <button className={styles.submitButton} type="submit" disabled={busy}>
               {busy ? "অনুরোধ করা হচ্ছে…" : "মক কোড নিন"}
             </button>
