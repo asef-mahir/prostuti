@@ -22,7 +22,17 @@ Requirements: Node.js 20.12 or newer and npm.
 1. Install dependencies with `npm install`.
 2. Copy `.env.example` to `.env` and replace the database URL placeholders using the Supabase dashboard. Keep `.env` private; never paste its values into chat or commit it.
 3. On a new/empty Supabase database, run `npm run db:migrate` to create the initial tables. Do not approve a reset prompt for a database that already contains data.
-4. Run `npm run db:check` to test a temporary database write and read. The check deletes its temporary row in the same transaction.
-5. Start the site with `npm run dev`, then open `http://localhost:3000`. Check `http://localhost:3000/api/health` for the health endpoint.
+4. Run `npm run db:seed` to add the 20 team-verified Bangla BCS questions. It is safe to rerun; it updates the same stable question IDs.
+5. Run `npm run db:check` to test a temporary database write and read. The check deletes its temporary row in the same transaction.
+6. Start the site with `npm run dev`, then open `http://localhost:3000`. Check `http://localhost:3000/api/health` for the health endpoint.
 
 The mock OTP adapter is development-only, uses code `123456`, and does not send an SMS. It is not a real Applink integration.
+
+The current development login uses a signed, stateless HTTP-only cookie with a seven-day expiry. Logout clears the browser cookie, but individual sessions are not server-revocable before expiry.
+
+## Phase 1 quiz API
+
+- Open `/login` for the development-only mock OTP flow. It clearly states that no SMS is sent.
+- Open `/quiz` to start a 10-question attempt. `POST /api/quiz/start` requires the signed session cookie and returns only question IDs, prompts, and options.
+- `POST /api/quiz/[id]/submit` accepts `{ "answers": [{ "questionId": "...", "selectedOptionIndex": 0 }] }`. The server checks ownership, answer membership, duplicates, option indexes, and the 150-second deadline plus 10-second grace; unanswered questions count as incorrect. Client-supplied scores are ignored.
+- The quiz page sends selected answers to the server, then navigates to the owner-protected result page. Correct answers and explanations are loaded only for a completed attempt belonging to the signed-in user.

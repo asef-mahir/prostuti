@@ -1,0 +1,161 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 18px;
+  background:
+    radial-gradient(circle at 15% 10%, rgb(220 237 168 / 50%), transparent 32%),
+    var(--cream);
+}
+
+.backLink {
+  position: absolute;
+  top: 28px;
+  left: max(22px, calc((100vw - 1080px) / 2));
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card {
+  width: min(100%, 440px);
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 24px 70px rgb(37 70 52 / 9%);
+}
+
+.brandMark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--green);
+  color: white;
+  font-size: 23px;
+}
+
+.eyebrow {
+  margin-top: 25px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card h1 {
+  margin-top: 9px;
+  color: var(--ink);
+  font-size: clamp(29px, 7vw, 36px);
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.mockNotice,
+.codeNotice {
+  display: grid;
+  gap: 5px;
+  margin-top: 23px;
+  padding: 13px 15px;
+  border: 1px solid #dce6d7;
+  border-radius: 9px;
+  background: #f1f5e9;
+  color: var(--green-dark);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mockNotice strong,
+.codeNotice strong {
+  font-size: 13px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form label {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #cfd9ce;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.form input:focus-visible {
+  border-color: var(--green);
+  outline: 3px solid rgb(46 106 84 / 18%);
+}
+
+.submitButton {
+  min-height: 49px;
+  margin-top: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.backButton {
+  justify-self: center;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error {
+  margin-top: 17px;
+  color: #a02e2e;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 23px;
+  }
+
+  .backLink {
+    top: 17px;
+    left: 18px;
+  }
+}

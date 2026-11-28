@@ -1,0 +1,149 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import styles from "./login.module.css";
+
+export default function LoginClient() {
+  const router = useRouter();
+  const [phoneE164, setPhoneE164] = useState("");
+  const [code, setCode] = useState("");
+  const [developmentCode, setDevelopmentCode] = useState("");
+  const [step, setStep] = useState("phone");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function requestOtp(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/auth/otp/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phoneE164 }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error("সঠিক আন্তর্জাতিক ফরম্যাটে ফোন নম্বর লিখুন।");
+      }
+
+      setDevelopmentCode(result.developmentCode ?? "");
+      setStep("code");
+    } catch (requestError) {
+      setError(requestError.message || "কোডের অনুরোধ করা যায়নি। আবার চেষ্টা করুন।");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function verifyOtp(event) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/auth/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phoneE164, code }),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.authenticated) {
+        throw new Error("কোডটি সঠিক নয়। আবার চেষ্টা করুন।");
+      }
+
+      router.push("/quiz");
+    } catch (verifyError) {
+      setError(verifyError.message || "সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className={styles.page}>
+      <Link className={styles.backLink} href="/">
+        ← PROSTUTI-তে ফিরে যান
+      </Link>
+
+      <section className={styles.card} aria-labelledby="login-title">
+        <span className={styles.brandMark} aria-hidden="true">প</span>
+        <p className={styles.eyebrow}>BCS প্রস্তুতি</p>
+        <h1 id="login-title">{step === "phone" ? "শুরু করুন" : "ফোন নম্বর যাচাই করুন"}</h1>
+        <p className={styles.intro}>
+          {step === "phone"
+            ? "আপনার ফোন নম্বর দিয়ে অনুশীলন শুরু করুন।"
+            : `${phoneE164} নম্বরের জন্য কোড দিন।`}
+        </p>
+
+        <div className={styles.mockNotice} role="note">
+          <strong>ডেভেলপমেন্ট মক মোড</strong>
+          <span>এটি আসল Applink OTP নয়; কোনো SMS পাঠানো হয় না।</span>
+        </div>
+
+        {step === "phone" ? (
+          <form className={styles.form} onSubmit={requestOtp}>
+            <label htmlFor="phone">ফোন নম্বর (আন্তর্জাতিক ফরম্যাট)</label>
+            <input
+              id="phone"
+              name="phoneE164"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="+8801XXXXXXXXX"
+              value={phoneE164}
+              onChange={(event) => setPhoneE164(event.target.value)}
+              required
+            />
+            <button className={styles.submitButton} type="submit" disabled={busy}>
+              {busy ? "অনুরোধ করা হচ্ছে…" : "মক কোড নিন"}
+            </button>
+          </form>
+        ) : (
+          <form className={styles.form} onSubmit={verifyOtp}>
+            {developmentCode && (
+              <div className={styles.codeNotice} role="status">
+                পরীক্ষার জন্য মক কোড: <strong>{developmentCode}</strong>
+              </div>
+            )}
+            <label htmlFor="otp">৬ সংখ্যার কোড</label>
+            <input
+              id="otp"
+              name="code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxLength={6}
+              placeholder="••••••"
+              value={code}
+              onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
+              required
+            />
+            <button className={styles.submitButton} type="submit" disabled={busy}>
+              {busy ? "যাচাই করা হচ্ছে…" : "যাচাই করে এগিয়ে যান"}
+            </button>
+            <button
+              className={styles.backButton}
+              type="button"
+              onClick={() => {
+                setStep("phone");
+                setCode("");
+                setError("");
+              }}
+            >
+              নম্বর পরিবর্তন করুন
+            </button>
+          </form>
+        )}
+
+        {error && <p className={styles.error} role="alert">{error}</p>}
+      </section>
+    </main>
+  );
+}

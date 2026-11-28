@@ -14,13 +14,14 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Verify no secrets are tracked
 
 ## Phase 1 — Quiz loop
-- [ ] Prepare 20 verified BCS questions
-- [ ] Seed questions into database
-- [ ] Implement authenticated quiz start without answer keys
-- [ ] Build 10-question quiz UI and timer display
-- [ ] Implement server-side submission validation and scoring
-- [ ] Build result/explanation page
-- [ ] Test score tampering and duplicate submission
+- [x] Prepare 20 verified BCS questions (supplied and confirmed by the team)
+- [x] Seed questions into database
+- [x] Implement authenticated quiz start without answer keys
+- [x] Build 10-question quiz UI and timer display
+- [x] Implement server-side submission validation and scoring
+- [x] Build result/explanation page
+- [x] Test score tampering and duplicate submission
+- [ ] Run full browser smoke test: mock OTP → quiz start → submit → result
 
 ## Phase 2 — Progress
 - [ ] Persist completed attempts
@@ -52,4 +53,4 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Submit before deadline
 
 ## Current blocker / next task
-Phase 0 is complete: the Supabase migration applied and the temporary read/write check passed. Next: prepare 20 fact-checked BCS questions with verified answers, explanations, and sources for Phase 1. Do not mark questions verified until a human has checked them.
+Phase 0 is complete. Phase 1 has 20 team-verified Bangla BCS questions seeded in PostgreSQL from `data/BCS_Bangladesh_Affairs_Bangla_Verified_Draft.md`; its title says 21, but it contains 20 numbered questions, matching the MVP requirement. Mock OTP, signed sessions, authenticated quiz start, the one-question UI/timer, server-side submission/scoring, and the owner-protected result view are implemented. Automated tests cover tampered client scores, ownership, duplicate/concurrent submissions, invalid answers and late attempts. Next: run a full browser smoke test from mock sign-in through result display.

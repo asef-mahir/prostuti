@@ -1,0 +1,239 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { QUESTION_TARGET_SECONDS, QUIZ_DURATION_SECONDS, QUIZ_SIZE } from "../../lib/quiz/rules.js";
+import styles from "./quiz.module.css";
+
+const OPTION_LABELS = ["ক", "খ", "গ", "ঘ"];
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainder = seconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+}
+
+export default function QuizClient() {
+  const router = useRouter();
+  const [state, setState] = useState("ready");
+  const [questions, setQuestions] = useState([]);
+  const [attemptId, setAttemptId] = useState("");
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [questionSecondsLeft, setQuestionSecondsLeft] = useState(QUESTION_TARGET_SECONDS);
+  const [attemptSecondsLeft, setAttemptSecondsLeft] = useState(QUIZ_DURATION_SECONDS);
+  const [questionDeadline, setQuestionDeadline] = useState(0);
+  const [attemptDeadline, setAttemptDeadline] = useState(0);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (state !== "active" || !questionDeadline || !attemptDeadline) return undefined;
+
+    const updateTimer = () => {
+      const now = Date.now();
+      setQuestionSecondsLeft(Math.max(0, Math.ceil((questionDeadline - now) / 1000)));
+      setAttemptSecondsLeft(Math.max(0, Math.ceil((attemptDeadline - now) / 1000)));
+    };
+    updateTimer();
+    const timerId = window.setInterval(updateTimer, 250);
+
+    return () => window.clearInterval(timerId);
+  }, [state, attemptId, questionDeadline, attemptDeadline]);
+
+  function moveToQuestion(nextIndex) {
+    setQuestionIndex(nextIndex);
+    setQuestionDeadline(Date.now() + QUESTION_TARGET_SECONDS * 1000);
+  }
+
+  async function startQuiz() {
+    setState("starting");
+    setError("");
+
+    try {
+      const response = await fetch("/api/quiz/start", { method: "POST" });
+      const result = await response.json();
+
+      if (response.status === 401) {
+        setError("অনুশীলন শুরু করতে আগে মক OTP দিয়ে সাইন ইন করুন।");
+        setState("unauthenticated");
+        return;
+      }
+      if (!response.ok) {
+        throw new Error("কুইজ শুরু করা যায়নি। আবার চেষ্টা করুন।");
+      }
+
+      setAttemptId(result.attemptId);
+      setQuestions(result.questions);
+      setQuestionIndex(0);
+      setAnswers({});
+      setError("");
+      const startedAt = Date.now();
+      setQuestionDeadline(startedAt + QUESTION_TARGET_SECONDS * 1000);
+      setAttemptDeadline(startedAt + QUIZ_DURATION_SECONDS * 1000);
+      setQuestionSecondsLeft(QUESTION_TARGET_SECONDS);
+      setAttemptSecondsLeft(QUIZ_DURATION_SECONDS);
+      setState("active");
+    } catch (startError) {
+      setError(startError.message || "কুইজ শুরু করা যায়নি। আবার চেষ্টা করুন।");
+      setState("error");
+    }
+  }
+
+  async function submitAnswers() {
+    setState("submitting");
+    setError("");
+
+    const submittedAnswers = Object.entries(answers).map(([questionId, selectedOptionIndex]) => ({
+      questionId,
+      selectedOptionIndex,
+    }));
+
+    try {
+      const response = await fetch(`/api/quiz/${encodeURIComponent(attemptId)}/submit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers: submittedAnswers }),
+      });
+
+      if (response.status === 401) {
+        setError("সেশন শেষ হয়েছে। আবার সাইন ইন করুন।");
+        setState("unauthenticated");
+        return;
+      }
+      if (response.status === 410) {
+        setError("কুইজের সময় শেষ হয়েছে। নতুন করে শুরু করুন।");
+        setState("error");
+        return;
+      }
+      const result = await response.json();
+
+      if (response.status === 409 && result.alreadyCompleted) {
+        router.push(`/result/${encodeURIComponent(attemptId)}`);
+        return;
+      }
+      if (!response.ok) {
+        setError(result.error || "উত্তর জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
+        setState(response.status === 410 ? "error" : "active");
+        return;
+      }
+
+      router.push(`/result/${encodeURIComponent(attemptId)}`);
+    } catch (submitError) {
+      setError(submitError.message || "উত্তর জমা দেওয়া যায়নি। আবার চেষ্টা করুন।");
+      setState("active");
+    }
+  }
+
+  const question = questions[questionIndex];
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Link className={styles.brand} href="/">
+          <span className={styles.brandMark} aria-hidden="true">প</span>
+          <span>PROSTUTI</span>
+        </Link>
+        <span className={styles.headerLabel}>BCS অনুশীলন</span>
+      </header>
+
+      {state === "ready" || state === "starting" || state === "unauthenticated" || state === "error" ? (
+        <section className={styles.startCard} aria-labelledby="quiz-title">
+          <p className={styles.eyebrow}>১০টি প্রশ্ন · প্রতি প্রশ্নে লক্ষ্য ১৫ সেকেন্ড</p>
+          <h1 id="quiz-title">অনুশীলন শুরু করুন</h1>
+          <p className={styles.description}>
+            একবারে একটি প্রশ্নের উত্তর বেছে নিন। জমা দেওয়ার পর সার্ভার ফলাফল হিসাব করবে।
+          </p>
+          {error && <p className={styles.error} role="alert">{error}</p>}
+          {state === "unauthenticated" ? (
+            <Link className={styles.primaryButton} href="/login">মক OTP দিয়ে সাইন ইন</Link>
+          ) : (
+            <button className={styles.primaryButton} type="button" onClick={startQuiz} disabled={state === "starting"}>
+              {state === "starting" ? "প্রশ্ন প্রস্তুত হচ্ছে…" : "কুইজ শুরু করুন"}
+            </button>
+          )}
+          <p className={styles.mockNote}>
+            সাইন-ইন বর্তমানে ডেভেলপমেন্ট মক মোডে চলে; কোনো SMS পাঠানো হয় না।
+          </p>
+        </section>
+      ) : (
+        <section className={styles.quiz} aria-labelledby="question-title">
+          <div className={styles.quizTopline}>
+            <div>
+              <p className={styles.eyebrow}>বাংলাদেশ বিষয়াবলি</p>
+              <p className={styles.progress}>প্রশ্ন {questionIndex + 1} / {QUIZ_SIZE}</p>
+            </div>
+            <div className={styles.timerPair}>
+              <div className={styles.timer} aria-label={`এই প্রশ্নের লক্ষ্য সময় ${formatTime(questionSecondsLeft)}`}>
+                <span>প্রশ্নের সময়</span>
+                <strong>{formatTime(questionSecondsLeft)}</strong>
+              </div>
+              <div className={styles.totalTimer} aria-label={`মোট অবশিষ্ট সময় ${formatTime(attemptSecondsLeft)}`}>
+                <span>মোট সময়</span>
+                <strong>{formatTime(attemptSecondsLeft)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.progressTrack} aria-hidden="true">
+            <span style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} />
+          </div>
+
+          {question && (
+            <>
+              <p className={styles.questionTopic}>{question.topic}</p>
+              <h1 id="question-title" className={styles.questionText}>{question.prompt}</h1>
+              <div className={styles.options} role="group" aria-label="উত্তরের বিকল্প">
+                {question.options.map((option, optionIndex) => {
+                  const selected = answers[question.id] === optionIndex;
+                  return (
+                    <button
+                      className={`${styles.option} ${selected ? styles.optionSelected : ""}`}
+                      type="button"
+                      key={`${question.id}-${optionIndex}`}
+                      aria-pressed={selected}
+                      onClick={() => setAnswers((previous) => ({ ...previous, [question.id]: optionIndex }))}
+                    >
+                      <span className={styles.optionLabel}>{OPTION_LABELS[optionIndex]}</span>
+                      <span>{option}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          <div className={styles.quizControls}>
+            <button
+              className={styles.secondaryButton}
+              type="button"
+              onClick={() => moveToQuestion(Math.max(0, questionIndex - 1))}
+              disabled={questionIndex === 0 || state === "submitting"}
+            >
+              ← আগের প্রশ্ন
+            </button>
+            {questionIndex < questions.length - 1 ? (
+              <button
+                className={styles.primaryButton}
+                type="button"
+                onClick={() => moveToQuestion(Math.min(questions.length - 1, questionIndex + 1))}
+                disabled={state === "submitting"}
+              >
+                পরের প্রশ্ন →
+              </button>
+            ) : (
+              <button className={styles.primaryButton} type="button" onClick={submitAnswers} disabled={state === "submitting"}>
+                {state === "submitting" ? "সার্ভারে জমা হচ্ছে…" : "উত্তর জমা দিন"}
+              </button>
+            )}
+          </div>
+
+          {error && <p className={styles.error} role="alert">{error}</p>}
+          <p className={styles.timerNote}>
+            টাইমারটি শুধু প্রদর্শনের জন্য। উত্তর জমা ও সময় যাচাই সার্ভারে হবে।
+          </p>
+        </section>
+      )}
+    </main>
+  );
+}
