@@ -102,7 +102,10 @@ export default async function ResultPage({ params }) {
         ))}
       </section>
 
-      <Link className={styles.newQuizLink} href="/quiz">আরেকটি কুইজ শুরু করুন</Link>
+      <nav className={styles.actions} aria-label="পরবর্তী কাজ">
+        <Link className={styles.newQuizLink} href="/quiz">আরেকটি কুইজ শুরু করুন</Link>
+        <Link className={styles.progressLink} href="/progress">অগ্রগতি দেখুন</Link>
+      </nav>
     </main>
   );
 }

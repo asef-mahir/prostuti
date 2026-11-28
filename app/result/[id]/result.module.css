@@ -159,23 +159,44 @@
   font-size: 10px;
 }
 
-.newQuizLink {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.newQuizLink,
+.progressLink {
   display: flex;
   width: fit-content;
   min-height: 46px;
   align-items: center;
-  margin: 26px auto 0;
   padding: 0 18px;
   border-radius: 8px;
-  background: var(--green);
-  color: white;
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
 }
 
+.newQuizLink {
+  background: var(--green);
+  color: white;
+}
+
 .newQuizLink:hover {
   background: var(--green-dark);
+}
+
+.progressLink {
+  border: 1px solid #d2ddd1;
+  color: var(--green-dark);
+}
+
+.progressLink:hover {
+  background: #f0f4e8;
 }
 
 @media (max-width: 520px) {
