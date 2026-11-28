@@ -10,6 +10,7 @@
 - Server-side scoring; no answer-key leakage before submission.
 - Applink OTP is primary live integration; SMS is stretch.
 - Mock OTP is for development only and must be labelled.
+- For this JavaScript-only sprint, use Prisma 6.12.0 with `prisma-client-js`. Prisma 7's recommended generator emits TypeScript source; recheck compatibility and security before any major-version upgrade.
 
 ## Decision process
 If a new technical decision is necessary, explain the trade-off and ask the team. Record the approved decision here before changing architecture or dependencies.
