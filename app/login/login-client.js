@@ -27,8 +27,14 @@ export default function LoginClient() {
       });
       const result = await response.json();
 
+      if (response.status === 400) {
+        throw new Error("বাংলাদেশি মোবাইল নম্বরটি ১১ সংখ্যায় লিখুন, যেমন 019XXXXXXXX।");
+      }
+      if (response.status === 503) {
+        throw new Error("মক OTP শুধু স্থানীয় ডেভেলপমেন্টে কাজ করে। বাস্তব Applink OTP এখনো চালু হয়নি।");
+      }
       if (!response.ok) {
-        throw new Error("সঠিক আন্তর্জাতিক ফরম্যাটে ফোন নম্বর লিখুন।");
+        throw new Error("কোডের অনুরোধ করা যায়নি। আবার চেষ্টা করুন।");
       }
 
       setDevelopmentCode(result.developmentCode ?? "");
@@ -53,8 +59,14 @@ export default function LoginClient() {
       });
       const result = await response.json();
 
-      if (!response.ok || !result.authenticated) {
+      if (response.status === 503) {
+        throw new Error("মক OTP শুধু স্থানীয় ডেভেলপমেন্টে কাজ করে। বাস্তব Applink OTP এখনো চালু হয়নি।");
+      }
+      if (response.status === 401) {
         throw new Error("কোডটি সঠিক নয়। আবার চেষ্টা করুন।");
+      }
+      if (!response.ok || !result.authenticated) {
+        throw new Error("সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
       }
 
       router.push("/quiz");
@@ -95,14 +107,11 @@ export default function LoginClient() {
               type="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="01XXXXXXXXX"
+              placeholder="019XXXXXXXX"
               value={phoneE164}
               onChange={(event) => setPhoneE164(event.target.value)}
               required
             />
-            <p className={styles.inputHint}>
-              যেমন 01712345678। আন্তর্জাতিক ফরম্যাটে পরিবর্তন সার্ভার করবে।
-            </p>
             <button className={styles.submitButton} type="submit" disabled={busy}>
               {busy ? "অনুরোধ করা হচ্ছে…" : "মক কোড নিন"}
             </button>
