@@ -65,7 +65,10 @@ export default async function ResultPage({ params }) {
           <span className={styles.brandMark} aria-hidden="true">প</span>
           <span>PROSTUTI</span>
         </Link>
-        <span className={styles.headerLabel}>কুইজের ফলাফল</span>
+        <nav className={styles.headerActions} aria-label="অ্যাকাউন্ট">
+          <span className={styles.headerLabel}>কুইজের ফলাফল</span>
+          <Link className={styles.subscriptionLink} href="/subscription">সাবস্ক্রিপশন</Link>
+        </nav>
       </header>
 
       <section className={styles.summary} aria-labelledby="result-title">

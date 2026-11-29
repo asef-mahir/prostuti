@@ -1,5 +1,4 @@
 import ProgressClient from "./progress-client.js";
-import { getAuthMode } from "../../lib/applink/index.js";
 
 export const metadata = {
   title: "আপনার অগ্রগতি — PROSTUTI",
@@ -7,6 +6,5 @@ export const metadata = {
 };
 
 export default function ProgressPage() {
-  const mode = getAuthMode() === "applink" ? "applink" : "mock";
-  return <ProgressClient mode={mode} />;
+  return <ProgressClient />;
 }

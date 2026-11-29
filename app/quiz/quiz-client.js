@@ -182,7 +182,10 @@ export default function QuizClient() {
           <span className={styles.brandMark} aria-hidden="true">প</span>
           <span>PROSTUTI</span>
         </Link>
-        <span className={styles.headerLabel}>BCS অনুশীলন</span>
+        <nav className={styles.headerActions} aria-label="অ্যাকাউন্ট">
+          <span className={styles.headerLabel}>BCS অনুশীলন</span>
+          <Link className={styles.subscriptionLink} href="/subscription">সাবস্ক্রিপশন</Link>
+        </nav>
       </header>
 
       {state === "ready" || state === "starting" || state === "unauthenticated" || state === "error" ? (

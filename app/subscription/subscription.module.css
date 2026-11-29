@@ -1,0 +1,152 @@
+.page {
+  width: min(100% - 36px, 900px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 64px;
+}
+
+.header {
+  display: flex;
+  height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.brandMark {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--green);
+  color: white;
+  font-size: 17px;
+}
+
+.backLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card {
+  width: min(100%, 720px);
+  margin: 38px auto 0;
+  padding: clamp(25px, 5vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 20px 56px rgb(37 70 52 / 7%);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card h1 {
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -0.04em;
+}
+
+.notice,
+.subscriptionDetails {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #dce6d7;
+  border-radius: 11px;
+  background: #f3f6ec;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.notice p,
+.price,
+.statusLine,
+.note {
+  margin: 0;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.statusLine,
+.note {
+  color: var(--muted);
+}
+
+.cancelButton {
+  min-height: 46px;
+  padding: 0 17px;
+  border: 1px solid #b94b3e;
+  border-radius: 8px;
+  background: white;
+  color: #963a30;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cancelButton:hover:not(:disabled) {
+  background: #fff3f0;
+}
+
+.cancelButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.success,
+.error {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.success {
+  color: var(--green-dark);
+}
+
+.error {
+  color: #a02e2e;
+}
+
+@media (max-width: 520px) {
+  .header {
+    height: 66px;
+  }
+
+  .card {
+    margin-top: 28px;
+    padding: 24px 18px;
+  }
+}

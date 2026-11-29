@@ -30,7 +30,9 @@ Steps 1, 2, 3, 4 and 7 are done. Steps 5 and 6 are blocked on AppLink approval.
 | `app/api/auth/subscription/unregister/route.js` | Authenticated opt-out; derives the subscriber from the session and server-side subscription record, sends `action: "0"`, and confirms the returned status. |
 | `app/api/applink/subscription/notify/route.js` | Subscriber notification callback: constant-time password check, state mirror, `S1000` acknowledgement. |
 | `lib/applink/subscription.js` | Status gate (`REGISTERED` / `TRIAL`), `tel:` → E.164 conversion, notification parsing, password redaction. |
-| `app/progress/progress-client.js` | Shows an in-app unsubscribe control in live mode; mock mode never offers a fake carrier cancellation. |
+| `app/subscription/page.js` | Authenticates the user and loads only their subscription status from the database. |
+| `app/subscription/subscription-client.js` | Dedicated Subscription page; shows the real cancellation control only in live mode. Mock mode explains no carrier subscription exists. |
+| `app/progress/progress-client.js`, `app/quiz/quiz-client.js`, `app/result/[id]/page.js` | Signed-in navigation links to Subscription management. |
 | `lib/applink/terms.js` | Reads the disclosed price and frequency from server-side environment variables. |
 
 ### Subscription coupling (decided)
