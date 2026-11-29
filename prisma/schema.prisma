@@ -32,12 +32,13 @@ model OtpChallenge {
 }
 
 model SubscriptionState {
-  id        String   @id @default(uuid())
-  phoneE164 String   @unique
-  status    String
-  frequency String?
-  updatedAt DateTime @updatedAt
-  createdAt DateTime @default(now())
+  id           String   @id @default(uuid())
+  phoneE164    String   @unique
+  subscriberId String?  @unique
+  status       String
+  frequency    String?
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
 }
 
 model Question {

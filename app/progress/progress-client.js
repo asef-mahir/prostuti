@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./progress.module.css";
 
-export default function ProgressClient() {
+export default function ProgressClient({ mode = "mock" }) {
   const [state, setState] = useState("loading");
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState("");
+  const [cancelState, setCancelState] = useState("idle");
+  const [cancelMessage, setCancelMessage] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -38,6 +40,36 @@ export default function ProgressClient() {
       active = false;
     };
   }, []);
+
+  async function cancelSubscription() {
+    if (!window.confirm("আপনি কি PROSTUTI সাবস্ক্রিপশন বাতিল করতে চান?")) return;
+
+    setCancelState("busy");
+    setCancelMessage("");
+
+    try {
+      const response = await fetch("/api/auth/subscription/unregister", { method: "POST" });
+      const result = await response.json();
+
+      if (!response.ok || result.unsubscribed !== true) {
+        throw new Error(result.error || "সাবস্ক্রিপশন বাতিল করা যায়নি। আবার চেষ্টা করুন।");
+      }
+
+      setProgress((current) => ({
+        ...current,
+        subscriptionStatus: result.subscriptionStatus,
+      }));
+      setCancelMessage(
+        result.alreadyUnregistered
+          ? "আপনার সাবস্ক্রিপশন আগেই বাতিল করা হয়েছে।"
+          : "আপনার সাবস্ক্রিপশন বাতিল হয়েছে।",
+      );
+      setCancelState("done");
+    } catch (cancelError) {
+      setCancelMessage(cancelError.message || "সাবস্ক্রিপশন বাতিল করা যায়নি। আবার চেষ্টা করুন।");
+      setCancelState("error");
+    }
+  }
 
   return (
     <main className={styles.page}>
@@ -85,6 +117,34 @@ export default function ProgressClient() {
             </p>
             <Link className={styles.primaryLink} href="/quiz">আরেকটি কুইজ শুরু করুন</Link>
           </>
+        )}
+
+        {mode === "applink" && progress?.subscriptionStatus && (
+          <section className={styles.subscriptionPanel} aria-labelledby="subscription-title">
+            <h2 id="subscription-title">সাবস্ক্রিপশন</h2>
+            {progress.subscriptionStatus === "UNREGISTERED" ? (
+              <p className={styles.subscriptionMessage}>সাবস্ক্রিপশন সক্রিয় নেই।</p>
+            ) : (
+              <>
+                <p className={styles.subscriptionMessage}>
+                  বর্তমান অবস্থা: {progress.subscriptionStatus}
+                </p>
+                <button
+                  className={styles.cancelButton}
+                  type="button"
+                  onClick={cancelSubscription}
+                  disabled={cancelState === "busy"}
+                >
+                  {cancelState === "busy" ? "বাতিল করা হচ্ছে…" : "সাবস্ক্রিপশন বাতিল করুন"}
+                </button>
+              </>
+            )}
+            {cancelMessage && (
+              <p className={cancelState === "error" ? styles.error : styles.subscriptionMessage} role="status">
+                {cancelMessage}
+              </p>
+            )}
+          </section>
         )}
       </section>
     </main>

@@ -21,19 +21,23 @@ Steps 1, 2, 3, 4 and 7 are done. Steps 5 and 6 are blocked on AppLink approval.
 | File | Purpose |
 | --- | --- |
 | `lib/applink/client.js` | Server-only POST helper. Injects credentials, 15-second timeout, branches on `statusCode` (AppLink returns HTTP 200 for failures). |
-| `lib/applink/live.js` | `requestOtp` / `verifyOtp` adapter. Restricts this app to Banglalink `019` numbers and converts `+88019...` to the published `tel:88019...` form. |
+| `lib/applink/live.js` | OTP request/verify plus subscription-unregister adapter. Restricts this app to Banglalink `019` numbers, converts phone entry to the OTP `tel:` form, and sends unregister action `"0"`. |
 | `lib/applink/index.js` | Selects the adapter from `AUTH_MODE`. Default is `mock`. |
 | `lib/applink/challenges.js` | `OtpChallenge` store: server-held `referenceNo`, 5-minute TTL, 5 attempts, 3 requests per 10 minutes. |
 | `lib/auth/otp-cookie.js` | HttpOnly challenge-id cookie, `Path=/api/auth/otp`, `Max-Age=300`. |
 | `app/api/auth/otp/request/route.js` | Live request flow, consent gate, challenge creation, status mapping. |
 | `app/api/auth/otp/verify/route.js` | Challenge lookup, ownership check, verify, subscription status gate, session issuance, challenge deletion. |
+| `app/api/auth/subscription/unregister/route.js` | Authenticated opt-out; derives the subscriber from the session and server-side subscription record, sends `action: "0"`, and confirms the returned status. |
 | `app/api/applink/subscription/notify/route.js` | Subscriber notification callback: constant-time password check, state mirror, `S1000` acknowledgement. |
 | `lib/applink/subscription.js` | Status gate (`REGISTERED` / `TRIAL`), `tel:` → E.164 conversion, notification parsing, password redaction. |
+| `app/progress/progress-client.js` | Shows an in-app unsubscribe control in live mode; mock mode never offers a fake carrier cancellation. |
 | `lib/applink/terms.js` | Reads the disclosed price and frequency from server-side environment variables. |
 
 ### Subscription coupling (decided)
 
 AppLink has no OTP-only service. The OTP endpoints are enabled by the Subscription service, and a successful verify activates the subscription and charges it. The portal's daily charging dropdown starts at 1.00 BDT, so the team accepted 1 BDT/day.
+
+For a web form, OTP verify is the register/opt-in step. Do not follow it with another `subscription/send` call using `action: "1"`. Unsubscribe is separate: the authenticated in-app cancellation button calls `POST /subscription/send` with string `action: "0"`. The exact `subscriberId` returned by OTP verify is stored and sent back unchanged. `S1000` alone is not treated as proof of cancellation; the returned `subscriptionStatus` must normalize to `UNREGISTERED` (the documented sample includes a trailing period).
 
 Consequences implemented:
 
@@ -56,12 +60,14 @@ In Limited Production only whitelisted numbers can subscribe, so testing charges
 ### How it was verified (no live calls)
 
 - `tests/applink-live.test.js` runs the adapter against a local stub and covers the `019` restriction, success, `E1312`, `E1313`, wrong OTP, missing reference number, missing config, and timeout.
+- The same local stub verifies that OTP verify preserves the returned `subscriberId`, and that in-app cancellation sends `POST /subscription/send` with the exact id and string `action: "0"`; its `UNREGISTERED.` result is normalized before the UI reports success.
 - `tests/subscription.test.js` and `tests/subscription-terms.test.js` cover the status gate, `tel:` conversion, notification parsing, password redaction, and fail-closed terms.
 - The adapter was also run against AppLink's official `scripts/mock-applink.mjs`. The mock's `__report` returned **OK** for `otp-request` (sample), `otp-verify` (sample) and `otp-request` (fail scenario), meaning the outbound bodies match the published contract.
 - Full browser smoke in live mode against that mock: `/login` showed the "AppLink OTP" notice with an unticked consent box and a disabled button, `/api/auth/otp/request` rejected a request without consent with 400, returned no `referenceNo` when consent was given, and verify returned `{"authenticated":true,"mode":"applink"}` and redirected to `/quiz`.
 - Callback smoke: `POST /api/applink/subscription/notify` with the configured password returned `S1000`, a wrong password returned 401, and the response never contained the password. The database mirrored `REGISTERED` / `daily`.
 - Status gate smoke: `/api/quiz/start` returned 201 while `REGISTERED`, 402 after an `UNREGISTERED` notification, and 201 again after restoring `REGISTERED`.
 - The `OtpChallenge` row was deleted after each successful verify.
+- Additive migration `20261129000100_store_applink_subscriber_id` is applied; existing subscription records remain valid with a nullable subscriber-id field.
 
 ### Deployed demo (Vercel)
 

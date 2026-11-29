@@ -1,14 +1,24 @@
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import http from "node:http";
-import { ApplinkError, postApplink, readApplinkConfig } from "../lib/applink/client.js";
-import { createLiveApplinkOtpAdapter, toApplinkSubscriberId } from "../lib/applink/live.js";
+import {
+  ApplinkError,
+  postApplink,
+  readApplinkConfig,
+  readApplinkSubscriptionConfig,
+} from "../lib/applink/client.js";
+import {
+  createLiveApplinkOtpAdapter,
+  createLiveApplinkSubscriptionAdapter,
+  toApplinkSubscriberId,
+} from "../lib/applink/live.js";
 
 const ENV_KEYS = [
   "APPLINK_APP_ID",
   "APPLINK_PASSWORD",
   "APPLINK_OTP_REQUEST_URL",
   "APPLINK_OTP_VERIFY_URL",
+  "APPLINK_SUBSCRIPTION_SEND_URL",
 ];
 
 const originalEnv = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
@@ -67,6 +77,28 @@ before(async () => {
         return;
       }
 
+      if (request.url === "/subscription/send") {
+        if (
+          body.applicationId !== "APP_TEST" ||
+          body.password !== "test-password" ||
+          body.subscriberId !== "tel:8801900000000" ||
+          body.action !== "0"
+        ) {
+          response.end(JSON.stringify({ statusCode: "E1312", statusDetail: "Invalid request." }));
+          return;
+        }
+
+        response.end(
+          JSON.stringify({
+            version: "1.0",
+            statusCode: "S1000",
+            statusDetail: "Success.",
+            subscriptionStatus: "UNREGISTERED.",
+          }),
+        );
+        return;
+      }
+
       response.statusCode = 404;
       response.end(JSON.stringify({}));
     });
@@ -79,6 +111,7 @@ before(async () => {
   process.env.APPLINK_PASSWORD = "test-password";
   process.env.APPLINK_OTP_REQUEST_URL = `${baseUrl}/otp/request`;
   process.env.APPLINK_OTP_VERIFY_URL = `${baseUrl}/otp/verify`;
+  process.env.APPLINK_SUBSCRIPTION_SEND_URL = `${baseUrl}/subscription/send`;
 });
 
 after(async () => {
@@ -141,6 +174,31 @@ test("live OTP verify accepts the correct code", async () => {
 
   assert.equal(result.verified, true);
   assert.equal(result.subscriptionStatus, "REGISTERED");
+  assert.equal(result.subscriberId, "tel:8801900000000");
+});
+
+test("subscription unregister sends the exact opaque id and string action 0", async () => {
+  const adapter = createLiveApplinkSubscriptionAdapter();
+  const result = await adapter.unregisterSubscriber({ subscriberId: "tel:8801900000000" });
+
+  assert.equal(result.accepted, true);
+  assert.equal(result.statusCode, "S1000");
+  assert.equal(result.subscriptionStatus, "UNREGISTERED.");
+});
+
+test("subscription unregister fails closed when its endpoint is not configured", () => {
+  delete process.env.APPLINK_SUBSCRIPTION_SEND_URL;
+
+  assert.throws(
+    () => readApplinkSubscriptionConfig(),
+    (error) =>
+      error instanceof ApplinkError &&
+      error.configuration === true &&
+      error.message.includes("APPLINK_SUBSCRIPTION_SEND_URL") &&
+      !error.message.includes("test-password"),
+  );
+
+  process.env.APPLINK_SUBSCRIPTION_SEND_URL = `${baseUrl}/subscription/send`;
 });
 
 test("live OTP verify rejects a wrong code", async () => {

@@ -29,6 +29,7 @@ test("only REGISTERED and TRIAL admit a subscriber", () => {
 
 test("subscription statuses normalise before comparison", () => {
   assert.equal(normalizeSubscriptionStatus(" registered "), "REGISTERED");
+  assert.equal(normalizeSubscriptionStatus("UNREGISTERED."), "UNREGISTERED");
   assert.equal(normalizeSubscriptionStatus(null), null);
 });
 
@@ -51,18 +52,28 @@ test("a documented notification body is parsed", () => {
   });
 
   assert.deepEqual(parsed, {
+    subscriberId: "tel:8801900000000",
     phoneE164: "+8801900000000",
     status: "REGISTERED",
     frequency: "daily",
   });
 });
 
-test("notifications the app cannot map are ignored", () => {
+test("malformed notifications are rejected and masked ids remain opaque", () => {
   assert.equal(
     parseSubscriptionNotification({ subscriberId: "masked-value", status: "REGISTERED" }),
     null,
   );
   assert.equal(parseSubscriptionNotification({ subscriberId: "tel:8801900000000" }), null);
+  assert.deepEqual(
+    parseSubscriptionNotification({ subscriberId: "tel:masked-subscriber", status: "REGISTERED" }),
+    {
+      subscriberId: "tel:masked-subscriber",
+      phoneE164: null,
+      status: "REGISTERED",
+      frequency: null,
+    },
+  );
   assert.equal(parseSubscriptionNotification(null), null);
   assert.equal(parseSubscriptionNotification([]), null);
 });

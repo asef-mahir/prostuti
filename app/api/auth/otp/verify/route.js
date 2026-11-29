@@ -126,9 +126,14 @@ export async function POST(request) {
 
       await prisma.subscriptionState.upsert({
         where: { phoneE164 },
-        update: { status, frequency: challenge?.disclosedFrequency ?? undefined },
+        update: {
+          subscriberId: result.subscriberId,
+          status,
+          frequency: challenge?.disclosedFrequency ?? undefined,
+        },
         create: {
           phoneE164,
+          subscriberId: result.subscriberId,
           status,
           frequency: challenge?.disclosedFrequency ?? null,
         },

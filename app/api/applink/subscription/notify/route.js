@@ -68,14 +68,28 @@ export async function POST(request) {
   }
 
   try {
+    const existingSubscription = await prisma.subscriptionState.findUnique({
+      where: { subscriberId: notification.subscriberId },
+      select: { phoneE164: true },
+    });
+    const phoneE164 = notification.phoneE164 ?? existingSubscription?.phoneE164;
+
+    if (!phoneE164) {
+      // A masked callback can only be mapped after OTP verify stored the exact
+      // subscriberId. Acknowledge it rather than guessing a user's identity.
+      return Response.json(ACKNOWLEDGED, { headers: NO_STORE });
+    }
+
     await prisma.subscriptionState.upsert({
-      where: { phoneE164: notification.phoneE164 },
+      where: { phoneE164 },
       update: {
+        subscriberId: notification.subscriberId,
         status: notification.status,
         frequency: notification.frequency ?? undefined,
       },
       create: {
-        phoneE164: notification.phoneE164,
+        phoneE164,
+        subscriberId: notification.subscriberId,
         status: notification.status,
         frequency: notification.frequency,
       },
