@@ -5,18 +5,33 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./login.module.css";
 
-export default function LoginClient({ mode = "mock" }) {
+const BANGLA_DIGITS = "০১২৩৪৫৬৭৮৯";
+
+function toBanglaDigits(value) {
+  return String(value).replace(/\d/g, (digit) => BANGLA_DIGITS[Number(digit)]);
+}
+
+export default function LoginClient({ mode = "mock", terms = null }) {
   const router = useRouter();
   const isLive = mode === "applink";
   const [phoneE164, setPhoneE164] = useState("");
   const [code, setCode] = useState("");
   const [developmentCode, setDevelopmentCode] = useState("");
+  const [consent, setConsent] = useState(false);
   const [step, setStep] = useState("phone");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  const blockedByTerms = isLive && !terms;
+  const blockedByConsent = isLive && Boolean(terms) && !consent;
+
   async function requestOtp(event) {
     event.preventDefault();
+    if (blockedByTerms || blockedByConsent) {
+      setError("চার্জে সম্মতি ছাড়া কোড পাঠানো যাবে না।");
+      return;
+    }
+
     setBusy(true);
     setError("");
 
@@ -24,7 +39,7 @@ export default function LoginClient({ mode = "mock" }) {
       const response = await fetch("/api/auth/otp/request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phoneE164 }),
+        body: JSON.stringify({ phoneE164, ...(isLive ? { consent: true } : {}) }),
       });
       const result = await response.json();
 
@@ -70,6 +85,14 @@ export default function LoginClient({ mode = "mock" }) {
       });
       const result = await response.json();
 
+      if (response.status === 402) {
+        throw new Error(
+          "সাবস্ক্রিপশন চার্জ এখনো নিশ্চিত হয়নি। ব্যালেন্স চেক করে আবার চেষ্টা করুন।",
+        );
+      }
+      if (response.status === 403) {
+        throw new Error("আপনার সাবস্ক্রিপশন সক্রিয় নয়। নতুন কোড নিয়ে আবার চেষ্টা করুন।");
+      }
       if (response.status === 503) {
         throw new Error(
           isLive
@@ -140,7 +163,41 @@ export default function LoginClient({ mode = "mock" }) {
               onChange={(event) => setPhoneE164(event.target.value)}
               required
             />
-            <button className={styles.submitButton} type="submit" disabled={busy}>
+
+            {isLive && terms && (
+              <div className={styles.consentBox}>
+                <p className={styles.consentPrice}>
+                  এই সেবায়{" "}
+                  <strong>
+                    {toBanglaDigits(terms.priceBdt)} টাকা/{terms.frequencyLabel}
+                  </strong>{" "}
+                  চার্জ প্রযোজ্য।
+                </p>
+                <p className={styles.consentHint}>বাতিল করতে STOP লিখুন।</p>
+                <label className={styles.consentCheck} htmlFor="consent">
+                  <input
+                    id="consent"
+                    name="consent"
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                  />
+                  <span>আমি চার্জ ও শর্তাবলিতে সম্মত</span>
+                </label>
+              </div>
+            )}
+
+            {blockedByTerms && (
+              <p className={styles.error} role="alert">
+                চার্জের তথ্য কনফিগার করা নেই। সাইন ইন এখন বন্ধ।
+              </p>
+            )}
+
+            <button
+              className={styles.submitButton}
+              type="submit"
+              disabled={busy || blockedByTerms || blockedByConsent}
+            >
               {busy ? "অনুরোধ করা হচ্ছে…" : isLive ? "কোড পাঠান" : "মক কোড নিন"}
             </button>
           </form>

@@ -16,7 +16,11 @@
 - Applink has no hosted sandbox. Local development uses the official `mock-applink.mjs` from the Applink skill; integration testing uses the real API in **Limited Production** with whitelisted numbers (non-whitelisted numbers get `E1343`). The mock lives outside this repo because its licence is proprietary.
 - The live Applink adapter stays behind `AUTH_MODE=applink`; `AUTH_MODE=mock` remains the default. Live mode is not enabled until approval, credentials, the IP allowlist, and the OTP/subscription policy are confirmed.
 - The Applink `referenceNo` is stored server-side in the `OtpChallenge` table, never returned to the browser. The browser only receives an opaque, HttpOnly challenge-id cookie scoped to `/api/auth/otp`. Challenges expire in 5 minutes, allow 5 failed attempts, and are rate-limited to 3 requests per 10 minutes per number.
-- OTP verify is treated as proof of phone ownership only. PROSTUTI issues its own signed session afterwards; the browser never receives Applink credentials or answer keys.
+- AppLink couples OTP to a paid subscription: verifying the OTP activates and charges the subscription. The team accepts a small recurring charge (0.2 BDT/day configured in the portal). The price and frequency are disclosed before OTP, the consent checkbox starts unticked, and the disclosed terms are stored with the challenge.
+- Only `REGISTERED` or `TRIAL` may use the app. Both OTP verify and quiz start re-check the status; `REG_PENDING` returns 402 and does not create a session. A `TEMPORARY_BLOCKED` or `UNREGISTERED` user is blocked at quiz start even while their login cookie is valid.
+- Subscription state is mirrored from the AppLink subscriber notification callback at `/api/applink/subscription/notify`. The callback compares the AppLink password in constant time and never logs or returns it. The callback is authoritative; the app does not poll `getSubscriberChargingInfo` per request.
+- The displayed price and frequency come from server-side `APPLINK_SUBSCRIPTION_PRICE_BDT` / `APPLINK_SUBSCRIPTION_FREQUENCY` and must match the portal exactly. Live mode fails closed when they are missing.
+- PROSTUTI issues its own signed session after verification; the browser never receives Applink credentials, the `referenceNo`, or answer keys.
 
 ## Decision process
 If a new technical decision is necessary, explain the trade-off and ask the team. Record the approved decision here before changing architecture or dependencies.

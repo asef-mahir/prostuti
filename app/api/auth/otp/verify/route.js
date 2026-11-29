@@ -7,6 +7,10 @@ import {
 } from "../../../../../lib/applink/challenges.js";
 import { clearOtpChallengeCookie, readOtpChallengeId } from "../../../../../lib/auth/otp-cookie.js";
 import { createSessionCookie, createSessionToken } from "../../../../../lib/auth/session.js";
+import {
+  canUseService,
+  normalizeSubscriptionStatus,
+} from "../../../../../lib/applink/subscription.js";
 import { isSixDigitCode, mockAuthIsAvailable, normalizePhoneE164, readJsonObject } from "../../../../../lib/auth/validation.js";
 import { prisma } from "../../../../../lib/prisma.js";
 
@@ -58,11 +62,12 @@ export async function POST(request) {
   }
 
   let challengeId = null;
+  let challenge = null;
   let referenceNo;
 
   if (mode === "applink") {
     challengeId = readOtpChallengeId(request);
-    const challenge = await getOtpChallenge(challengeId);
+    challenge = await getOtpChallenge(challengeId);
 
     if (!challenge || challenge.phoneE164 !== phoneE164) {
       const headers = new Headers(NO_STORE);
@@ -91,6 +96,43 @@ export async function POST(request) {
       }
 
       return verifyFailure(result, mode, headers);
+    }
+
+    // AppLink's OTP verify activates a paid subscription. Only REGISTERED and
+    // TRIAL may use the service; a pending or blocked charge must not sign in.
+    if (mode === "applink" && !canUseService(result.subscriptionStatus)) {
+      const headers = new Headers(NO_STORE);
+
+      if (challengeId) {
+        await deleteOtpChallenge(challengeId);
+        headers.append("Set-Cookie", clearOtpChallengeCookie());
+      }
+
+      if (normalizeSubscriptionStatus(result.subscriptionStatus) === "REG_PENDING") {
+        return Response.json(
+          { error: "The subscription charge is still pending." },
+          { status: 402, headers },
+        );
+      }
+
+      return Response.json(
+        { error: "The subscription is not active." },
+        { status: 403, headers },
+      );
+    }
+
+    if (mode === "applink") {
+      const status = normalizeSubscriptionStatus(result.subscriptionStatus);
+
+      await prisma.subscriptionState.upsert({
+        where: { phoneE164 },
+        update: { status, frequency: challenge?.disclosedFrequency ?? undefined },
+        create: {
+          phoneE164,
+          status,
+          frequency: challenge?.disclosedFrequency ?? null,
+        },
+      });
     }
 
     const user = await prisma.user.upsert({

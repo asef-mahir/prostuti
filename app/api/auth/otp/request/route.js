@@ -1,5 +1,6 @@
 import { getApplinkOtpAdapter, getAuthMode } from "../../../../../lib/applink/index.js";
 import { createOtpChallenge } from "../../../../../lib/applink/challenges.js";
+import { getSubscriptionTerms } from "../../../../../lib/applink/terms.js";
 import { createOtpChallengeCookie } from "../../../../../lib/auth/otp-cookie.js";
 import { mockAuthIsAvailable, normalizePhoneE164, readJsonObject } from "../../../../../lib/auth/validation.js";
 
@@ -45,6 +46,27 @@ export async function POST(request) {
     );
   }
 
+  let terms = null;
+
+  if (mode === "applink") {
+    terms = getSubscriptionTerms();
+    if (!terms) {
+      return Response.json(
+        { error: "Subscription terms are not configured." },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+
+    // AppLink treats OTP verification as consent to the subscription charge.
+    // Refuse to send a code until the user has seen and accepted the price.
+    if (body?.consent !== true) {
+      return Response.json(
+        { error: "Consent to the subscription charge is required." },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+  }
+
   try {
     const result = await getApplinkOtpAdapter().requestOtp({ phoneE164 });
     if (!result.accepted) return requestFailure(result);
@@ -53,6 +75,8 @@ export async function POST(request) {
       const challenge = await createOtpChallenge({
         phoneE164,
         referenceNo: result.referenceNo,
+        terms,
+        consentedAt: new Date(),
       });
 
       if (challenge.limited) {

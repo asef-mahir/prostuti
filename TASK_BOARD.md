@@ -33,7 +33,12 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Confirm SP/app approval and credentials
 - [x] Verify official OTP request/verify contract (official Applink skill + local mock server)
 - [x] Implement live adapter behind `AUTH_MODE=applink` (tested against the official mock only)
-- [ ] Test real approved number (blocked: approval, IP allowlist, OTP/subscription policy)
+- [x] Gate sign-in on an active subscription (`REGISTERED` / `TRIAL` only)
+- [x] Disclose the price and require explicit consent before OTP
+- [x] Add the AppLink subscriber notification callback
+- [ ] Deploy to Vercel and paste the callback URL in the portal
+- [ ] Enable OTP-based subscription in the portal and submit for approval
+- [ ] Test real approved number (blocked: approval and IP allowlist)
 - [ ] Capture redacted evidence
 - [x] Ensure mock mode is visibly labelled
 
@@ -57,10 +62,11 @@ Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped pro
 
 Phase 3 progress: the official OTP request/verify contract is verified, and a live adapter exists behind `AUTH_MODE=applink`. It was tested end to end against AppLink's official local mock server (request, verify, failure path, and the full browser route flow with a server-held `referenceNo`). No real AppLink call has been made, so the real-number test and evidence remain unchecked. `AUTH_MODE=mock` stays the default and is labelled in the UI.
 
+AppLink couples OTP to a paid subscription: a successful verify activates the subscription and charges it. The product decision is to accept a small daily charge (0.2 BDT/day in the portal) with the price disclosed before OTP. The login page now shows the price and requires an unticked consent checkbox; the disclosed terms are stored with the challenge. Sign-in and quiz start both accept only `REGISTERED` or `TRIAL`; `REG_PENDING` returns 402. Subscription state is mirrored from the new `/api/applink/subscription/notify` callback, which verifies the API password in constant time and never logs it. All of this was exercised against the official mock.
+
 Phase 3 blockers, all external:
 - SP/app approval and credentials are pending.
-- There is no hosted AppLink sandbox. Local development uses the official mock; integration testing needs the real API in **Limited Production** with whitelisted numbers. A non-whitelisted number returns `E1343`.
-- The Vercel egress IP is not static, and AppLink's "Allowed Host Address" field needs an IPv4 address. Static Vercel IPs cost $100/month per project, which is out of scope.
-- AppLink documents OTP verify as activating a subscription. We must confirm that OTP-only sign-in does not create a paid subscription or charge before enabling live mode.
+- There is no hosted AppLink sandbox. Local development uses the official mock; integration testing needs the real API in **Limited Production** with whitelisted numbers. A non-whitelisted number returns `E1343`, which also limits real charges to the team's own test numbers.
+- The Vercel egress IP is not static, and AppLink's "Allowed Host Address" field needs an IPv4 address. Static Vercel IPs cost $100/month per project, which is out of scope. Vercel can host the inbound callback, but live OTP calls must originate from a whitelisted machine.
 
-Next smallest task: send the follow-up AppLink message about (1) Limited Production whitelist and the IP allowlist, and (2) whether OTP-only verification creates a subscription or charge. Do not enable live mode until they answer.
+Next smallest task: deploy to Vercel with `AUTH_MODE=mock`, paste `https://<project>.vercel.app/api/applink/subscription/notify` into the portal, enable "Allow OTP API Based Subscription Requests", and submit the app for approval.

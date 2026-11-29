@@ -1,5 +1,7 @@
 import { randomInt } from "node:crypto";
 import { getSessionUserId } from "../../../../lib/auth/session.js";
+import { getAuthMode } from "../../../../lib/applink/index.js";
+import { canUseService } from "../../../../lib/applink/subscription.js";
 import { prisma } from "../../../../lib/prisma.js";
 import { QUIZ_SIZE } from "../../../../lib/quiz/rules.js";
 
@@ -21,6 +23,29 @@ export async function POST(request) {
   }
 
   try {
+    if (getAuthMode() === "applink") {
+      const user = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { phoneE164: true },
+      });
+
+      if (!user) {
+        return Response.json({ error: "Sign in to start a quiz." }, { status: 401 });
+      }
+
+      const subscription = await prisma.subscriptionState.findUnique({
+        where: { phoneE164: user.phoneE164 },
+        select: { status: true },
+      });
+
+      if (!subscription || !canUseService(subscription.status)) {
+        return Response.json(
+          { error: "Your subscription is not active." },
+          { status: 402 },
+        );
+      }
+    }
+
     const verifiedQuestions = await prisma.question.findMany({
       where: { examTrack: "BCS", verified: true },
       select: { id: true, prompt: true, options: true },

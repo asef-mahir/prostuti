@@ -87,6 +87,50 @@
   color: #1f4e79;
 }
 
+.consentBox {
+  display: grid;
+  gap: 7px;
+  padding: 13px 15px;
+  border: 1px solid #e6dcc4;
+  border-radius: 9px;
+  background: #fdf8ec;
+  color: #6b4e16;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.consentPrice,
+.consentHint {
+  margin: 0;
+}
+
+.consentHint {
+  color: #8a6d2f;
+  font-size: 11.5px;
+}
+
+.form .consentCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 2px;
+  color: #4a3a12;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form .consentCheck input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  padding: 0;
+  border-radius: 4px;
+  accent-color: var(--green);
+}
+
 .form {
   display: grid;
   gap: 12px;
@@ -133,7 +177,7 @@
 }
 
 .submitButton:disabled {
-  cursor: wait;
+  cursor: not-allowed;
   opacity: 0.68;
 }
 

@@ -25,8 +25,24 @@ Steps 1, 2, 3, 4 and 7 are done. Steps 5 and 6 are blocked on AppLink approval.
 | `lib/applink/index.js` | Selects the adapter from `AUTH_MODE`. Default is `mock`. |
 | `lib/applink/challenges.js` | `OtpChallenge` store: server-held `referenceNo`, 5-minute TTL, 5 attempts, 3 requests per 10 minutes. |
 | `lib/auth/otp-cookie.js` | HttpOnly challenge-id cookie, `Path=/api/auth/otp`, `Max-Age=300`. |
-| `app/api/auth/otp/request/route.js` | Live request flow, challenge creation, status mapping. |
-| `app/api/auth/otp/verify/route.js` | Challenge lookup, ownership check, verify, session issuance, challenge deletion. |
+| `app/api/auth/otp/request/route.js` | Live request flow, consent gate, challenge creation, status mapping. |
+| `app/api/auth/otp/verify/route.js` | Challenge lookup, ownership check, verify, subscription status gate, session issuance, challenge deletion. |
+| `app/api/applink/subscription/notify/route.js` | Subscriber notification callback: constant-time password check, state mirror, `S1000` acknowledgement. |
+| `lib/applink/subscription.js` | Status gate (`REGISTERED` / `TRIAL`), `tel:` → E.164 conversion, notification parsing, password redaction. |
+| `lib/applink/terms.js` | Reads the disclosed price and frequency from server-side environment variables. |
+
+### Subscription coupling (decided)
+
+AppLink has no OTP-only service. The OTP endpoints are enabled by the Subscription service, and a successful verify activates the subscription and charges it. The team accepted a small recurring charge (0.2 BDT/day configured in the portal).
+
+Consequences implemented:
+
+- The login page shows the price and frequency and requires an **unticked** consent checkbox before a code can be requested. The disclosed terms are stored on the `OtpChallenge` row.
+- Verify accepts only `REGISTERED` or `TRIAL`. `REG_PENDING` returns 402, other statuses return 403, and neither creates a session.
+- Quiz start re-checks the mirrored subscription status, so a cancelled or blocked subscriber cannot keep using a 7-day cookie.
+- The subscriber notification callback mirrors state changes (renewal failure, `STOP`, operator removal) into `SubscriptionState`.
+
+In Limited Production only whitelisted numbers can subscribe, so testing charges the team's own SIM only. Unsubscribe the test number after testing.
 
 ### Contract facts confirmed from the official skill
 
@@ -39,12 +55,16 @@ Steps 1, 2, 3, 4 and 7 are done. Steps 5 and 6 are blocked on AppLink approval.
 ### How it was verified (no live calls)
 
 - `tests/applink-live.test.js` runs the adapter against a local stub and covers success, `E1312`, `E1313`, wrong OTP, missing reference number, missing config, and timeout.
+- `tests/subscription.test.js` and `tests/subscription-terms.test.js` cover the status gate, `tel:` conversion, notification parsing, password redaction, and fail-closed terms.
 - The adapter was also run against AppLink's official `scripts/mock-applink.mjs`. The mock's `__report` returned **OK** for `otp-request` (sample), `otp-verify` (sample) and `otp-request` (fail scenario), meaning the outbound bodies match the published contract.
-- Full browser smoke in live mode against that mock: `/login` showed the "AppLink OTP" notice, `/api/auth/otp/request` returned no `referenceNo`, verify returned `{"authenticated":true,"mode":"applink"}` and redirected to `/quiz`. The `OtpChallenge` row was deleted after the successful verify.
+- Full browser smoke in live mode against that mock: `/login` showed the "AppLink OTP" notice with an unticked consent box and a disabled button, `/api/auth/otp/request` rejected a request without consent with 400, returned no `referenceNo` when consent was given, and verify returned `{"authenticated":true,"mode":"applink"}` and redirected to `/quiz`.
+- Callback smoke: `POST /api/applink/subscription/notify` with the configured password returned `S1000`, a wrong password returned 401, and the response never contained the password. The database mirrored `REGISTERED` / `daily`.
+- Status gate smoke: `/api/quiz/start` returned 201 while `REGISTERED`, 402 after an `UNREGISTERED` notification, and 201 again after restoring `REGISTERED`.
+- The `OtpChallenge` row was deleted after each successful verify.
 
 ### Blockers before step 5 (real number)
 
 1. SP/app approval and credentials are pending.
 2. AppLink has no hosted sandbox; integration testing needs **Limited Production** with whitelisted numbers.
-3. Vercel's outbound IP is not static and AppLink requires an IPv4 allowlist entry. Static Vercel IPs cost $100/month per project.
-4. AppLink documents OTP verify as activating a subscription. Confirm OTP-only sign-in creates no paid subscription or charge.
+3. Vercel's outbound IP is not static and AppLink requires an IPv4 allowlist entry. Static Vercel IPs cost $100/month per project. Vercel can host the inbound callback, but live OTP calls must come from a whitelisted machine.
+4. The portal requires a public HTTPS notification URL and does not allow disabling subscriber notifications for this app. Deploy to Vercel and paste `https://<project>.vercel.app/api/applink/subscription/notify` before submitting.
