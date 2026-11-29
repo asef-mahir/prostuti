@@ -36,7 +36,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Gate sign-in on an active subscription (`REGISTERED` / `TRIAL` only)
 - [x] Disclose the price and require explicit consent before OTP
 - [x] Add the AppLink subscriber notification callback
-- [ ] Deploy to Vercel and paste the callback URL in the portal
+- [x] Deploy to Vercel (https://prostuti-alpha.vercel.app, `AUTH_MODE=mock`)
+- [ ] Paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` in the portal
 - [ ] Enable OTP-based subscription in the portal and submit for approval
 - [ ] Test real approved number (blocked: approval and IP allowlist)
 - [ ] Capture redacted evidence
@@ -49,8 +50,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Drop SMS if it threatens core reliability
 
 ## Phase 5 — Release
-- [ ] Deploy to Vercel
-- [ ] Test full flow on deployed URL
+- [x] Deploy to Vercel (https://prostuti-alpha.vercel.app)
+- [x] Test full flow on deployed URL (mock sign-in, quiz start, progress)
 - [ ] Test mobile layout
 - [ ] Record 2-minute English demo
 - [ ] Finish 8-page English proposal PDF
@@ -64,9 +65,11 @@ Phase 3 progress: the official OTP request/verify contract is verified, and a li
 
 AppLink couples OTP to a paid subscription: a successful verify activates the subscription and charges it. The product decision is to accept a small daily charge (0.2 BDT/day in the portal) with the price disclosed before OTP. The login page now shows the price and requires an unticked consent checkbox; the disclosed terms are stored with the challenge. Sign-in and quiz start both accept only `REGISTERED` or `TRIAL`; `REG_PENDING` returns 402. Subscription state is mirrored from the new `/api/applink/subscription/notify` callback, which verifies the API password in constant time and never logs it. All of this was exercised against the official mock.
 
+Phase 3 deployment: the app is live at **https://prostuti-alpha.vercel.app** on Vercel Hobby, built from the GitHub repo, with `AUTH_MODE=mock` and `ALLOW_MOCK_OTP_IN_PRODUCTION=true`. Mock sign-in is labelled "মক OTP মোড" and shows the fixed `123456` code, so the public demo is usable while approval is pending. Production builds otherwise refuse mock OTP. Verified on the deployment: `/api/health` 200, mock request 200 with the code, verify 200, quiz start 201 with 10 questions and no answer keys, progress 200, wrong code 401, and the callback returns 503 `E1603` until `APPLINK_PASSWORD` exists.
+
 Phase 3 blockers, all external:
 - SP/app approval and credentials are pending.
 - There is no hosted AppLink sandbox. Local development uses the official mock; integration testing needs the real API in **Limited Production** with whitelisted numbers. A non-whitelisted number returns `E1343`, which also limits real charges to the team's own test numbers.
-- The Vercel egress IP is not static, and AppLink's "Allowed Host Address" field needs an IPv4 address. Static Vercel IPs cost $100/month per project, which is out of scope. Vercel can host the inbound callback, but live OTP calls must originate from a whitelisted machine.
+- The Vercel egress IP is not static, and AppLink's "Allowed Host Address" field needs an IPv4 address. Static Vercel IPs cost $100/month per project, which is out of scope. Vercel hosts the inbound callback, but live OTP calls must originate from a whitelisted machine.
 
-Next smallest task: deploy to Vercel with `AUTH_MODE=mock`, paste `https://<project>.vercel.app/api/applink/subscription/notify` into the portal, enable "Allow OTP API Based Subscription Requests", and submit the app for approval.
+Next smallest task: paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` into the portal, enable "Allow OTP API Based Subscription Requests", and submit the app for approval.

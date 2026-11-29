@@ -62,9 +62,15 @@ In Limited Production only whitelisted numbers can subscribe, so testing charges
 - Status gate smoke: `/api/quiz/start` returned 201 while `REGISTERED`, 402 after an `UNREGISTERED` notification, and 201 again after restoring `REGISTERED`.
 - The `OtpChallenge` row was deleted after each successful verify.
 
+### Deployed demo (Vercel)
+
+The app is live at **https://prostuti-alpha.vercel.app**, built from the GitHub repo on Vercel Hobby. It runs `AUTH_MODE=mock` with `ALLOW_MOCK_OTP_IN_PRODUCTION=true`, because Vercel's egress IP cannot be added to the AppLink allowlist. The login page labels mock mode ("মক OTP মোড") and shows the fixed `123456` code, so the public demo is usable before approval.
+
+Verified against the deployment: `/api/health` 200; mock OTP request 200 with the code; verify 200 and a `Secure`, `HttpOnly`, `SameSite=Lax` session cookie; `/api/quiz/start` 201 with 10 questions and no `correctOptionIndex`; `/api/progress` 200; a wrong code 401; browser UI shows the label and code with no console errors. The callback returns 503 `E1603` while `APPLINK_PASSWORD` is unset, and 401 `E1313` for a wrong password once it exists.
+
 ### Blockers before step 5 (real number)
 
 1. SP/app approval and credentials are pending.
 2. AppLink has no hosted sandbox; integration testing needs **Limited Production** with whitelisted numbers.
-3. Vercel's outbound IP is not static and AppLink requires an IPv4 allowlist entry. Static Vercel IPs cost $100/month per project. Vercel can host the inbound callback, but live OTP calls must come from a whitelisted machine.
-4. The portal requires a public HTTPS notification URL and does not allow disabling subscriber notifications for this app. Deploy to Vercel and paste `https://<project>.vercel.app/api/applink/subscription/notify` before submitting.
+3. Vercel's outbound IP is not static and AppLink requires an IPv4 allowlist entry. Static Vercel IPs cost $100/month per project. Vercel hosts the inbound callback, but live OTP calls must come from a whitelisted machine.
+4. The portal requires a public HTTPS notification URL and does not allow disabling subscriber notifications for this app. Paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` before submitting.
