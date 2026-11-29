@@ -107,7 +107,9 @@ export async function POST(request) {
       message: result.message,
     };
 
-    if (process.env.NODE_ENV === "development") {
+    // The mock code is fixed and public by design; show it whenever mock mode
+    // is enabled so the labelled demo stays usable outside local development.
+    if (mockAuthIsAvailable()) {
       response.developmentCode = result.developmentCode;
     }
 
