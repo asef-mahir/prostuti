@@ -9,6 +9,10 @@
 }
 
 .backLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 4px;
   position: absolute;
   top: 28px;
   left: max(22px, calc((100vw - 1080px) / 2));
@@ -182,6 +186,7 @@
 }
 
 .backButton {
+  min-height: 44px;
   justify-self: center;
   padding: 7px 10px;
   border: 0;

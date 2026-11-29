@@ -38,7 +38,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Add the AppLink subscriber notification callback
 - [x] Deploy to Vercel (https://prostuti-alpha.vercel.app, `AUTH_MODE=mock`)
 - [ ] Paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` in the portal
-- [ ] Enable OTP-based subscription in the portal and submit for approval
+- [ ] Verify notification URL and OTP-based subscription toggle in the submitted portal configuration
+- [x] Submit app for approval (user reports submitted; awaiting AppLink decision)
 - [ ] Test real approved number (blocked: approval and IP allowlist)
 - [ ] Capture redacted evidence
 - [x] Ensure mock mode is visibly labelled
@@ -52,7 +53,7 @@ Update this file after every coding session. Mark only work that is actually com
 ## Phase 5 — Release
 - [x] Deploy to Vercel (https://prostuti-alpha.vercel.app)
 - [x] Test full flow on deployed URL (mock sign-in, quiz start, progress)
-- [ ] Test mobile layout
+- [x] Test mobile layout at 320px and ~375px CSS viewport widths
 - [ ] Record 2-minute English demo
 - [ ] Finish 8-page English proposal PDF
 - [ ] Verify public repo/video/deployed URL
@@ -67,9 +68,11 @@ AppLink couples OTP to a paid subscription: a successful verify activates the su
 
 Phase 3 deployment: the app is live at **https://prostuti-alpha.vercel.app** on Vercel Hobby, built from the GitHub repo, with `AUTH_MODE=mock` and `ALLOW_MOCK_OTP_IN_PRODUCTION=true`. Mock sign-in is labelled "মক OTP মোড" and shows the fixed `123456` code, so the public demo is usable while approval is pending. Production builds otherwise refuse mock OTP. Verified on the deployment: `/api/health` 200, mock request 200 with the code, verify 200, quiz start 201 with 10 questions and no answer keys, progress 200, wrong code 401, and the callback returns 503 `E1603` until `APPLINK_PASSWORD` exists.
 
+Mobile layout audit: checked landing, login (phone and code states), quiz start and progress at 320px and approximately 375px CSS viewport widths; checked an active quiz at approximately 375px and a completed result at 320px. No horizontal overflow was found. Main buttons were at least 46px tall; expanded small brand/back/change-number links to a 44px minimum tap height. Result review is vertically long by design and scrolls normally.
+
 Phase 3 blockers, all external:
 - SP/app approval and credentials are pending.
 - There is no hosted AppLink sandbox. Local development uses the official mock; integration testing needs the real API in **Limited Production** with whitelisted numbers. A non-whitelisted number returns `E1343`, which also limits real charges to the team's own test numbers.
 - The Vercel egress IP is not static, and AppLink's "Allowed Host Address" field needs an IPv4 address. Static Vercel IPs cost $100/month per project, which is out of scope. Vercel hosts the inbound callback, but live OTP calls must originate from a whitelisted machine.
 
-Next smallest task: paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` into the portal, enable "Allow OTP API Based Subscription Requests", and submit the app for approval.
+The AppLink application has been submitted and is awaiting a decision. The exact notification URL and OTP toggle in the submitted portal configuration have not been independently verified. While waiting, the next smallest release task is recording the 2-minute English demo; the proposal PDF remains unfinished.
