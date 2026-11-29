@@ -1,6 +1,6 @@
 # PHASE 3 — Real Applink OTP
 
-Do not start until SP/app approval and credentials are confirmed.
+Do not make live AppLink calls until SP/app approval, credentials, an allowed static egress IP, and an approved test number are confirmed. The adapter and routes can be prepared before credentials arrive.
 
 1. Read the current official Applink OTP documentation and app-specific configuration.
 2. Confirm exact request/verify endpoints, fields, authentication headers, response codes and error/pending behavior.
@@ -21,7 +21,7 @@ Steps 1, 2, 3, 4 and 7 are done. Steps 5 and 6 are blocked on AppLink approval.
 | File | Purpose |
 | --- | --- |
 | `lib/applink/client.js` | Server-only POST helper. Injects credentials, 15-second timeout, branches on `statusCode` (AppLink returns HTTP 200 for failures). |
-| `lib/applink/live.js` | `requestOtp` / `verifyOtp` adapter. Converts `+8801...` to the published `tel:8801...` form. |
+| `lib/applink/live.js` | `requestOtp` / `verifyOtp` adapter. Restricts this app to Banglalink `019` numbers and converts `+88019...` to the published `tel:88019...` form. |
 | `lib/applink/index.js` | Selects the adapter from `AUTH_MODE`. Default is `mock`. |
 | `lib/applink/challenges.js` | `OtpChallenge` store: server-held `referenceNo`, 5-minute TTL, 5 attempts, 3 requests per 10 minutes. |
 | `lib/auth/otp-cookie.js` | HttpOnly challenge-id cookie, `Path=/api/auth/otp`, `Max-Age=300`. |
@@ -48,13 +48,14 @@ In Limited Production only whitelisted numbers can subscribe, so testing charges
 
 - `POST /otp/request`: `applicationId`, `password`, `subscriberId` (`tel:8801...`). Success is `S1000` with `referenceNo`.
 - `POST /otp/verify`: `applicationId`, `password`, `referenceNo`, `otp`. Success is `S1000`.
+- AppLink confirmed this provisioning accepts Banglalink numbers beginning `019` only. The application rejects other prefixes in both mock and live OTP flows.
 - AppLink returns **HTTP 200 even on failure**; always branch on `statusCode`.
 - OTP status codes used here: `S1000` success, `E1850` invalid OTP, `E1851` expired, `E1855` invalid reference, `E1313` authentication failure, `E1303` IP not allowed, `E1343` number not whitelisted.
 - An OTP is valid for five minutes. `referenceNo` must stay server-side.
 
 ### How it was verified (no live calls)
 
-- `tests/applink-live.test.js` runs the adapter against a local stub and covers success, `E1312`, `E1313`, wrong OTP, missing reference number, missing config, and timeout.
+- `tests/applink-live.test.js` runs the adapter against a local stub and covers the `019` restriction, success, `E1312`, `E1313`, wrong OTP, missing reference number, missing config, and timeout.
 - `tests/subscription.test.js` and `tests/subscription-terms.test.js` cover the status gate, `tel:` conversion, notification parsing, password redaction, and fail-closed terms.
 - The adapter was also run against AppLink's official `scripts/mock-applink.mjs`. The mock's `__report` returned **OK** for `otp-request` (sample), `otp-verify` (sample) and `otp-request` (fail scenario), meaning the outbound bodies match the published contract.
 - Full browser smoke in live mode against that mock: `/login` showed the "AppLink OTP" notice with an unticked consent box and a disabled button, `/api/auth/otp/request` rejected a request without consent with 400, returned no `referenceNo` when consent was given, and verify returned `{"authenticated":true,"mode":"applink"}` and redirected to `/quiz`.
@@ -72,5 +73,5 @@ Verified against the deployment: `/api/health` 200; mock OTP request 200 with th
 
 1. SP/app approval and credentials are pending.
 2. AppLink has no hosted sandbox; integration testing needs **Limited Production** with whitelisted numbers.
-3. Vercel's outbound IP is not static and AppLink requires an IPv4 allowlist entry. Static Vercel IPs cost $100/month per project. Vercel hosts the inbound callback, but live OTP calls must come from a whitelisted machine.
+3. AppLink requires the static egress IPv4 of the machine making API calls. The ISP address observed via ipify changes, so it is not confirmed static. Vercel Hobby also has changing egress; Vercel Static IPs are a Pro add-on at $100/month per project plus private data transfer. A developer ISP IP only works when the backend call originates from that network, not from Vercel.
 4. The portal requires a public HTTPS notification URL and does not allow disabling subscriber notifications for this app. Paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` before submitting.

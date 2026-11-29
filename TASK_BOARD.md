@@ -33,6 +33,7 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Confirm SP/app approval and credentials
 - [x] Verify official OTP request/verify contract (official Applink skill + local mock server)
 - [x] Implement live adapter behind `AUTH_MODE=applink` (tested against the official mock only)
+- [x] Restrict OTP numbers to AppLink-confirmed Banglalink `019` prefix (client, server, adapter, callback mapping)
 - [x] Gate sign-in on an active subscription (`REGISTERED` / `TRIAL` only)
 - [x] Disclose the price and require explicit consent before OTP
 - [x] Add the AppLink subscriber notification callback
@@ -60,7 +61,7 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Submit before deadline
 
 ## Current blocker / next task
-Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. The mock login accepts local Bangladeshi `01...` numbers and normalizes them server-side. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.
+Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.
 
 Phase 3 progress: the official OTP request/verify contract is verified, and a live adapter exists behind `AUTH_MODE=applink`. It was tested end to end against AppLink's official local mock server (request, verify, failure path, and the full browser route flow with a server-held `referenceNo`). No real AppLink call has been made, so the real-number test and evidence remain unchecked. `AUTH_MODE=mock` stays the default and is labelled in the UI.
 
@@ -73,6 +74,6 @@ Mobile layout audit: checked landing, login (phone and code states), quiz start 
 Phase 3 blockers, all external:
 - SP/app approval and credentials are pending.
 - There is no hosted AppLink sandbox. Local development uses the official mock; integration testing needs the real API in **Limited Production** with whitelisted numbers. A non-whitelisted number returns `E1343`, which also limits real charges to the team's own test numbers.
-- The Vercel egress IP is not static, and AppLink's "Allowed Host Address" field needs an IPv4 address. Static Vercel IPs cost $100/month per project, which is out of scope. Vercel hosts the inbound callback, but live OTP calls must originate from a whitelisted machine.
+- AppLink requires a static egress IP from the machine making API calls. The ISP IP observed through ipify changes and is not confirmed static. Vercel Hobby egress is also not static; Vercel Static IPs are a Pro add-on at $100/month per project plus private data transfer. An ISP IP only helps when the backend call actually originates from that ISP connection; it does not allowlist Vercel.
 
-The AppLink application has been submitted and is awaiting a decision. The exact notification URL and OTP toggle in the submitted portal configuration have not been independently verified. While waiting, the next smallest release task is recording the 2-minute English demo; the proposal PDF remains unfinished.
+The AppLink application has been submitted and is awaiting a decision. The exact notification URL and OTP toggle in the submitted portal configuration have not been independently verified. The 019-only validation is complete. Before live OTP can run, choose an approved static-egress path; do not put AppLink credentials in the browser or add an unapproved proxy backend. The app's mock/public demo remains available while credentials and an IP solution are pending.

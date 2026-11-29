@@ -44,7 +44,9 @@ export default function LoginClient({ mode = "mock", terms = null }) {
       const result = await response.json();
 
       if (response.status === 400) {
-        throw new Error("বাংলাদেশি মোবাইল নম্বরটি ১১ সংখ্যায় লিখুন, যেমন 019XXXXXXXX।");
+        throw new Error(
+          "শুধু 019 দিয়ে শুরু হওয়া ১১ সংখ্যার Banglalink নম্বর দিন, যেমন 019XXXXXXXX। চাইলে +88019XXXXXXXX ফরম্যাটেও দিতে পারেন।",
+        );
       }
       if (response.status === 403) {
         throw new Error("এই নম্বরটি এখনো AppLink পরীক্ষার জন্য চালু হয়নি।");
@@ -131,7 +133,7 @@ export default function LoginClient({ mode = "mock", terms = null }) {
         <h1 id="login-title">{step === "phone" ? "শুরু করুন" : "ফোন নম্বর যাচাই করুন"}</h1>
         <p className={styles.intro}>
           {step === "phone"
-            ? "আপনার ফোন নম্বর দিয়ে অনুশীলন শুরু করুন।"
+            ? "Banglalink 019 নম্বর দিয়ে অনুশীলন শুরু করুন।"
             : isLive
               ? `${phoneE164} নম্বরে কোড পাঠানো হয়েছে।`
               : `${phoneE164} নম্বরের জন্য কোড দিন।`}
@@ -151,7 +153,7 @@ export default function LoginClient({ mode = "mock", terms = null }) {
 
         {step === "phone" ? (
           <form className={styles.form} onSubmit={requestOtp}>
-            <label htmlFor="phone">মোবাইল নম্বর</label>
+            <label htmlFor="phone">মোবাইল নম্বর (শুধু Banglalink)</label>
             <input
               id="phone"
               name="phoneE164"

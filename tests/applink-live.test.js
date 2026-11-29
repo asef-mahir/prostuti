@@ -33,7 +33,7 @@ before(async () => {
           return;
         }
 
-        if (body.subscriberId !== "tel:8801700000000") {
+        if (body.subscriberId !== "tel:8801900000000") {
           response.end(JSON.stringify({ statusCode: "E1312", statusDetail: "Invalid request." }));
           return;
         }
@@ -60,7 +60,7 @@ before(async () => {
             version: "1.0",
             statusCode: "S1000",
             subscriptionStatus: "REGISTERED",
-            subscriberId: "tel:8801700000000",
+            subscriberId: "tel:8801900000000",
             statusDetail: "Success",
           }),
         );
@@ -91,14 +91,15 @@ after(async () => {
 });
 
 test("subscriber ids use the tel: form published for OTP", () => {
-  assert.equal(toApplinkSubscriberId("+8801700000000"), "tel:8801700000000");
+  assert.equal(toApplinkSubscriberId("+8801900000000"), "tel:8801900000000");
+  assert.equal(toApplinkSubscriberId("+8801700000000"), null);
   assert.equal(toApplinkSubscriberId("01700000000"), null);
   assert.equal(toApplinkSubscriberId(""), null);
 });
 
 test("live OTP request returns a reference number without exposing credentials", async () => {
   const adapter = createLiveApplinkOtpAdapter();
-  const result = await adapter.requestOtp({ phoneE164: "+8801700000000" });
+  const result = await adapter.requestOtp({ phoneE164: "+8801900000000" });
 
   assert.equal(result.accepted, true);
   assert.equal(result.mode, "applink");
@@ -106,9 +107,25 @@ test("live OTP request returns a reference number without exposing credentials",
   assert.equal(result.referenceNo, "REF123");
 });
 
+test("live OTP adapter rejects non-Banglalink numbers before making a request", async () => {
+  let called = false;
+  const adapter = createLiveApplinkOtpAdapter({
+    fetchImpl: async () => {
+      called = true;
+      throw new Error("should not make an outbound request");
+    },
+  });
+
+  const result = await adapter.requestOtp({ phoneE164: "+8801700000000" });
+
+  assert.equal(result.accepted, false);
+  assert.equal(result.statusCode, "E1312");
+  assert.equal(called, false);
+});
+
 test("HTTP 200 with an error statusCode is treated as a failure", async () => {
   const adapter = createLiveApplinkOtpAdapter();
-  const result = await adapter.requestOtp({ phoneE164: "+8801700000001" });
+  const result = await adapter.requestOtp({ phoneE164: "+8801900000001" });
 
   assert.equal(result.accepted, false);
   assert.equal(result.statusCode, "E1312");
@@ -117,7 +134,7 @@ test("HTTP 200 with an error statusCode is treated as a failure", async () => {
 test("live OTP verify accepts the correct code", async () => {
   const adapter = createLiveApplinkOtpAdapter();
   const result = await adapter.verifyOtp({
-    phoneE164: "+8801700000000",
+    phoneE164: "+8801900000000",
     code: "123456",
     referenceNo: "REF123",
   });
@@ -129,7 +146,7 @@ test("live OTP verify accepts the correct code", async () => {
 test("live OTP verify rejects a wrong code", async () => {
   const adapter = createLiveApplinkOtpAdapter();
   const result = await adapter.verifyOtp({
-    phoneE164: "+8801700000000",
+    phoneE164: "+8801900000000",
     code: "000000",
     referenceNo: "REF123",
   });
@@ -140,7 +157,7 @@ test("live OTP verify rejects a wrong code", async () => {
 
 test("verify refuses to call AppLink without a server-held reference number", async () => {
   const adapter = createLiveApplinkOtpAdapter();
-  const result = await adapter.verifyOtp({ phoneE164: "+8801700000000", code: "123456" });
+  const result = await adapter.verifyOtp({ phoneE164: "+8801900000000", code: "123456" });
 
   assert.equal(result.verified, false);
   assert.equal(result.statusCode, "E1855");

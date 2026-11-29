@@ -33,7 +33,9 @@ test("subscription statuses normalise before comparison", () => {
 });
 
 test("callback subscriber ids convert to stored E.164 numbers", () => {
-  assert.equal(fromApplinkSubscriberId("tel:8801700000000"), "+8801700000000");
+  assert.equal(fromApplinkSubscriberId("tel:8801900000000"), "+8801900000000");
+  assert.equal(fromApplinkSubscriberId("tel:8801700000000"), null);
+  assert.equal(fromApplinkSubscriberId("tel:8801400000000"), null);
   assert.equal(fromApplinkSubscriberId("tel:8801"), null);
   assert.equal(fromApplinkSubscriberId("tel:abc"), null);
   assert.equal(fromApplinkSubscriberId("tel: 8801700000000"), null);
@@ -42,14 +44,14 @@ test("callback subscriber ids convert to stored E.164 numbers", () => {
 
 test("a documented notification body is parsed", () => {
   const parsed = parseSubscriptionNotification({
-    subscriberId: "tel:8801700000000",
+    subscriberId: "tel:8801900000000",
     status: "registered",
     frequency: "DAILY",
     password: "not-returned",
   });
 
   assert.deepEqual(parsed, {
-    phoneE164: "+8801700000000",
+    phoneE164: "+8801900000000",
     status: "REGISTERED",
     frequency: "daily",
   });
@@ -60,14 +62,14 @@ test("notifications the app cannot map are ignored", () => {
     parseSubscriptionNotification({ subscriberId: "masked-value", status: "REGISTERED" }),
     null,
   );
-  assert.equal(parseSubscriptionNotification({ subscriberId: "tel:8801700000000" }), null);
+  assert.equal(parseSubscriptionNotification({ subscriberId: "tel:8801900000000" }), null);
   assert.equal(parseSubscriptionNotification(null), null);
   assert.equal(parseSubscriptionNotification([]), null);
 });
 
 test("redaction removes the password without mutating the original body", () => {
   const body = {
-    subscriberId: "tel:8801700000000",
+    subscriberId: "tel:8801900000000",
     status: "REGISTERED",
     password: "secret",
   };

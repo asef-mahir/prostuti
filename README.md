@@ -27,7 +27,7 @@ Requirements: Node.js 20.12 or newer and npm.
 6. Start the site with `npm run dev`, then open `http://localhost:3000`. Check `http://localhost:3000/api/health` for the health endpoint.
 
 The mock OTP adapter is development-only, uses code `123456`, and does not send an SMS. It is not a real Applink integration.
-The login form accepts a local Bangladeshi mobile number (`01XXXXXXXXX`) or `+8801XXXXXXXXX`; the server normalizes either format before saving it.
+The login form accepts only a Banglalink number beginning with `019`: local `019XXXXXXXX` or international `+88019XXXXXXXX`. The server enforces this for both mock and live OTP; other operator prefixes are rejected.
 
 The current development login uses a signed, stateless HTTP-only cookie with a seven-day expiry. Logout clears the browser cookie, but individual sessions are not server-revocable before expiry.
 
