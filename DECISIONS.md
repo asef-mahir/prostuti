@@ -12,6 +12,7 @@
 - Server-side scoring; no answer-key leakage before submission.
 - Applink OTP is primary live integration; SMS is stretch.
 - Mock OTP is for development only and must be labelled.
+- Production builds refuse mock OTP unless `ALLOW_MOCK_OTP_IN_PRODUCTION` is exactly `"true"`. The public Vercel demo sets it so the deployed site stays demoable while AppLink approval is pending; it can never enable mock mode while `AUTH_MODE=applink`. The UI label reads "মক OTP মোড" and states that no SMS is sent.
 - For this JavaScript-only sprint, use Prisma 6.12.0 with `prisma-client-js`. Prisma 7's recommended generator emits TypeScript source; recheck compatibility and security before any major-version upgrade.
 - Applink has no hosted sandbox. Local development uses the official `mock-applink.mjs` from the Applink skill; integration testing uses the real API in **Limited Production** with whitelisted numbers (non-whitelisted numbers get `E1343`). The mock lives outside this repo because its licence is proprietary.
 - The live Applink adapter stays behind `AUTH_MODE=applink`; `AUTH_MODE=mock` remains the default. Live mode is not enabled until approval, credentials, the IP allowlist, and the OTP/subscription policy are confirmed.

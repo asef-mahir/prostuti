@@ -144,7 +144,7 @@ export default function LoginClient({ mode = "mock", terms = null }) {
           </div>
         ) : (
           <div className={styles.mockNotice} role="note">
-            <strong>ডেভেলপমেন্ট মক মোড</strong>
+            <strong>মক OTP মোড</strong>
             <span>এটি আসল AppLink OTP নয়; কোনো SMS পাঠানো হয় না।</span>
           </div>
         )}
