@@ -26,6 +26,12 @@ test("mock OTP is available in development", () => {
   restore();
 });
 
+test("an unset AUTH_MODE behaves like the documented mock default", () => {
+  setEnv({ NODE_ENV: "development" });
+  assert.equal(mockAuthIsAvailable(), true);
+  restore();
+});
+
 test("a production build refuses mock OTP by default", () => {
   setEnv({ AUTH_MODE: "mock", NODE_ENV: "production" });
   assert.equal(mockAuthIsAvailable(), false);

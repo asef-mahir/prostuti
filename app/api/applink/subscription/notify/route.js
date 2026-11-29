@@ -10,12 +10,21 @@ const NO_STORE = { "Cache-Control": "no-store" };
 const ACKNOWLEDGED = { statusCode: "S1000", statusDetail: "Success" };
 
 /**
+ * An unconfigured password fails closed: the callback is public, so accepting
+ * anything until credentials arrive would let a stranger rewrite status.
+ */
+function applinkPasswordConfigured() {
+  const expected = process.env.APPLINK_PASSWORD;
+  return typeof expected === "string" && expected.length > 0;
+}
+
+/**
  * The body carries our own AppLink API password. Compare it in constant time
  * and never let it reach a log, a response or the rest of the handler.
  */
 function passwordMatches(provided) {
   const expected = process.env.APPLINK_PASSWORD;
-  if (typeof expected !== "string" || expected.length === 0) return true;
+  if (typeof expected !== "string" || expected.length === 0) return false;
   if (typeof provided !== "string") return false;
 
   const providedBytes = Buffer.from(provided);
@@ -35,6 +44,13 @@ export async function POST(request) {
     return Response.json(
       { statusCode: "E1312", statusDetail: "Invalid request" },
       { status: 400, headers: NO_STORE },
+    );
+  }
+
+  if (!applinkPasswordConfigured()) {
+    return Response.json(
+      { statusCode: "E1603", statusDetail: "Temporary system error" },
+      { status: 503, headers: NO_STORE },
     );
   }
 
