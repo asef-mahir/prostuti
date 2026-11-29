@@ -18,14 +18,18 @@ function restore() {
 }
 
 test("subscription terms come from server-side configuration", () => {
-  process.env[PRICE_KEY] = "0.2";
+  process.env[PRICE_KEY] = "1";
   process.env[FREQUENCY_KEY] = "daily";
 
   assert.deepEqual(getSubscriptionTerms(), {
-    priceBdt: "0.2",
+    priceBdt: "1",
     frequency: "daily",
     frequencyLabel: "দিন",
   });
+
+  // The portal shows "1.00"; a decimal form must parse to the same value.
+  process.env[PRICE_KEY] = "1.00";
+  assert.equal(getSubscriptionTerms().priceBdt, "1.00");
 
   restore();
 });

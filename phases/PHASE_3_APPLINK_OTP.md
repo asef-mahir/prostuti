@@ -33,7 +33,7 @@ Steps 1, 2, 3, 4 and 7 are done. Steps 5 and 6 are blocked on AppLink approval.
 
 ### Subscription coupling (decided)
 
-AppLink has no OTP-only service. The OTP endpoints are enabled by the Subscription service, and a successful verify activates the subscription and charges it. The team accepted a small recurring charge (0.2 BDT/day configured in the portal).
+AppLink has no OTP-only service. The OTP endpoints are enabled by the Subscription service, and a successful verify activates the subscription and charges it. The portal's daily charging dropdown starts at 1.00 BDT, so the team accepted 1 BDT/day.
 
 Consequences implemented:
 
