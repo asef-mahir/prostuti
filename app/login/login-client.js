@@ -175,7 +175,9 @@ export default function LoginClient({ mode = "mock", terms = null }) {
                   </strong>{" "}
                   চার্জ প্রযোজ্য।
                 </p>
-                <p className={styles.consentHint}>বাতিল করতে STOP লিখুন।</p>
+                <p className={styles.consentHint}>
+                  সাইন ইন করার পর সাবস্ক্রিপশন পেজ থেকে যেকোনো সময় বাতিল করতে পারবেন।
+                </p>
                 <label className={styles.consentCheck} htmlFor="consent">
                   <input
                     id="consent"

@@ -6,7 +6,29 @@ import { mockAuthIsAvailable, normalizePhoneE164, readJsonObject } from "../../.
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
+function safeErrorDetails(error) {
+  return {
+    name: typeof error?.name === "string" ? error.name : "Error",
+    statusCode: typeof error?.statusCode === "string" ? error.statusCode : null,
+    code: typeof error?.code === "string" ? error.code : null,
+    retryable: error?.retryable === true,
+    configuration: error?.configuration === true,
+  };
+}
+
+function safeStatusDetail(value) {
+  if (typeof value !== "string") return null;
+  const password = process.env.APPLINK_PASSWORD;
+  const redacted = password ? value.split(password).join("[redacted]") : value;
+  return redacted.slice(0, 200);
+}
+
 function requestFailure(result) {
+  console.warn("[otp/request] AppLink rejected", {
+    statusCode: result.statusCode,
+    statusDetail: safeStatusDetail(result.statusDetail),
+  });
+
   if (result.statusCode === "E1343") {
     return Response.json(
       { error: "This number is not enabled for testing yet." },
@@ -114,7 +136,8 @@ export async function POST(request) {
     }
 
     return Response.json(response, { headers: NO_STORE });
-  } catch {
+  } catch (error) {
+    console.error("[otp/request] failed", safeErrorDetails(error));
     return Response.json(
       { error: "OTP request is unavailable." },
       { status: 503, headers: NO_STORE },
