@@ -45,7 +45,7 @@ export default function LoginClient({ mode = "mock", terms = null }) {
 
       if (response.status === 400) {
         throw new Error(
-          "শুধু 019 দিয়ে শুরু হওয়া ১১ সংখ্যার Banglalink নম্বর দিন, যেমন 019XXXXXXXX। চাইলে +88019XXXXXXXX ফরম্যাটেও দিতে পারেন।",
+          "শুধু 019 দিয়ে শুরু হওয়া ১১ সংখ্যার Banglalink নম্বর দিন, যেমন 019XXXXXXXX। +88019XXXXXXXX বা 88019XXXXXXXX ফরম্যাটেও দিতে পারেন।",
         );
       }
       if (response.status === 403) {
