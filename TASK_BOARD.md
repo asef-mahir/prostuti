@@ -85,13 +85,19 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Allow learners to answer and check saved questions in the saved collection
 - [x] Apply additive migration `20261214120000_add_saved_questions` to the shared database; verify migration status
 
-### Milestone 3 — Content expansion and release polish
-- [ ] Create subject/topic coverage map and expand reviewed content in batches
-- [ ] Update landing page feature list to match shipped capabilities
-- [ ] Test answer-key non-disclosure, auth/ownership, empty states, and mobile UX
+### Milestone 3 — Coverage map and landing page
+- [x] Create subject/topic coverage map from the BPSC syllabus and current verified seed set
+- [x] Update landing page feature list and current coverage disclosure to match shipped capabilities
+- [x] Run the existing suite covering answer-key protection, authentication, saved-question ownership, and empty question topics
+- [x] Review the landing page at the available 672px browser viewport; no horizontal overflow
+
+### Milestone 4 — Reviewed question expansion and release checks
+- [ ] Add new team-reviewed question batches with confirmed answers, explanations, and sources
+- [ ] Run final responsive checks at 320px and 375px after content expansion
+- [ ] Recheck answer-key non-disclosure, auth/ownership isolation, and empty states before release
 
 ## Current next task
-Preparation-platform Milestone 2 is complete. Saved-question storage is an additive migration; migration `20261214120000_add_saved_questions` was applied to the shared database and `prisma migrate status` confirmed all migrations are applied. Authenticated list/save/remove APIs are scoped to the signed-in user. Topic MCQs use a toggleable bookmark icon with Bangla labels, and saved questions remain answerable in **সংরক্ষিত প্রশ্ন**. No question seed or user-data operation was run. Next: Milestone 3 — question-bank coverage and release polish.
+Preparation-platform Milestones 0–3 are complete. The BPSC coverage snapshot is in `QUESTION_BANK_COVERAGE.md`; the landing page now describes the current study, bookmark, and quiz flows and discloses the present 20-question coverage. The current seed bank covers only Bangladesh বিষয়াবলি (সংবিধান: ১৫; সুন্দরবন: ৫). No additional team-reviewed question batch has been supplied, so no new questions have been added or marked verified. Next: obtain reviewed content for Milestone 4; then run the final narrow-screen/release checks.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 
