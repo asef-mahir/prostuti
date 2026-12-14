@@ -1,22 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BCS_PRELIMINARY_SYLLABUS_URL } from "../../lib/questions/bcs-syllabus.js";
 import styles from "./prepare.module.css";
 
-const OPTION_LABELS = ["ক", "খ", "গ", "ঘ"];
-
 export default function PrepareClient() {
   const [subjects, setSubjects] = useState([]);
   const [selectedSubject, setSelectedSubject] = useState("");
-  const [selectedTopic, setSelectedTopic] = useState(null);
-  const [questions, setQuestions] = useState([]);
-  const [nextCursor, setNextCursor] = useState(null);
   const [catalogState, setCatalogState] = useState("loading");
-  const [questionState, setQuestionState] = useState("idle");
   const [error, setError] = useState("");
-  const requestSequence = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,61 +47,9 @@ export default function PrepareClient() {
     };
   }, []);
 
-  async function loadTopicQuestions(topicGroup, cursor = null) {
-    const requestId = ++requestSequence.current;
-    const params = new URLSearchParams({
-      subject: selectedSubject,
-      topicGroup,
-      limit: "10",
-    });
-    if (cursor) params.set("after", cursor);
-
-    setQuestionState(cursor ? "loading-more" : "loading");
-    setError("");
-
-    try {
-      const response = await fetch(`/api/questions?${params.toString()}`, { cache: "no-store" });
-      const result = await response.json();
-      if (requestId !== requestSequence.current) return;
-
-      if (response.status === 401) {
-        setCatalogState("unauthenticated");
-        setQuestionState("idle");
-        return;
-      }
-      if (response.status === 402) {
-        setCatalogState("subscription-required");
-        setQuestionState("idle");
-        return;
-      }
-      if (!response.ok) throw new Error("প্রশ্নগুলো এখন লোড করা যাচ্ছে না।");
-
-      setQuestions((current) => cursor ? [...current, ...result.questions] : result.questions);
-      setNextCursor(result.nextCursor ?? null);
-      setQuestionState("ready");
-    } catch (loadError) {
-      if (requestId !== requestSequence.current) return;
-      setError(loadError.message || "প্রশ্নগুলো এখন লোড করা যাচ্ছে না।");
-      setQuestionState("error");
-    }
-  }
-
   function chooseSubject(subject) {
     if (subject.questionCount === 0) return;
-    requestSequence.current += 1;
     setSelectedSubject(subject.name);
-    setSelectedTopic(null);
-    setQuestions([]);
-    setNextCursor(null);
-    setError("");
-    setQuestionState("idle");
-  }
-
-  function chooseTopic(topic) {
-    setSelectedTopic(topic.topic);
-    setQuestions([]);
-    setNextCursor(null);
-    loadTopicQuestions(topic.topic);
   }
 
   const activeSubject = subjects.find((subject) => subject.name === selectedSubject);
@@ -212,81 +153,27 @@ export default function PrepareClient() {
               </div>
 
               <div className={styles.topicGrid}>
-                {activeSubject.topics.map((topic) => (
-                  <button
-                    className={`${styles.topicCard} ${selectedTopic === topic.topic ? styles.topicActive : ""}`}
-                    key={topic.topic}
-                    type="button"
-                    onClick={() => chooseTopic(topic)}
-                    aria-pressed={selectedTopic === topic.topic}
-                  >
-                    <span>{topic.topic}</span>
-                    <strong>{topic.questionCount}টি প্রশ্ন <span aria-hidden="true">→</span></strong>
-                  </button>
-                ))}
-              </div>
-            </section>
-          )}
+                {activeSubject.topics.map((topic) => {
+                  const params = new URLSearchParams({
+                    subject: activeSubject.name,
+                    topicGroup: topic.topic,
+                  });
 
-          {selectedTopic && (
-            <section className={styles.questionsSection} aria-labelledby="questions-title">
-              <div className={styles.sectionHeading}>
-                <div>
-                  <p className={styles.eyebrow}>{activeSubject?.name} · {selectedTopic}</p>
-                  <h2 id="questions-title">প্রশ্নগুলো</h2>
-                </div>
+                  return (
+                    <Link
+                      className={styles.topicCard}
+                      key={topic.topic}
+                      href={`/prepare/topic?${params.toString()}`}
+                    >
+                      <span>{topic.topic}</span>
+                      <strong>{topic.questionCount}টি প্রশ্ন <span aria-hidden="true">→</span></strong>
+                    </Link>
+                  );
+                })}
               </div>
-
-              {questionState === "loading" && (
-                <p className={styles.status} role="status">প্রশ্ন লোড হচ্ছে…</p>
-              )}
-              {questionState === "error" && (
-                <p className={styles.error} role="alert">{error}</p>
-              )}
-              {questionState === "ready" && questions.length === 0 && (
-                <p className={styles.emptyState}>এই টপিকে এখনো কোনো যাচাইকৃত প্রশ্ন নেই।</p>
-              )}
-              {questions.length > 0 && (
-                <div className={styles.questionList}>
-                  {questions.map((question, index) => (
-                    <article className={styles.questionCard} key={question.id}>
-                      <div className={styles.questionTopline}>
-                        <span>প্রশ্ন {index + 1}</span>
-                        <span>{question.topic}</span>
-                      </div>
-                      <h3>{question.prompt}</h3>
-                      <ol className={styles.options}>
-                        {question.options.map((option, optionIndex) => (
-                          <li key={`${question.id}-${optionIndex}`}>
-                            <span>{OPTION_LABELS[optionIndex] ?? optionIndex + 1}</span>
-                            <p>{option}</p>
-                          </li>
-                        ))}
-                      </ol>
-                    </article>
-                  ))}
-                </div>
-              )}
-              {error && questionState === "loading-more" && (
-                <p className={styles.error} role="alert">{error}</p>
-              )}
-              {nextCursor && (
-                <button
-                  className={styles.moreButton}
-                  type="button"
-                  disabled={questionState === "loading-more"}
-                  onClick={() => loadTopicQuestions(selectedTopic, nextCursor)}
-                >
-                  {questionState === "loading-more" ? "লোড হচ্ছে…" : "আরও প্রশ্ন দেখুন"}
-                </button>
-              )}
             </section>
           )}
         </>
-      )}
-
-      {error && catalogState === "ready" && questionState !== "error" && questionState !== "loading-more" && (
-        <p className={styles.error} role="alert">{error}</p>
       )}
     </main>
   );

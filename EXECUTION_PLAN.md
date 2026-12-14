@@ -17,10 +17,9 @@ Use server route handlers and small service modules. Prisma is server-side only.
 Deliver sequentially; preserve the existing timed quiz as a separate mode.
 
 0. Audit current schema, seed bank, auth boundaries, and quiz answer-reveal flow; agree on study-mode behavior and UX copy.
-1. Define a syllabus-aligned subject/topic taxonomy; map the current reviewed questions; add authenticated browse/read APIs that return only verified questions and never return answer keys.
-2. Build an untimed, scrollable study flow. The learner submits an answer before the server returns correctness, explanation, and verified source details when available.
-3. Add per-user saved questions, a separate **সংরক্ষিত প্রশ্ন** view, and practice from that set. Enforce signed-in ownership and uniqueness per user/question.
-4. Expand the bank in reviewed batches and update the landing page to describe features that are actually available. Test mobile UX, ownership isolation, and answer-key protection.
+1. Define a syllabus-aligned subject/topic taxonomy; map reviewed questions; browse topics on the catalog page and open each topic on its own scrollable MCQ page. Learners select and submit one answer at a time; the server then reveals that question's correctness, explanation, and available source. No timer, aggregate score, or global answer reveal.
+2. Add per-user saved questions, a separate **সংরক্ষিত প্রশ্ন** view, and practice from that set. Enforce signed-in ownership and uniqueness per user/question.
+3. Expand the bank in reviewed batches and update the landing page to describe features that are actually available. Test mobile UX, ownership isolation, and answer-key protection.
 
 Content work can proceed alongside implementation after the taxonomy is agreed. Do not choose a volume target until the coverage map and review capacity are known. No admin CMS, personal notes, automatic mistake set, AI planner, streaks, or leaderboard in this first expansion.
 
@@ -36,6 +35,7 @@ The preliminary subject names and mark weights follow the BPSC BCS examination p
 - GET /api/progress
 - GET /api/questions/catalog (signed-in, active subscribers in AppLink mode)
 - GET /api/questions?subject=...&topicGroup=...&limit=...&after=... (verified question preview; no answer keys)
+- POST /api/questions/[id]/answer (one selected option; returns that question's answer/explanation after submission)
 - POST /api/integrations/applink/sms/send (stretch only)
 
 ## Data concepts

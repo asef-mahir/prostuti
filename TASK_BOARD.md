@@ -74,24 +74,22 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Add authenticated subject/topic browse API with verified-question counts
 - [x] Add paginated verified-question listing that excludes answer keys
 - [x] Build the **বিষয়ভিত্তিক অনুশীলন** subject/topic browser
+- [x] Open a selected topic on its own scrollable question page
+- [x] Render selectable MCQs and check one submitted answer at a time, without timer or overall score
+- [x] Return correctness, explanation, and source only after that question is submitted; allow per-question collapse, not global reveal
 
-### Milestone 2 — Study flow
-- [ ] Build untimed, scrollable study questions with answer selection and explicit submit/check action
-- [ ] Return correctness, explanation, and available verified source only after server-side answer check
-- [ ] Add loading, empty, and error states; test mobile layout
-
-### Milestone 3 — Saved questions
+### Milestone 2 — Saved questions
 - [ ] Add per-user saved-question persistence with unique user/question pairs
 - [ ] Add authenticated save/remove/list APIs and user-isolation tests
 - [ ] Build **সংরক্ষিত প্রশ্ন** view, **পরে দেখব** action, and practice-from-saved flow
 
-### Milestone 4 — Content expansion and release polish
+### Milestone 3 — Content expansion and release polish
 - [ ] Create subject/topic coverage map and expand reviewed content in batches
 - [ ] Update landing page feature list to match shipped capabilities
 - [ ] Test answer-key non-disclosure, auth/ownership, empty states, and mobile UX
 
 ## Current next task
-Preparation-platform Milestone 1 is complete. The browser follows the official BPSC preliminary subject list and mark weights; current verified questions remain under their existing subject and are grouped into **সংবিধান (১৫)** and **সুন্দরবন (৫)**. Authenticated catalog and paginated preview APIs return verified questions only and omit answer keys/explanations. No database migration or seed operation was run. Next: Milestone 2 — build the untimed answer-and-explanation study flow.
+Preparation-platform Milestone 1 is complete. The browser follows the official BPSC preliminary subject list and mark weights; current verified questions remain under their existing subject and are grouped into **সংবিধান (১৫)** and **সুন্দরবন (৫)**. Selecting a topic opens its own scrollable MCQ page. Authenticated catalog/list APIs return verified questions only and omit answer keys/explanations; a signed-in learner submits one option to the server before that question's answer/explanation/source is returned. There is no timer, aggregate score, or global answer reveal. No database migration or seed operation was run. Next: Milestone 2 — saved questions.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 

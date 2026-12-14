@@ -89,8 +89,7 @@
 }
 
 .subjectSection,
-.topicSection,
-.questionsSection {
+.topicSection {
   margin-top: 34px;
 }
 
@@ -211,12 +210,7 @@
   text-align: left;
 }
 
-.topicCard:hover,
-.topicActive {
-  border-color: #a7c2aa;
-  background: #f4f7ef;
-}
-
+.topicCard:hover {
 .topicCard > span {
   font-size: 13px;
   font-weight: 700;
@@ -227,12 +221,6 @@
   font-size: 11px;
 }
 
-.questionList {
-  display: grid;
-  gap: 14px;
-}
-
-.questionCard,
 .messageCard {
   padding: clamp(18px, 4vw, 26px);
   border: 1px solid var(--line);
@@ -240,56 +228,7 @@
   background: var(--paper);
 }
 
-.questionTopline {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.questionCard h3 {
-  margin-top: 15px;
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.75;
-}
-
-.options {
-  display: grid;
-  gap: 8px;
-  margin-top: 16px;
-  list-style: none;
-}
-
-.options li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.options li span {
-  display: grid;
-  width: 23px;
-  height: 23px;
-  flex: none;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--green-dark);
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.options li p {
-  padding-top: 1px;
-}
-
 .status,
-.emptyState,
 .error {
   margin: 18px 0;
   color: var(--muted);
@@ -335,16 +274,6 @@
   font: inherit;
   font-size: 12px;
   font-weight: 700;
-}
-
-.moreButton {
-  display: flex;
-  margin: 20px auto 0;
-}
-
-.moreButton:disabled {
-  cursor: wait;
-  opacity: 0.65;
 }
 
 @media (max-width: 700px) {
