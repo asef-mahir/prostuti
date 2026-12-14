@@ -45,6 +45,12 @@
   font-weight: 700;
 }
 
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .headerLink:hover,
 .syllabusLink:hover {
   text-decoration: underline;
@@ -289,6 +295,14 @@
 
   .header {
     height: 68px;
+  }
+
+  .headerActions {
+    gap: 10px;
+  }
+
+  .headerLink {
+    font-size: 10px;
   }
 
   .intro {

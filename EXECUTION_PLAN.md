@@ -36,12 +36,16 @@ The preliminary subject names and mark weights follow the BPSC BCS examination p
 - GET /api/questions/catalog (signed-in, active subscribers in AppLink mode)
 - GET /api/questions?subject=...&topicGroup=...&limit=...&after=... (verified question preview; no answer keys)
 - POST /api/questions/[id]/answer (one selected option; returns that question's answer/explanation after submission)
+- GET /api/questions/saved (the signed-in user's saved, verified questions; no answer keys)
+- POST /api/questions/saved (save one verified question for the signed-in user)
+- DELETE /api/questions/saved/[questionId] (remove only the signed-in user's saved question)
 - POST /api/integrations/applink/sms/send (stretch only)
 
 ## Data concepts
 User: id, phoneE164, createdAt, lastLoginAt.
 Question: id, examTrack, subject, topic, prompt, options, correctOptionIndex, explanation, sourceNote, verified.
 QuizAttempt: id, userId, questionIds, answers, score, total, startedAt, submittedAt, status.
+SavedQuestion: userId, questionId, savedAt; unique composite key on userId/questionId.
 
 ## Session minimum
 After verified OTP, issue a signed session cookie with expiry. Cookie is HttpOnly, SameSite=Lax, Path=/ and Secure in production. Store signing secret only server-side. Validate cookie on every protected route. Logout clears cookie. If no server-side session table is used, document that signed-cookie sessions are not individually revocable before expiry.

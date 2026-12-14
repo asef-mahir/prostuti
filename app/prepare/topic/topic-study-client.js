@@ -2,18 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import QuestionPracticeList from "../question-practice-list.js";
 import styles from "./topic.module.css";
-
-const OPTION_LABELS = ["ক", "খ", "গ", "ঘ"];
 
 export default function TopicStudyClient({ subject, topicGroup }) {
   const [questions, setQuestions] = useState([]);
   const [nextCursor, setNextCursor] = useState(null);
-  const [selectedOptions, setSelectedOptions] = useState({});
-  const [answerResults, setAnswerResults] = useState({});
-  const [answerOpen, setAnswerOpen] = useState({});
-  const [checkingIds, setCheckingIds] = useState({});
-  const [questionErrors, setQuestionErrors] = useState({});
   const [pageState, setPageState] = useState("loading");
   const [pageError, setPageError] = useState("");
 
@@ -92,56 +86,34 @@ export default function TopicStudyClient({ subject, topicGroup }) {
     }
   }
 
-  function selectOption(questionId, optionIndex) {
-    if (answerResults[questionId] || checkingIds[questionId]) return;
-    setSelectedOptions((current) => ({ ...current, [questionId]: optionIndex }));
-    setQuestionErrors((current) => ({ ...current, [questionId]: "" }));
-  }
+  async function toggleSaved(question) {
+    const removing = question.isSaved;
+    const response = await fetch(
+      removing
+        ? `/api/questions/saved/${encodeURIComponent(question.id)}`
+        : "/api/questions/saved",
+      {
+        method: removing ? "DELETE" : "POST",
+        ...(removing ? {} : {
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ questionId: question.id }),
+        }),
+      },
+    );
+    const result = await response.json();
 
-  async function checkAnswer(questionId) {
-    const selectedOptionIndex = selectedOptions[questionId];
-    if (!Number.isInteger(selectedOptionIndex) || checkingIds[questionId]) return;
-
-    setCheckingIds((current) => ({ ...current, [questionId]: true }));
-    setQuestionErrors((current) => ({ ...current, [questionId]: "" }));
-
-    try {
-      const response = await fetch(`/api/questions/${encodeURIComponent(questionId)}/answer`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ selectedOptionIndex }),
-      });
-      const result = await response.json();
-
-      if (response.status === 401) {
-        setPageState("unauthenticated");
-        return;
-      }
-      if (response.status === 402) {
-        setPageState("subscription-required");
-        return;
-      }
-      if (response.status === 404) {
-        throw new Error("প্রশ্নটি আর পাওয়া যাচ্ছে না।");
-      }
-      if (!response.ok) {
-        throw new Error("উত্তর যাচাই করা যায়নি। আবার চেষ্টা করুন।");
-      }
-
-      setAnswerResults((current) => ({ ...current, [questionId]: result }));
-      setAnswerOpen((current) => ({ ...current, [questionId]: true }));
-    } catch (answerError) {
-      setQuestionErrors((current) => ({
-        ...current,
-        [questionId]: answerError.message || "উত্তর যাচাই করা যায়নি। আবার চেষ্টা করুন।",
-      }));
-    } finally {
-      setCheckingIds((current) => ({ ...current, [questionId]: false }));
+    if (response.status === 401 || response.status === 402) {
+      setPageState(response.status === 401 ? "unauthenticated" : "subscription-required");
+      return { ok: false };
     }
-  }
+    if (!response.ok) {
+      return { ok: false, message: "প্রশ্নটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।" };
+    }
 
-  function toggleAnswer(questionId) {
-    setAnswerOpen((current) => ({ ...current, [questionId]: !current[questionId] }));
+    setQuestions((current) => current.map((item) => (
+      item.id === question.id ? { ...item, isSaved: !removing } : item
+    )));
+    return { ok: true };
   }
 
   const pageTitle = topicGroup || "টপিক অনুশীলন";
@@ -153,7 +125,10 @@ export default function TopicStudyClient({ subject, topicGroup }) {
           <span className={styles.brandMark} aria-hidden="true">প</span>
           <span>PROSTUTI</span>
         </Link>
-        <Link className={styles.headerLink} href="/quiz">কুইজ অনুশীলন</Link>
+        <nav className={styles.headerActions} aria-label="প্রধান নেভিগেশন">
+          <Link className={styles.headerLink} href="/prepare/saved">সংরক্ষিত প্রশ্ন</Link>
+          <Link className={styles.headerLink} href="/quiz">কুইজ অনুশীলন</Link>
+        </nav>
       </header>
 
       <div className={styles.backRow}>
@@ -193,100 +168,12 @@ export default function TopicStudyClient({ subject, topicGroup }) {
         <p className={styles.emptyState}>এই টপিকে এখনো কোনো যাচাইকৃত প্রশ্ন নেই।</p>
       )}
 
-      {questions.length > 0 && (
-        <section className={styles.questionList} aria-label={`${pageTitle} প্রশ্ন`}>
-          {questions.map((question, index) => {
-            const result = answerResults[question.id];
-            const isChecking = Boolean(checkingIds[question.id]);
-            const answerIsOpen = answerOpen[question.id] !== false;
-
-            return (
-              <article
-                className={`${styles.questionCard} ${result ? (result.isCorrect ? styles.correctCard : styles.incorrectCard) : ""}`}
-                key={question.id}
-              >
-                <div className={styles.questionTopline}>
-                  <span>প্রশ্ন {index + 1}</span>
-                  <span>{question.topic}</span>
-                </div>
-                <h2>{question.prompt}</h2>
-
-                <fieldset className={styles.optionList} disabled={Boolean(result) || isChecking}>
-                  <legend>একটি উত্তর বেছে নিন</legend>
-                  {question.options.map((option, optionIndex) => {
-                    const isSelected = selectedOptions[question.id] === optionIndex;
-                    const isCorrect = result?.correctOptionIndex === optionIndex;
-                    const isWrongSelection = result && isSelected && !result.isCorrect;
-                    const optionClass = [
-                      styles.option,
-                      isSelected ? styles.optionSelected : "",
-                      isCorrect ? styles.optionCorrect : "",
-                      isWrongSelection ? styles.optionIncorrect : "",
-                    ].filter(Boolean).join(" ");
-
-                    return (
-                      <label className={optionClass} key={`${question.id}-${optionIndex}`}>
-                        <input
-                          type="radio"
-                          name={`answer-${question.id}`}
-                          value={optionIndex}
-                          checked={isSelected}
-                          onChange={() => selectOption(question.id, optionIndex)}
-                        />
-                        <span className={styles.optionLetter}>{OPTION_LABELS[optionIndex] ?? optionIndex + 1}</span>
-                        <span className={styles.optionText}>{option}</span>
-                        {isCorrect && <span className={styles.optionMark} aria-label="সঠিক উত্তর">✓</span>}
-                        {isWrongSelection && <span className={styles.optionMark} aria-label="আপনার নির্বাচিত উত্তর">×</span>}
-                      </label>
-                    );
-                  })}
-                </fieldset>
-
-                {!result && (
-                  <button
-                    className={styles.checkButton}
-                    type="button"
-                    disabled={!Number.isInteger(selectedOptions[question.id]) || isChecking}
-                    onClick={() => checkAnswer(question.id)}
-                  >
-                    {isChecking ? "যাচাই হচ্ছে…" : "উত্তর যাচাই করুন"}
-                  </button>
-                )}
-
-                {questionErrors[question.id] && (
-                  <p className={styles.error} role="alert">{questionErrors[question.id]}</p>
-                )}
-
-                {result && (
-                  <div className={styles.answerPanel}>
-                    <p className={result.isCorrect ? styles.correctMessage : styles.incorrectMessage} role="status">
-                      {result.isCorrect ? "সঠিক উত্তর!" : "উত্তরটি মেলেনি"}
-                    </p>
-                    <button
-                      className={styles.answerToggle}
-                      type="button"
-                      aria-expanded={answerIsOpen}
-                      onClick={() => toggleAnswer(question.id)}
-                    >
-                      {answerIsOpen ? "উত্তর ও ব্যাখ্যা লুকান" : "উত্তর ও ব্যাখ্যা দেখুন"}
-                    </button>
-                    {answerIsOpen && (
-                      <div className={styles.explanation}>
-                        <p>
-                          <strong>সঠিক উত্তর:</strong>{" "}
-                          {OPTION_LABELS[result.correctOptionIndex] ?? result.correctOptionIndex + 1}){" "}
-                          {question.options[result.correctOptionIndex]}
-                        </p>
-                        <p>{result.explanation}</p>
-                        {result.sourceNote && <p className={styles.sourceNote}>সূত্র: {result.sourceNote}</p>}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </section>
+      {questions.length > 0 && !["unauthenticated", "subscription-required"].includes(pageState) && (
+        <QuestionPracticeList
+          questions={questions}
+          onToggleSaved={toggleSaved}
+          onAccessError={(status) => setPageState(status === 401 ? "unauthenticated" : "subscription-required")}
+        />
       )}
 
       {pageError && (pageState === "ready" || pageState === "loading-more") && (

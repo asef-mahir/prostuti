@@ -50,6 +50,7 @@ export async function GET(request) {
     }
 
     const result = await listVerifiedTopicQuestions(prisma, {
+      userId,
       subject,
       topicGroup,
       limit,

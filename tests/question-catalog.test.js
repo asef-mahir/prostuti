@@ -53,6 +53,7 @@ test("topic labels group into browsable topics without changing source labels", 
 
 test("verified topic listing paginates and selects no answer or explanation fields", async () => {
   let query;
+  let savedQuery;
   const db = {
     question: {
       async groupBy() {
@@ -65,15 +66,22 @@ test("verified topic listing paginates and selects no answer or explanation fiel
       async findMany(input) {
         query = input;
         return [
-          { id: "q-1", prompt: "প্রশ্ন ১", options: ["ক", "খ"], topic: "সংবিধান — রাষ্ট্রভাষা" },
-          { id: "q-2", prompt: "প্রশ্ন ২", options: ["ক", "খ"], topic: "সংবিধান — জাতীয় সংগীত" },
-          { id: "q-3", prompt: "প্রশ্ন ৩", options: ["ক", "খ"], topic: "সংবিধান — রাজধানী" },
+          { id: "q-1", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ১", options: ["ক", "খ"], topic: "সংবিধান — রাষ্ট্রভাষা" },
+          { id: "q-2", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ২", options: ["ক", "খ"], topic: "সংবিধান — জাতীয় সংগীত" },
+          { id: "q-3", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ৩", options: ["ক", "খ"], topic: "সংবিধান — রাজধানী" },
         ];
+      },
+    },
+    savedQuestion: {
+      async findMany(input) {
+        savedQuery = input;
+        return [{ questionId: "q-2" }];
       },
     },
   };
 
   const result = await listVerifiedTopicQuestions(db, {
+    userId: "user-7",
     subject: "বাংলাদেশ বিষয়াবলি",
     topicGroup: "সংবিধান",
     limit: 2,
@@ -91,12 +99,19 @@ test("verified topic listing paginates and selects no answer or explanation fiel
   });
   assert.deepEqual(query.select, {
     id: true,
+    subject: true,
     prompt: true,
     options: true,
     topic: true,
   });
   assert.equal("correctOptionIndex" in result.questions[0], false);
   assert.equal("explanation" in result.questions[0], false);
+  assert.equal(result.questions[0].isSaved, false);
+  assert.equal(result.questions[1].isSaved, true);
+  assert.deepEqual(savedQuery.where, {
+    userId: "user-7",
+    questionId: { in: ["q-1", "q-2"] },
+  });
 });
 
 test("an empty verified topic returns an empty page without querying question details", async () => {
@@ -114,6 +129,7 @@ test("an empty verified topic returns an empty page without querying question de
   };
 
   const result = await listVerifiedTopicQuestions(db, {
+    userId: "user-7",
     subject: "বাংলাদেশ বিষয়াবলি",
     topicGroup: "কম্পিউটার",
     limit: 10,

@@ -79,9 +79,11 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Return correctness, explanation, and source only after that question is submitted; allow per-question collapse, not global reveal
 
 ### Milestone 2 — Saved questions
-- [ ] Add per-user saved-question persistence with unique user/question pairs
-- [ ] Add authenticated save/remove/list APIs and user-isolation tests
-- [ ] Build **সংরক্ষিত প্রশ্ন** view, **পরে দেখব** action, and practice-from-saved flow
+- [x] Add per-user saved-question persistence with unique user/question pairs and additive migration
+- [x] Add authenticated save/remove/list APIs and user-isolation tests
+- [x] Show save state in topic questions; build **সংরক্ষিত প্রশ্ন** view and **পরে দেখব** action
+- [x] Allow learners to answer and check saved questions in the saved collection
+- [x] Apply additive migration `20261214120000_add_saved_questions` to the shared database; verify migration status
 
 ### Milestone 3 — Content expansion and release polish
 - [ ] Create subject/topic coverage map and expand reviewed content in batches
@@ -89,7 +91,7 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Test answer-key non-disclosure, auth/ownership, empty states, and mobile UX
 
 ## Current next task
-Preparation-platform Milestone 1 is complete. The browser follows the official BPSC preliminary subject list and mark weights; current verified questions remain under their existing subject and are grouped into **সংবিধান (১৫)** and **সুন্দরবন (৫)**. Selecting a topic opens its own scrollable MCQ page. Authenticated catalog/list APIs return verified questions only and omit answer keys/explanations; a signed-in learner submits one option to the server before that question's answer/explanation/source is returned. There is no timer, aggregate score, or global answer reveal. No database migration or seed operation was run. Next: Milestone 2 — saved questions.
+Preparation-platform Milestone 2 is complete. Saved-question storage is an additive migration; migration `20261214120000_add_saved_questions` was applied to the shared database and `prisma migrate status` confirmed all migrations are applied. Authenticated list/save/remove APIs are scoped to the signed-in user. Topic MCQs show **পরে দেখব**, and saved questions remain answerable in **সংরক্ষিত প্রশ্ন**. No question seed or user-data operation was run. Next: Milestone 3 — question-bank coverage and release polish.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 

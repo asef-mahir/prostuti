@@ -61,7 +61,10 @@ export default function PrepareClient() {
           <span className={styles.brandMark} aria-hidden="true">প</span>
           <span>PROSTUTI</span>
         </Link>
-        <Link className={styles.headerLink} href="/quiz">কুইজ অনুশীলন</Link>
+        <nav className={styles.headerActions} aria-label="প্রধান নেভিগেশন">
+          <Link className={styles.headerLink} href="/prepare/saved">সংরক্ষিত প্রশ্ন</Link>
+          <Link className={styles.headerLink} href="/quiz">কুইজ অনুশীলন</Link>
+        </nav>
       </header>
 
       <section className={styles.intro} aria-labelledby="prepare-title">
