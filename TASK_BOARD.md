@@ -45,6 +45,7 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Test real approved number (AppLink updated the allowed-IP list and whitelisted the tester's number on Dec 11; retry pending)
 - [ ] Capture redacted evidence
 - [x] Ensure mock mode is visibly labelled
+- [x] Use the same login layout for mock and live modes with separate demo acknowledgement vs. paid-subscription consent; show the mock OTP after requesting it
 
 ## Phase 4 — SMS stretch
 - [ ] Confirm core app and real OTP are stable

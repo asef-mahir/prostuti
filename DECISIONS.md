@@ -13,6 +13,7 @@
 - Applink OTP is primary live integration; SMS is stretch.
 - AppLink confirmed this provisioning accepts Banglalink numbers beginning `019` only. Enforce that prefix in the login UI, server-side OTP routes, live adapter, and subscription callback mapping; do not accept other operator prefixes, even in mock mode.
 - Mock OTP is for development only and must be labelled.
+- Keep one shared login experience across `AUTH_MODE=mock` and `AUTH_MODE=applink`, with mode-specific notices and consent: mock requires acknowledgement that it sends no SMS and makes no charge; live mode requires actual consent to the configured subscription price and terms. Mock acknowledgement is never sent as subscription consent.
 - Production builds refuse mock OTP unless `ALLOW_MOCK_OTP_IN_PRODUCTION` is exactly `"true"`. The public Vercel demo sets it so the deployed site stays demoable while AppLink approval is pending; it can never enable mock mode while `AUTH_MODE=applink`. The UI label reads "মক OTP মোড" and states that no SMS is sent.
 - For this JavaScript-only sprint, use Prisma 6.12.0 with `prisma-client-js`. Prisma 7's recommended generator emits TypeScript source; recheck compatibility and security before any major-version upgrade.
 - Applink has no hosted sandbox. Local development uses the official `mock-applink.mjs` from the Applink skill; integration testing uses the real API in **Limited Production** with whitelisted numbers (non-whitelisted numbers get `E1343`). The mock lives outside this repo because its licence is proprietary.

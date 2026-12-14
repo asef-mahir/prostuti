@@ -23,12 +23,18 @@ export default function LoginClient({ mode = "mock", terms = null }) {
   const [error, setError] = useState("");
 
   const blockedByTerms = isLive && !terms;
-  const blockedByConsent = isLive && Boolean(terms) && !consent;
+  const blockedByConsent = isLive
+    ? Boolean(terms) && !consent
+    : !consent;
 
   async function requestOtp(event) {
     event.preventDefault();
     if (blockedByTerms || blockedByConsent) {
-      setError("চার্জে সম্মতি ছাড়া কোড পাঠানো যাবে না।");
+      setError(
+        isLive
+          ? "চার্জে সম্মতি ছাড়া কোড পাঠানো যাবে না।"
+          : "ডেমো চালাতে সম্মতি দিন।",
+      );
       return;
     }
 
@@ -166,7 +172,7 @@ export default function LoginClient({ mode = "mock", terms = null }) {
               required
             />
 
-            {isLive && terms && (
+            {isLive && terms ? (
               <div className={styles.consentBox}>
                 <p className={styles.consentPrice}>
                   এই সেবায়{" "}
@@ -189,7 +195,24 @@ export default function LoginClient({ mode = "mock", terms = null }) {
                   <span>আমি চার্জ ও শর্তাবলিতে সম্মত</span>
                 </label>
               </div>
-            )}
+            ) : !isLive ? (
+              <div className={styles.consentBox}>
+                <p className={styles.consentPrice}>ডেমো ব্যবহারের সম্মতি</p>
+                <p className={styles.consentHint}>
+                  এই ডেমোতে কোনো SMS পাঠানো হবে না বা সাবস্ক্রিপশন চার্জ হবে না।
+                </p>
+                <label className={styles.consentCheck} htmlFor="demo-acknowledgement">
+                  <input
+                    id="demo-acknowledgement"
+                    name="demoAcknowledgement"
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(event) => setConsent(event.target.checked)}
+                  />
+                  <span>আমি বুঝেছি, এটি শুধু একটি ডেমো</span>
+                </label>
+              </div>
+            ) : null}
 
             {blockedByTerms && (
               <p className={styles.error} role="alert">
@@ -202,14 +225,14 @@ export default function LoginClient({ mode = "mock", terms = null }) {
               type="submit"
               disabled={busy || blockedByTerms || blockedByConsent}
             >
-              {busy ? "অনুরোধ করা হচ্ছে…" : isLive ? "কোড পাঠান" : "মক কোড নিন"}
+              {busy ? "অনুরোধ করা হচ্ছে…" : isLive ? "কোড পাঠান" : "ডেমো কোড নিন"}
             </button>
           </form>
         ) : (
           <form className={styles.form} onSubmit={verifyOtp}>
             {developmentCode && (
               <div className={styles.codeNotice} role="status">
-                পরীক্ষার জন্য মক কোড: <strong>{developmentCode}</strong>
+                ডেমো OTP লিখুন: <strong>{developmentCode}</strong>
               </div>
             )}
             <label htmlFor="otp">৬ সংখ্যার কোড</label>
