@@ -55,7 +55,7 @@ export default function SavedQuestionsClient() {
       return { ok: false };
     }
     if (!response.ok) {
-      return { ok: false, message: "প্রশ্নটি সংরক্ষণ থেকে সরানো যায়নি। আবার চেষ্টা করুন।" };
+      return { ok: false, message: "বুকমার্ক সরানো যায়নি। আবার চেষ্টা করুন।" };
     }
 
     setQuestions((current) => current.filter((item) => item.id !== question.id));
@@ -104,7 +104,7 @@ export default function SavedQuestionsClient() {
       {pageState === "ready" && questions.length === 0 && (
         <section className={styles.messageCard}>
           <h2>এখনো কোনো প্রশ্ন রাখা হয়নি</h2>
-          <p>কোনো প্রশ্নে <strong>পরে দেখব</strong> চাপলে সেটি এখানে পাবেন।</p>
+          <p>কোনো প্রশ্নে <strong>বুকমার্ক করুন</strong> চাপলে সেটি এখানে পাবেন।</p>
           <Link className={styles.primaryLink} href="/prepare">বিষয় বেছে নিন</Link>
         </section>
       )}

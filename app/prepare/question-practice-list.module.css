@@ -158,6 +158,17 @@
   color: var(--green-dark);
 }
 
+.saveButton[aria-pressed="true"] {
+  border-color: #b8cba9;
+  background: #f1f5e9;
+}
+
+.saveButton svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .checkButton:hover:not(:disabled) {
   background: var(--green-dark);
 }

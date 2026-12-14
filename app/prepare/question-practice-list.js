@@ -134,13 +134,28 @@ export default function QuestionPracticeList({ questions, onToggleSaved, onAcces
               <button
                 className={styles.saveButton}
                 type="button"
+                aria-label={question.isSaved ? "বুকমার্ক সরান" : "বুকমার্ক করুন"}
                 aria-pressed={Boolean(question.isSaved)}
                 disabled={Boolean(savingIds[question.id])}
                 onClick={() => toggleSaved(question)}
               >
-                {savingIds[question.id]
-                  ? "সংরক্ষণ হচ্ছে…"
-                  : question.isSaved ? "সংরক্ষণ থেকে সরান" : "পরে দেখব"}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill={question.isSaved ? "currentColor" : "none"}
+                >
+                  <path
+                    d="M6.5 3.75h11a1 1 0 0 1 1 1v15.5L12 16.1l-6.5 4.15V4.75a1 1 0 0 1 1-1Z"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>
+                  {savingIds[question.id]
+                    ? "বুকমার্ক হচ্ছে…"
+                    : question.isSaved ? "বুকমার্ক করা হয়েছে" : "বুকমার্ক করুন"}
+                </span>
               </button>
             </div>
 

@@ -81,7 +81,7 @@ Update this file after every coding session. Mark only work that is actually com
 ### Milestone 2 — Saved questions
 - [x] Add per-user saved-question persistence with unique user/question pairs and additive migration
 - [x] Add authenticated save/remove/list APIs and user-isolation tests
-- [x] Show save state in topic questions; build **সংরক্ষিত প্রশ্ন** view and **পরে দেখব** action
+- [x] Show bookmark state in topic questions; build **সংরক্ষিত প্রশ্ন** view and toggleable bookmark action
 - [x] Allow learners to answer and check saved questions in the saved collection
 - [x] Apply additive migration `20261214120000_add_saved_questions` to the shared database; verify migration status
 
@@ -91,7 +91,7 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Test answer-key non-disclosure, auth/ownership, empty states, and mobile UX
 
 ## Current next task
-Preparation-platform Milestone 2 is complete. Saved-question storage is an additive migration; migration `20261214120000_add_saved_questions` was applied to the shared database and `prisma migrate status` confirmed all migrations are applied. Authenticated list/save/remove APIs are scoped to the signed-in user. Topic MCQs show **পরে দেখব**, and saved questions remain answerable in **সংরক্ষিত প্রশ্ন**. No question seed or user-data operation was run. Next: Milestone 3 — question-bank coverage and release polish.
+Preparation-platform Milestone 2 is complete. Saved-question storage is an additive migration; migration `20261214120000_add_saved_questions` was applied to the shared database and `prisma migrate status` confirmed all migrations are applied. Authenticated list/save/remove APIs are scoped to the signed-in user. Topic MCQs use a toggleable bookmark icon with Bangla labels, and saved questions remain answerable in **সংরক্ষিত প্রশ্ন**. No question seed or user-data operation was run. Next: Milestone 3 — question-bank coverage and release polish.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 
