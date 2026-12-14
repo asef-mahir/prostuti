@@ -50,6 +50,9 @@ export default function Home() {
           <a className={styles.primaryLink} href="/login">
             বিনামূল্যে অনুশীলন শুরু করুন <span aria-hidden="true">→</span>
           </a>
+          <a className={styles.secondaryLink} href="/prepare">
+            বিষয়ভিত্তিক অনুশীলন দেখুন <span aria-hidden="true">↗</span>
+          </a>
           <p className={styles.heroFootnote}>
             Built around the needs of BCS candidates.
           </p>

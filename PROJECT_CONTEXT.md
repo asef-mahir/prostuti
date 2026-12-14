@@ -29,6 +29,14 @@ No privileged credentials in browser code. Browser never determines score or see
 ## Explicitly out of scope
 AI tutor/planner/adaptive generation, full subscriptions, CaaS, USSD, bank/government tracks, mastery notebook, badges, leaderboard, admin workflow, institutional dashboards.
 
+## BCS preparation-platform direction (approved 14 December 2026)
+- Expand beyond timed quizzes into subject- and topic-based question preparation.
+- Learners browse a growing, manually reviewed question bank in an untimed, scrollable study flow; they submit an answer before the server reveals correctness and explanation.
+- Learners can save questions to a separate **সংরক্ষিত প্রশ্ন** collection using **পরে দেখব** and practice that collection later.
+- Use clear Bangla-first UX labels, including **বিষয়ভিত্তিক অনুশীলন**. Avoid forced notebook metaphors.
+- Grow the question bank with checked answers, useful explanations, and source details when available. Unreviewed questions are not presented as verified.
+- Keep the existing timed quiz as a separate practice mode. Deliver the expansion in small milestones; do not add AI planning, streaks, leaderboards, personal notes, or automatic mistake review in the first slice.
+
 ## Team constraints
 Team has 1–2 developers, beginner-level frontend/backend/database confidence, multiple AI coding tools, and reports prior successful use of Next.js + Prisma + Supabase/PostgreSQL. Optimize for reuse of known patterns, small steps and clear explanations.
 

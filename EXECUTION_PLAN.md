@@ -12,6 +12,20 @@ Use server route handlers and small service modules. Prisma is server-side only.
 4. SMS stretch: only after core flow and real integration are stable; obtain consent; verify one real send.
 5. Release: Vercel deploy, deployed end-to-end tests, demo, proposal, submission.
 
+## Next product: BCS preparation platform (approved 14 December 2026)
+
+Deliver sequentially; preserve the existing timed quiz as a separate mode.
+
+0. Audit current schema, seed bank, auth boundaries, and quiz answer-reveal flow; agree on study-mode behavior and UX copy.
+1. Define a syllabus-aligned subject/topic taxonomy; map the current reviewed questions; add authenticated browse/read APIs that return only verified questions and never return answer keys.
+2. Build an untimed, scrollable study flow. The learner submits an answer before the server returns correctness, explanation, and verified source details when available.
+3. Add per-user saved questions, a separate **সংরক্ষিত প্রশ্ন** view, and practice from that set. Enforce signed-in ownership and uniqueness per user/question.
+4. Expand the bank in reviewed batches and update the landing page to describe features that are actually available. Test mobile UX, ownership isolation, and answer-key protection.
+
+Content work can proceed alongside implementation after the taxonomy is agreed. Do not choose a volume target until the coverage map and review capacity are known. No admin CMS, personal notes, automatic mistake set, AI planner, streaks, or leaderboard in this first expansion.
+
+The preliminary subject names and mark weights follow the BPSC BCS examination page: https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf. Existing question records remain in their current subject; topic-family labels are a browse grouping, not a database rewrite.
+
 ## API contract (suggested)
 - GET /api/health
 - POST /api/auth/otp/request
@@ -20,6 +34,8 @@ Use server route handlers and small service modules. Prisma is server-side only.
 - POST /api/quiz/start
 - POST /api/quiz/[id]/submit
 - GET /api/progress
+- GET /api/questions/catalog (signed-in, active subscribers in AppLink mode)
+- GET /api/questions?subject=...&topicGroup=...&limit=...&after=... (verified question preview; no answer keys)
 - POST /api/integrations/applink/sms/send (stretch only)
 
 ## Data concepts

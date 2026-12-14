@@ -62,7 +62,40 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Verify public repo/video/deployed URL
 - [ ] Submit before deadline
 
-## Current blocker / next task
+## Phase 6 — BCS preparation platform (approved 14 Dec 2026)
+
+### Milestone 0 — Audit and scope
+- [x] Inspect question schema, seed data coverage, existing auth, and answer-reveal flow
+- [x] Agree on an untimed study flow, post-answer explanation, saved-question collection, and Bangla UX labels
+- [x] Record the staged implementation plan and answer-key/ownership constraints
+
+### Milestone 1 — Taxonomy and question browsing
+- [x] Define a syllabus-aligned subject/topic map and map existing questions to it
+- [x] Add authenticated subject/topic browse API with verified-question counts
+- [x] Add paginated verified-question listing that excludes answer keys
+- [x] Build the **বিষয়ভিত্তিক অনুশীলন** subject/topic browser
+
+### Milestone 2 — Study flow
+- [ ] Build untimed, scrollable study questions with answer selection and explicit submit/check action
+- [ ] Return correctness, explanation, and available verified source only after server-side answer check
+- [ ] Add loading, empty, and error states; test mobile layout
+
+### Milestone 3 — Saved questions
+- [ ] Add per-user saved-question persistence with unique user/question pairs
+- [ ] Add authenticated save/remove/list APIs and user-isolation tests
+- [ ] Build **সংরক্ষিত প্রশ্ন** view, **পরে দেখব** action, and practice-from-saved flow
+
+### Milestone 4 — Content expansion and release polish
+- [ ] Create subject/topic coverage map and expand reviewed content in batches
+- [ ] Update landing page feature list to match shipped capabilities
+- [ ] Test answer-key non-disclosure, auth/ownership, empty states, and mobile UX
+
+## Current next task
+Preparation-platform Milestone 1 is complete. The browser follows the official BPSC preliminary subject list and mark weights; current verified questions remain under their existing subject and are grouped into **সংবিধান (১৫)** and **সুন্দরবন (৫)**. Authenticated catalog and paginated preview APIs return verified questions only and omit answer keys/explanations. No database migration or seed operation was run. Next: Milestone 2 — build the untimed answer-and-explanation study flow.
+
+The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
+
+## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.
 
 Phase 3 progress: AppLink approved PROSTUTI (`APP_019236`) for AppQuest 2 testing. The official OTP request/verify contract is verified, and a live adapter exists behind `AUTH_MODE=applink`. It was tested end to end against AppLink's official local mock server (request, verify, failure path, and the full browser route flow with a server-held `referenceNo`). Local `.env.local` selects live mode and has the server-side AppLink settings; it is git-ignored. AppLink has allowlisted both `45.118.68.4` and `45.118.68.6`; the latest local Node preflight returned `45.118.68.4`. No real AppLink call has been made, so the real-number test and evidence remain unchecked. `AUTH_MODE=mock` stays enabled on the public deployment and is labelled in the UI.
