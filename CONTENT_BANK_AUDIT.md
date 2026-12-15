@@ -6,7 +6,7 @@
 - The current local seed has 159 active questions: 22 earlier questions plus 137 retained 50th BCS questions. The 61 originally flagged numbers remain omitted; Q141 and Q150 are parked in a review export, not the active seed.
 - Compared the 139 retained questions with a separate, checked-but-nonofficial 50th BCS transcription/answer page. This was used to find text and option-extraction damage, not as a BPSC answer key.
 - Before repairs, that comparison found prompt/choice transcription differences in 98 of 139 records, including 55 option lists. It also exposed 20 cases where the selected answer text did not match the cross-check's answer text; two were actual answer-index errors (Q40 and Q46), while the others involved OCR-damaged or merged choice text.
-- All corrections in this audit are local only. Per the user's instruction, no shared-database seed, commit, push, or deployment was made. The shared database may still have the previous 161-question version until an authorized reseed.
+- At the end of the initial audit, corrections were local only. After the user finalized Q19/Q126/Q132/Q145 and authorized release, the 159-question seed was applied to the shared database and pushed in commit `f9a949f`; the live page was verified to show the updated coverage.
 
 ## Repairs made locally
 
@@ -21,7 +21,7 @@
 - Corrected Q159 to Berlin, not Bonn, using the official [UNFCCC COP1 record](https://unfccc.int/conference/berlin-climate-change-conference-march-1995); the source transcription's answer choice conflicted with its own Berlin explanation.
 - Rewrote the 139 imported explanations as concise rationales to remove OCR debris and promotional text.
 - Applied the user's publication-ready wording, choices, keys and explanations for Q19, Q126, Q132 and Q145.
-- Removed Q141 and Q150 from the active seed and preserved both in `fiftiethBcsReviewQuestions` for review. The seed script will deactivate any existing rows on a future authorized reseed.
+- Removed Q141 and Q150 from the active seed and preserved both in `fiftiethBcsReviewQuestions` for review. The authorized reseed marked their database rows `verified: false` without deleting them.
 
 ## Finalized content and review handoff
 
@@ -83,4 +83,4 @@ At the user's direction, this item is parked in the review export and not active
 
 ## Checks
 
-The regression suite checks recovered Q19/Q29/Q31/Q40/Q46/Q60/Q82/Q93/Q119/Q126/Q132/Q145/Q150/Q159 decisions, plus common OCR-artifact patterns. The 68-test suite, lint, and production build pass locally; a scan for the known OCR markers returns zero hits across active prompt/option/explanation fields. This is not a complete independent fact-check of all 161 answers. The active local seed is 159 questions; the shared database remains at its previous 161 until the user authorizes reseeding. Do not push or deploy until the user says so.
+The regression suite checks recovered Q19/Q29/Q31/Q40/Q46/Q60/Q82/Q93/Q119/Q126/Q132/Q145/Q150/Q159 decisions, plus common OCR-artifact patterns. The 68-test suite, lint, and production build pass; a scan for the known OCR markers returns zero hits across active prompt/option/explanation fields. This is not a complete independent fact-check of every answer. The final active database count is 159; Q141/Q150 are inactive, and none of the originally flagged questions is present. Production was updated through commit `f9a949f`.

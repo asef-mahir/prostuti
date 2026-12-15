@@ -104,11 +104,11 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Audit all 161 bank records; repair clear transcription/key errors locally and document remaining subject-matter checks in `CONTENT_BANK_AUDIT.md` (no push, deployment, or database reseed)
 - [x] Apply the user's finalized Q19/Q126/Q132/Q145 content locally; park Q141/Q150 outside the active seed
 - [x] Reseed the shared database with the 159-question active seed; park Q141/Q150 as unverified, excluded records
-- [ ] Push the finalized question bank and subject-selection UI, then verify Vercel production
+- [x] Push the finalized question bank and subject-selection UI; verify the live page shows the 159-question coverage
 - [x] Polish subject selection: no default subject, hover/focus feedback, persistent clicked state, and automatic scroll to topic list; checked at 320px and 375px
 
 ## Current next task
-Preparation-platform Milestone 4's release checks are complete. The active local seed and shared database now have 159 verified questions across ten subjects: the 22 earlier questions plus 137 of the 50th BCS set. The original 61 flagged items remain absent; Q141 and Q150 are unverified and excluded. User-finalized Q19, Q126, Q132 and Q145 are applied locally and in the database. The subject browser starts unselected, gives hover/focus feedback, and scrolls to topics after selection; 320px and 375px checks show no horizontal overflow. Next: push the finalized bank and UI, then verify production.
+Preparation-platform Milestone 4's release checks are complete. The active seed and shared database have 159 verified questions across ten subjects: the 22 earlier questions plus 137 of the 50th BCS set. The 61 originally flagged items remain absent; Q141 and Q150 are unverified and excluded. User-finalized Q19, Q126, Q132 and Q145 are applied locally and in the database. The subject browser starts unselected, gives hover/focus feedback, and scrolls to topics after selection; 320px and 375px checks show no horizontal overflow. Commit `f9a949f` is pushed, and the live page shows the updated 159-question coverage.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 

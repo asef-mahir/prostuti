@@ -1,6 +1,6 @@
 # BCS preliminary question-bank coverage
 
-Snapshot from the locally approved active seed on 16 December 2026. The shared database has not yet been reseeded with this local revision; the live subject browser may still show the previous 161-question count.
+Snapshot from the final active seed on 16 December 2026. The shared database has 159 verified active questions; Q141 and Q150 remain as unverified, inactive review records, and the 61 originally flagged records are absent.
 
 The ten subject names and mark weights follow the [official BPSC BCS examination page](https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf).
 
