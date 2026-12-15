@@ -1,11 +1,14 @@
-// Supplied and verified by the PROSTUTI team in Bangla.
+// BCS seed bank in Bangla; verified content and review-only drafts are distinguished per entry.
 // Keep this server-side seed data out of browser bundles and quiz-start responses.
+import { fiftiethBcsQuestions } from "./seed-50th-bcs-questions.js";
 const constitutionSource =
   "বাংলাদেশের সংবিধান, অনুচ্ছেদ ";
 const constitutionUrl = "https://bdlaws.minlaw.gov.bd/act-367.html";
 const sundarbansUrl = "https://whc.unesco.org/en/list/798/";
 const sundarbansCriteriaSource =
   "UNESCO World Heritage Centre-এর বর্তমান তালিকায় (ix) ও (x); ১৯৯৭ সালের মূল সিদ্ধান্তে তৎকালীন নম্বরায়ন (ii) ও (iv): https://whc.unesco.org/en/list/798/ এবং https://whc.unesco.org/en/decisions/2842";
+const unMemberStatesUrl = "https://www.un.org/en/about-us/member-states";
+const virusesSourceUrl = "https://openstax.org/books/microbiology/pages/6-1-viruses";
 
 const constitutionCitation = (article) =>
   `${constitutionSource}${article}; সরকারি পাঠ: ${constitutionUrl}`;
@@ -251,4 +254,34 @@ export const seedQuestions = [
     sourceNote: sundarbansCriteriaSource,
     verified: true,
   },
+  {
+    id: "bcs-ia-021",
+    examTrack: "BCS",
+    subject: "আন্তর্জাতিক বিষয়াবলি",
+    topic: "জাতিসংঘ — বাংলাদেশের সদস্যপদ",
+    prompt: "বাংলাদেশ কবে জাতিসংঘের সদস্যপদ লাভ করে?",
+    options: ["১৭ সেপ্টেম্বর ১৯৭৪", "১৬ ডিসেম্বর ১৯৭২", "২৪ অক্টোবর ১৯৭১", "২৬ মার্চ ১৯৭১"],
+    correctOptionIndex: 0,
+    explanation: "জাতিসংঘের সদস্যরাষ্ট্র তালিকায় বাংলাদেশের সদস্যপদ লাভের তারিখ ১৭ সেপ্টেম্বর ১৯৭৪ দেওয়া আছে।",
+    sourceNote: `United Nations, Member States: ${unMemberStatesUrl}`,
+    verified: true,
+  },
+  {
+    id: "bcs-sci-022",
+    examTrack: "BCS",
+    subject: "সাধারণ বিজ্ঞান",
+    topic: "ভাইরাস — বংশবৃদ্ধি",
+    prompt: "ভাইরাসকে আবশ্যিক অন্তঃকোষীয় পরজীবী বলা হয় কেন?",
+    options: [
+      "তারা কেবল জীবন্ত পোষক কোষের ভেতরে বংশবৃদ্ধি করতে পারে",
+      "তারা কোষের বাইরে স্বাধীনভাবে বংশবৃদ্ধি করতে পারে",
+      "তারা নিজস্ব রাইবোসোমে প্রোটিন তৈরি করে",
+      "তারা কেবল মৃত কোষে বংশবৃদ্ধি করে",
+    ],
+    correctOptionIndex: 0,
+    explanation: "বংশবৃদ্ধির জন্য ভাইরাসকে জীবন্ত পোষক কোষের ভেতরের উপাদান ও প্রক্রিয়ার ওপর নির্ভর করতে হয়।",
+    sourceNote: `OpenStax, Microbiology, 6.1 Viruses: ${virusesSourceUrl}`,
+    verified: true,
+  },
+  ...fiftiethBcsQuestions,
 ];

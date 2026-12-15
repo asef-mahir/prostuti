@@ -12,6 +12,8 @@ function groupSeedTopics(questions) {
   const rows = new Map();
 
   for (const question of questions) {
+    if (!question.verified) continue;
+
     const key = `${question.subject}\u0000${question.topic}`;
     const row = rows.get(key) ?? {
       subject: question.subject,
@@ -25,23 +27,38 @@ function groupSeedTopics(questions) {
   return [...rows.values()];
 }
 
-test("BCS catalog follows the official 10-subject, 200-mark preliminary structure", () => {
+test("BCS catalog follows the official 10-subject, 200-mark preliminary structure and reviewed coverage", () => {
   assert.equal(BCS_PRELIMINARY_SUBJECTS.length, 10);
   assert.equal(BCS_PRELIMINARY_SUBJECTS.reduce((sum, subject) => sum + subject.marks, 0), 200);
 
   const catalog = buildBcsQuestionCatalog(groupSeedTopics(seedQuestions));
   assert.equal(catalog.length, 10);
+  assert.deepEqual(
+    catalog.map(({ questionCount }) => questionCount),
+    [25, 16, 40, 20, 6, 16, 9, 5, 10, 14],
+  );
+  assert.equal(catalog.reduce((total, subject) => total + subject.questionCount, 0), 161);
   assert.equal(catalog[2].name, "বাংলাদেশ বিষয়াবলি");
   assert.equal(catalog[2].marks, 30);
-  assert.equal(catalog[2].questionCount, 20);
-  assert.deepEqual(
-    catalog[2].topics.map(({ topic, questionCount }) => ({ topic, questionCount })),
-    [
-      { topic: "সংবিধান", questionCount: 15 },
-      { topic: "সুন্দরবন", questionCount: 5 },
-    ],
-  );
-  assert.ok(catalog.filter((subject) => subject.questionCount === 0).length === 9);
+  const bangladeshTopics = new Map(catalog[2].topics.map(({ topic, questionCount }) => [topic, questionCount]));
+  assert.equal(bangladeshTopics.get("সুন্দরবন"), 5);
+  assert.equal(bangladeshTopics.get("সংবিধান"), 18);
+  assert.equal(bangladeshTopics.get("বাংলাদেশের অর্থনীতি"), 6);
+  assert.equal(bangladeshTopics.get("কৃষি"), 2);
+  assert.equal(bangladeshTopics.has("৫০তম BCS"), false);
+
+  const internationalTopics = new Map(catalog[3].topics.map(({ topic, questionCount }) => [topic, questionCount]));
+  assert.equal(internationalTopics.get("জাতিসংঘ"), 1);
+  assert.equal(internationalTopics.get("জলবায়ু কূটনীতি"), 3);
+  assert.equal(internationalTopics.get("BRICS"), 2);
+  assert.equal(internationalTopics.has("৫০তম BCS"), false);
+
+  const scienceTopics = new Map(catalog[5].topics.map(({ topic, questionCount }) => [topic, questionCount]));
+  assert.equal(scienceTopics.get("ভাইরাস"), 2);
+  assert.equal(scienceTopics.get("জীববিজ্ঞান"), 3);
+  assert.equal(scienceTopics.has("৫০তম BCS"), false);
+  assert.ok(catalog.every(({ topics }) => topics.every(({ topic }) => topic !== "৫০তম BCS")));
+  assert.equal(catalog.filter((subject) => subject.questionCount === 0).length, 0);
 });
 
 test("topic labels group into browsable topics without changing source labels", () => {
@@ -49,6 +66,8 @@ test("topic labels group into browsable topics without changing source labels", 
   assert.equal(getQuestionTopicGroup("বিশ্ব ঐতিহ্য — সুন্দরবনের অন্তর্ভুক্তির বছর"), "সুন্দরবন");
   assert.equal(getQuestionTopicGroup("পরিবেশ — মানদণ্ড (ix)-এর পরিবেশগত প্রক্রিয়া"), "সুন্দরবন");
   assert.equal(getQuestionTopicGroup("বাংলাদেশ বিষয়াবলি"), "বাংলাদেশ বিষয়াবলি");
+  assert.equal(getQuestionTopicGroup("বাংলা ব্যাকরণ — সন্ধি"), "বাংলা ব্যাকরণ");
+  assert.equal(getQuestionTopicGroup("English Literature — Romantic Poetry"), "English Literature");
 });
 
 test("verified topic listing paginates and selects no answer or explanation fields", async () => {

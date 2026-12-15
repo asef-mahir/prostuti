@@ -57,7 +57,7 @@ export default function Home() {
             </a>
           </div>
           <p className={styles.heroFootnote}>
-            বর্তমানে যাচাইকৃত প্রশ্ন আছে বাংলাদেশ বিষয়াবলিতে; অন্য বিষয়গুলোতে প্রশ্ন যোগ হবে যাচাইয়ের পর।
+            বর্তমানে BCS প্রিলিমিনারির ১০টি বিষয়েই ১৬১টি যাচাইকৃত প্রশ্ন আছে।
           </p>
         </div>
 
@@ -68,8 +68,8 @@ export default function Home() {
           </div>
           <p className={styles.cardLabel}>বাংলাদেশ বিষয়াবলি</p>
           <div className={styles.questionCount}>
-            <strong>২</strong>
-            <span>টি টপিক<br />সংবিধান · সুন্দরবন</span>
+            <strong>১২</strong>
+            <span>টি টপিক<br />সংবিধান · সুন্দরবন · অর্থনীতি</span>
           </div>
           <div className={styles.cardDivider} />
           <div className={styles.sessionMeta}>
@@ -81,7 +81,7 @@ export default function Home() {
             <strong>১০টি MCQ</strong>
           </div>
           <p className={styles.previewNote}>
-            অন্য বিষয় যোগ হবে প্রশ্ন যাচাইয়ের পর।
+            ১০টি বিষয়েই প্রশ্ন অনুশীলন করুন।
           </p>
           <span className={styles.cardDecoration} aria-hidden="true">
             প্রস্তুতি
@@ -121,16 +121,40 @@ export default function Home() {
           <article className={`${styles.coverageCard} ${styles.availableCard}`}>
             <span className={styles.coverageTag}>এখন অনুশীলন করুন</span>
             <h3>বাংলাদেশ বিষয়াবলি</h3>
-            <p>২০টি যাচাইকৃত প্রশ্ন</p>
+            <p>৪০টি যাচাইকৃত প্রশ্ন</p>
             <div className={styles.topicTags}>
               <span>সংবিধান</span>
               <span>সুন্দরবন</span>
+              <span>বাংলাদেশের অর্থনীতি</span>
+              <span>কৃষি</span>
             </div>
           </article>
-          <article className={`${styles.coverageCard} ${styles.upcomingCard}`}>
-            <span className={styles.coverageTag}>এখনো প্রশ্ন নেই</span>
-            <h3>অন্য ৯টি বিষয়</h3>
-            <p>পর্যালোচিত প্রশ্নের ব্যাচ যোগ হলে এখানে দেখা যাবে।</p>
+          <article className={`${styles.coverageCard} ${styles.availableCard}`}>
+            <span className={styles.coverageTag}>এখন অনুশীলন করুন</span>
+            <h3>আন্তর্জাতিক বিষয়াবলি ও সাধারণ বিজ্ঞান</h3>
+            <p>৩৬টি যাচাইকৃত প্রশ্ন</p>
+            <div className={styles.topicTags}>
+              <span>জাতিসংঘ</span>
+              <span>জলবায়ু কূটনীতি</span>
+              <span>ভাইরাস</span>
+              <span>জীববিজ্ঞান</span>
+            </div>
+          </article>
+          <article className={`${styles.coverageCard} ${styles.availableCard}`}>
+            <span className={styles.coverageTag}>এখন অনুশীলন করুন</span>
+            <h3>অন্য ৭টি বিষয়</h3>
+            <p>৮৫টি যাচাইকৃত প্রশ্ন</p>
+            <div className={styles.topicTags}>
+              <span>বাংলা</span>
+              <span>সাহিত্য</span>
+              <span>English Literature</span>
+              <span>ভূগোল</span>
+              <span>কম্পিউটার নেটওয়ার্ক</span>
+              <span>পরিমাণগত যুক্তি</span>
+              <span>স্থানিক দক্ষতা</span>
+              <span>সুশাসন</span>
+              <span>মূল্যবোধ</span>
+            </div>
           </article>
         </div>
       </section>

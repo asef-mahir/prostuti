@@ -92,12 +92,15 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Review the landing page at the available 672px browser viewport; no horizontal overflow
 
 ### Milestone 4 — Reviewed question expansion and release checks
-- [ ] Add new team-reviewed question batches with confirmed answers, explanations, and sources
-- [ ] Run final responsive checks at 320px and 375px after content expansion
-- [ ] Recheck answer-key non-disclosure, auth/ownership isolation, and empty states before release
+- [x] Add a small batch from the 48th Special BCS (Health) general section, with confirmed answers, explanations, and primary sources (UN admission date; virus characteristic; medical items excluded)
+- [x] Import the 139 user-confirmed questions from the 50th BCS Preliminary DOCX; omit the 61 user-flagged items
+- [x] Categorize retained questions by subject matter; use existing-style topic groups, not the exam-paper name
+- [x] Apply the categorized verified seed to the configured shared database and remove the 61 omitted rows
+- [x] Run final responsive checks at 320px and 375px after content expansion (landing, subject catalog, and topic question page; no horizontal overflow)
+- [x] Recheck answer-key non-disclosure, auth/ownership isolation, and empty states before release (68-test suite)
 
 ## Current next task
-Preparation-platform Milestones 0–3 are complete. The BPSC coverage snapshot is in `QUESTION_BANK_COVERAGE.md`; the landing page now describes the current study, bookmark, and quiz flows and discloses the present 20-question coverage. The current seed bank covers only Bangladesh বিষয়াবলি (সংবিধান: ১৫; সুন্দরবন: ৫). No additional team-reviewed question batch has been supplied, so no new questions have been added or marked verified. Next: obtain reviewed content for Milestone 4; then run the final narrow-screen/release checks.
+Preparation-platform Milestone 4 is complete. The BPSC coverage snapshot and landing-page disclosure reflect 161 verified questions across all ten subjects. The 139 user-confirmed questions from the 50th BCS DOCX are categorized by topic within their subjects; the 61 flagged items remain omitted. The categorized seed is applied to the shared database; no learner-facing topic group is named after the paper. Answer-key, auth/ownership, and empty-state checks pass in the test suite. Responsive checks at 320px and 375px passed for the landing page, subject catalog, and topic question page with no horizontal overflow. The updated code is not deployed.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 

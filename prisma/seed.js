@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
 import { seedQuestions } from "../data/seed-questions.js";
+import { fiftiethBcsOmittedQuestionNumbers } from "../data/seed-50th-bcs-questions.js";
 
 if (!process.env.DATABASE_URL && existsSync(".env")) {
   process.loadEnvFile(".env");
@@ -9,28 +10,33 @@ if (!process.env.DATABASE_URL && existsSync(".env")) {
 const prisma = new PrismaClient();
 
 try {
-  let created = 0;
-  let updated = 0;
-
-  for (const question of seedQuestions) {
-    const { id, ...data } = question;
-    const existing = await prisma.question.findUnique({
-      where: { id },
-      select: { id: true },
-    });
-
-    await prisma.question.upsert({
-      where: { id },
-      create: question,
-      update: data,
-    });
-
-    if (existing) updated += 1;
-    else created += 1;
-  }
+  const verifiedQuestions = seedQuestions.filter((question) => question.verified);
+  const draftQuestions = seedQuestions.filter((question) => !question.verified);
+  const omittedDraftIds = fiftiethBcsOmittedQuestionNumbers.map((number) =>
+    `bcs-50th-${String(number).padStart(3, "0")}`,
+  );
+  const removedDrafts = await prisma.question.deleteMany({
+    where: { id: { in: omittedDraftIds }, verified: false },
+  });
+  const existingQuestions = await prisma.question.findMany({
+    where: { id: { in: seedQuestions.map(({ id }) => id) } },
+    select: { id: true },
+  });
+  await prisma.$transaction(
+    seedQuestions.map((question) => {
+      const { id, ...data } = question;
+      return prisma.question.upsert({
+        where: { id },
+        create: question,
+        update: data,
+      });
+    }),
+  );
+  const createdQuestions = seedQuestions.length - existingQuestions.length;
+  const updatedQuestions = existingQuestions.length;
 
   console.log(
-    `Seed completed: ${seedQuestions.length} verified BCS questions (${created} new, ${updated} updated).`,
+    `Seed completed: ${seedQuestions.length} BCS questions (${verifiedQuestions.length} verified, ${draftQuestions.length} drafts; ${createdQuestions} created, ${updatedQuestions} updated, ${removedDrafts.count} flagged drafts removed).`,
   );
 } catch (error) {
   console.error(
