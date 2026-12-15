@@ -98,9 +98,10 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Apply the categorized verified seed to the configured shared database and remove the 61 omitted rows
 - [x] Run final responsive checks at 320px and 375px after content expansion (landing, subject catalog, and topic question page; no horizontal overflow)
 - [x] Recheck answer-key non-disclosure, auth/ownership isolation, and empty states before release (68-test suite)
+- [x] Push and verify the production update; the live landing page shows the content-based topic labels
 
 ## Current next task
-Preparation-platform Milestone 4 is complete. The BPSC coverage snapshot and landing-page disclosure reflect 161 verified questions across all ten subjects. The 139 user-confirmed questions from the 50th BCS DOCX are categorized by topic within their subjects; the 61 flagged items remain omitted. The categorized seed is applied to the shared database; no learner-facing topic group is named after the paper. Answer-key, auth/ownership, and empty-state checks pass in the test suite. Responsive checks at 320px and 375px passed for the landing page, subject catalog, and topic question page with no horizontal overflow. The updated code is not deployed.
+Preparation-platform Milestone 4 is complete. The BPSC coverage snapshot and landing-page disclosure reflect 161 verified questions across all ten subjects. The 139 user-confirmed questions from the 50th BCS DOCX are categorized by topic within their subjects; the 61 flagged items remain omitted. The categorized seed is applied to the shared database; no learner-facing topic group is named after the paper. Answer-key, auth/ownership, and empty-state checks pass in the test suite. Responsive checks at 320px and 375px passed for the landing page, subject catalog, and topic question page with no horizontal overflow. Commit `98745b9` is pushed; Vercel's Git integration deployed it, and the live landing page confirms the updated topic labels.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 
