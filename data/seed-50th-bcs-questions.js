@@ -433,15 +433,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Grammar — Narration",
-    "prompt": "'Helena said I took the laptop home with me.' Its indirect form is-",
+    "prompt": "Helena said, “I took the laptop home with me.” Choose its indirect form.",
     "options": [
-      "Helena said that she took the laptop home with her",
-      "Helena 5310 that she had taken the laptop home with her",
-      "Helena confirmed that she has taken the laptop home with her",
-      "Helena told that she had the laptop taken home with her"
+      "Helena said that I had taken the laptop home with her.",
+      "Helena said that she had taken the laptop home with her.",
+      "Helena confirmed that she has taken the laptop home with her.",
+      "Helena told that she had the laptop taken home with her."
     ],
     "correctOptionIndex": 1,
-    "explanation": "Direct Narration: 'Helena said I took the laptop home with me.!",
+    "explanation": "In reported speech, the first-person pronouns change to match Helena: “I” becomes “she” and “me” becomes “her.” With the past reporting verb “said,” “took” backshifts to the past perfect “had taken.”",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 31; not an official BPSC publication.",
     "verified": true
   },

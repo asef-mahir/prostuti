@@ -62,4 +62,9 @@ test("the 50th BCS import contains the 139 team-confirmed questions and omits th
   }
 
   assert.equal(questionsById.get("bcs-50th-110").correctOptionIndex, 3);
+
+  const narration = questionsById.get("bcs-50th-031");
+  assert.match(narration.prompt, /Helena said, “I took the laptop home with me\.”/);
+  assert.equal(narration.options[narration.correctOptionIndex], "Helena said that she had taken the laptop home with her.");
+  assert.match(narration.explanation, /“I” becomes “she”/);
 });
