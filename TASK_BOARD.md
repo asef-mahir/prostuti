@@ -95,14 +95,20 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Add a small batch from the 48th Special BCS (Health) general section, with confirmed answers, explanations, and primary sources (UN admission date; virus characteristic; medical items excluded)
 - [x] Import the 139 user-confirmed questions from the 50th BCS Preliminary DOCX; omit the 61 user-flagged items
 - [x] Categorize retained questions by subject matter; use existing-style topic groups, not the exam-paper name
-- [x] Apply the categorized verified seed to the configured shared database and remove the 61 omitted rows
+- [x] Apply the initial categorized verified seed to the configured shared database (161-question version; 61 omitted rows)
 - [x] Run final responsive checks at 320px and 375px after content expansion (landing, subject catalog, and topic question page; no horizontal overflow)
 - [x] Recheck answer-key non-disclosure, auth/ownership isolation, and empty states before release (68-test suite)
 - [x] Push and verify the production update; the live landing page shows the content-based topic labels
 - [x] Correct the malformed direct-speech stem, OCR-corrupted keyed option, and explanation in question 31; add a regression test and reseed the verified record
+- [x] Locally correct the OCR-damaged wording and fourth option in question 60; not pushed or reseeded per user instruction
+- [x] Audit all 161 bank records; repair clear transcription/key errors locally and document remaining subject-matter checks in `CONTENT_BANK_AUDIT.md` (no push, deployment, or database reseed)
+- [x] Apply the user's finalized Q19/Q126/Q132/Q145 content locally; park Q141/Q150 outside the active seed
+- [x] Reseed the shared database with the 159-question active seed; park Q141/Q150 as unverified, excluded records
+- [ ] Push the finalized question bank and subject-selection UI, then verify Vercel production
+- [x] Polish subject selection: no default subject, hover/focus feedback, persistent clicked state, and automatic scroll to topic list; checked at 320px and 375px
 
 ## Current next task
-Preparation-platform Milestone 4 is complete. The BPSC coverage snapshot and landing-page disclosure reflect 161 verified questions across all ten subjects. The 139 user-confirmed questions from the 50th BCS DOCX are categorized by topic within their subjects; the 61 flagged items remain omitted. The categorized seed is applied to the shared database; no learner-facing topic group is named after the paper. Question 31's misquoted direct speech, OCR-corrupted answer, and explanation are corrected in the seed and shared database. Answer-key, auth/ownership, and empty-state checks pass in the test suite. Responsive checks at 320px and 375px passed for the landing page, subject catalog, and topic question page with no horizontal overflow. Commit `98745b9` is pushed; Vercel's Git integration deployed it, and the live landing page confirms the updated topic labels.
+Preparation-platform Milestone 4's release checks are complete. The active local seed and shared database now have 159 verified questions across ten subjects: the 22 earlier questions plus 137 of the 50th BCS set. The original 61 flagged items remain absent; Q141 and Q150 are unverified and excluded. User-finalized Q19, Q126, Q132 and Q145 are applied locally and in the database. The subject browser starts unselected, gives hover/focus feedback, and scrolls to topics after selection; 320px and 375px checks show no horizontal overflow. Next: push the finalized bank and UI, then verify production.
 
 The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
 

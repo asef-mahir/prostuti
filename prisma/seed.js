@@ -1,7 +1,10 @@
 import { existsSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
 import { seedQuestions } from "../data/seed-questions.js";
-import { fiftiethBcsOmittedQuestionNumbers } from "../data/seed-50th-bcs-questions.js";
+import {
+  fiftiethBcsOmittedQuestionNumbers,
+  fiftiethBcsReviewQuestionNumbers,
+} from "../data/seed-50th-bcs-questions.js";
 
 if (!process.env.DATABASE_URL && existsSync(".env")) {
   process.loadEnvFile(".env");
@@ -18,12 +21,19 @@ try {
   const removedDrafts = await prisma.question.deleteMany({
     where: { id: { in: omittedDraftIds }, verified: false },
   });
+  const reviewQuestionIds = fiftiethBcsReviewQuestionNumbers.map((number) =>
+    `bcs-50th-${String(number).padStart(3, "0")}`,
+  );
   const existingQuestions = await prisma.question.findMany({
     where: { id: { in: seedQuestions.map(({ id }) => id) } },
     select: { id: true },
   });
-  await prisma.$transaction(
-    seedQuestions.map((question) => {
+  const questionWrites = [
+    prisma.question.updateMany({
+      where: { id: { in: reviewQuestionIds }, verified: true },
+      data: { verified: false },
+    }),
+    ...seedQuestions.map((question) => {
       const { id, ...data } = question;
       return prisma.question.upsert({
         where: { id },
@@ -31,12 +41,13 @@ try {
         update: data,
       });
     }),
-  );
+  ];
+  const [deactivatedReviewQuestions] = await prisma.$transaction(questionWrites);
   const createdQuestions = seedQuestions.length - existingQuestions.length;
   const updatedQuestions = existingQuestions.length;
 
   console.log(
-    `Seed completed: ${seedQuestions.length} BCS questions (${verifiedQuestions.length} verified, ${draftQuestions.length} drafts; ${createdQuestions} created, ${updatedQuestions} updated, ${removedDrafts.count} flagged drafts removed).`,
+    `Seed completed: ${seedQuestions.length} active BCS questions (${verifiedQuestions.length} verified, ${draftQuestions.length} drafts; ${createdQuestions} created, ${updatedQuestions} updated, ${removedDrafts.count} flagged drafts removed, ${deactivatedReviewQuestions.count} parked questions deactivated).`,
   );
 } catch (error) {
   console.error(

@@ -1,4 +1,4 @@
-// BCS seed bank in Bangla; verified content and review-only drafts are distinguished per entry.
+// Active BCS learner seed in Bangla; parked review entries are not spread into this list.
 // Keep this server-side seed data out of browser bundles and quiz-start responses.
 import { fiftiethBcsQuestions } from "./seed-50th-bcs-questions.js";
 const constitutionSource =

@@ -1,6 +1,7 @@
-// Verified 50th BCS Preliminary questions, categorized by subject matter (not by exam paper).
-// The 61 user-flagged questions remain excluded; source provenance stays on each record.
+// User-confirmed retained 50th BCS questions, cross-checked against a clean transcription.
+// The 61 user-flagged questions remain excluded. Q141/Q150 are parked for review and are not in the active seed.
 export const fiftiethBcsOmittedQuestionNumbers = [13,14,26,27,30,32,33,34,36,39,42,44,45,51,52,54,55,57,58,61,62,65,67,69,71,72,73,74,75,76,77,78,79,80,85,87,91,94,95,97,100,101,103,107,108,128,136,139,144,146,153,162,163,166,174,175,177,179,182,184,198];
+export const fiftiethBcsReviewQuestionNumbers = [141,150];
 
 export const fiftiethBcsQuestions = [
   {
@@ -8,15 +9,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — ঔপন্যাসিক ও রচনা",
-    "prompt": "তারাশঙ্কর বন্দ্যোপাধ্যায়ের 'কবি' গ্রন্থটেতে কোন্‌ বিষয়টি প্রাধান্য পেয়েছে?",
+    "prompt": "তারাশঙ্কর বন্দ্যোপাধ্যায়ের 'কবি' গ্রন্থটিতে কোন্ বিষয়টি প্রাধান্য পেয়েছে?",
     "options": [
       "অসম ভালোবাসা",
       "আদিবাসীদের জীবন চিত্র",
       "ডোম সম্প্রদায়ের জীবন কাহিনী",
-      "পঞ্চাশের মন্বস্তর"
+      "পঞ্চাশের মন্বন্তর"
     ],
     "correctOptionIndex": 2,
-    "explanation": "'কবি' উপন্যাসটি তারাশঙ্কর বন্দ্যোপাধ্যায়ের লেখা দ্বাদশ উপন্যাস 1 এ রূপ।",
+    "explanation": "‘কবি’ উপন্যাসে ডোম সম্প্রদায়ের জীবনচিত্র ও কবিয়ালদের জীবন মুখ্য হয়ে উঠেছে।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 1; not an official BPSC publication.",
     "verified": true
   },
@@ -25,15 +26,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — সাময়িকপত্র",
-    "prompt": "কিশোর পত্রিকা 'বালক' প্রতিষ্ঠ কার অমর কীর্তি?",
+    "prompt": "কিশোর পত্রিকা 'বালক' প্রতিষ্ঠা কার অমর কীর্তি?",
     "options": [
       "স্বর্ণকুমারী দেবী",
       "সেলিনা হোসেন",
       "আল মাহমুদ",
-      "কাদসম্বরী দেবী"
+      "কাদম্বরী দেবী"
     ],
     "correctOptionIndex": 0,
-    "explanation": "'বালক' পত্রিকা: পারিবারিক সচিত্র মাসিক শিশু-পত্রিকা। ১২৯২ বঙ্গাব্দের বৈশাখ মাসে পত্রিকাটি প্রকাশিত হয় জ্ঞানদানন্দিনী দেবী-র সম্পাদনায় ।",
+    "explanation": "‘বালক’ পত্রিকা প্রতিষ্ঠার কৃতিত্ব স্বর্ণকুমারী দেবীর; পত্রিকাটি জ্ঞানদানন্দিনী দেবীর সম্পাদনায় প্রকাশিত হয়েছিল।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 2; not an official BPSC publication.",
     "verified": true
   },
@@ -50,7 +51,7 @@ export const fiftiethBcsQuestions = [
       "পরম + ইস"
     ],
     "correctOptionIndex": 1,
-    "explanation": "স্বরসন্ধির নিয়ম: কার হয়; এ-কার পূর্ববর্তী ব্যঙ্জনের সঙ্গে যুক্ত হয়। যেমন- জেলা অ+ই -এ; শুভ + ইচ্ছা = শুভেচ্ছা।",
+    "explanation": "স্বরসন্ধির নিয়মে অ + ঈ = এ; তাই পরম + ঈশ = পরমেশ।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 3; not an official BPSC publication.",
     "verified": true
   },
@@ -67,7 +68,7 @@ export const fiftiethBcsQuestions = [
       "জোড় আঁকড়ি"
     ],
     "correctOptionIndex": 0,
-    "explanation": "১. চৈতন: চৈতন হলো বাংলা বর্ণের মাথার ওপর থাকা বাঁকানো চিহ্ন, যা দেখতে অনেকটা উড়ে বামুনদের মাথার টিকি বা চুলের গোছার মতো ।",
+    "explanation": "বাংলা বর্ণ ‘ই’-এর মাত্রার ওপরের বাঁকানো অংশকে চৈতন বলা হয়।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 4; not an official BPSC publication.",
     "verified": true
   },
@@ -84,7 +85,7 @@ export const fiftiethBcsQuestions = [
       "মহুয়া"
     ],
     "correctOptionIndex": 1,
-    "explanation": "ST হামজা' মধ্যযুগের দোভাবী পুথিসাহিতোর একটি জনপ্রিয় কাবা। ৭০টি পর্বে এ বিশাল কাব্য সমাপ্ত হয়।",
+    "explanation": "‘আমীর হামজা’ মধ্যযুগীয় বাংলা পুঁথি সাহিত্যের একটি উল্লেখযোগ্য কাব্য।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 5; not an official BPSC publication.",
     "verified": true
   },
@@ -93,15 +94,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "শব্দার্থ — সমার্থক শব্দ",
-    "prompt": "'স্বর্গ' শব্দের সঠিক সমার্থক শব্দজোড়া কোনটি? পাঠে মনোযোগী ]",
+    "prompt": "'স্বর্গ' শব্দের সঠিক সমার্থক শব্দজোড়া কোনটি?",
     "options": [
       "হরিদশ্ব, বিবদান",
-      "ক্ষিতি, উবী",
+      "ক্ষিতি, উর্বী",
       "দিনমণি, দিন নাথ",
       "ত্রিদিব, সুরপুর"
     ],
     "correctOptionIndex": 3,
-    "explanation": "'স্বর্গ' শব্দের সঠিক সমার্থক শব্দজোড়া-ব্রিদিব, সুরপুর। সুরপুর (বিশেষ্য), সংস্কৃত শব্দ।",
+    "explanation": "‘ত্রিদিব’ ও ‘সুরপুর’—দুটিই স্বর্গের সমার্থক শব্দ।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 6; not an official BPSC publication.",
     "verified": true
   },
@@ -110,15 +111,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "বাংলা ব্যাকরণ — বাক্যশুদ্ধি",
-    "prompt": "কোন্‌ বাক্যটি প্রয়োগগত দিক থেকে শুদ্ধ?",
+    "prompt": "কোন্ বাক্যটি প্রয়োগগত দিক থেকে শুদ্ধ?",
     "options": [
       "মাছ আকাশে উড়ে।",
       "তাঁর খুব আনন্দ পেল।",
       "আবশ্যক ব্যয়ে কার্পণ্য অনুচিত।",
-      "সকল ছাত্রগণ পাঠে মনোযোগী"
+      "সকল ছাত্রগণ পাঠে মনোযোগী।"
     ],
     "correctOptionIndex": 2,
-    "explanation": "শুদ্ধ বাক্য- আবশাক বায়ে P অনুচিত । ক) মাছ আকাশে উড়ে।",
+    "explanation": "‘আবশ্যক ব্যয়ে কার্পণ্য অনুচিত’ বাক্যটি প্রয়োগগতভাবে শুদ্ধ।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 7; not an official BPSC publication.",
     "verified": true
   },
@@ -127,7 +128,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "বাংলা ব্যাকরণ — বাক্যের শ্রেণি",
-    "prompt": "'মা তাঁর সন্তানদের ভালোবাসেন'- এটি কোন্‌ ধরণের বাক্য?",
+    "prompt": "'মা তাঁর সন্তানদের ভালোবাসেন'- এটি কোন্ ধরণের বাক্য?",
     "options": [
       "ইচ্ছাসূচক",
       "অনুজ্ঞাসূচক",
@@ -135,7 +136,7 @@ export const fiftiethBcsQuestions = [
       "অস্থিবাচক"
     ],
     "correctOptionIndex": 3,
-    "explanation": "'মা তাঁর সন্তানদের ভালোবাসেন' এটি অস্তিবাচক বাক্যের উদাহরণ। [মুল এরর অপশনে অঙি নানাটি \"লেখা হয়েছে 1] অর্থানুসারে বাক্যকে পাঁচ ভাগে ভাগ করা হয়েছে- ১.",
+    "explanation": "বাক্যটি একটি অস্তিবাচক (বিবৃতিমূলক) বাক্য; এতে ইতিবাচক বক্তব্য জানানো হয়েছে।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 8; not an official BPSC publication.",
     "verified": true
   },
@@ -152,7 +153,7 @@ export const fiftiethBcsQuestions = [
       "১৯৩০ সালে"
     ],
     "correctOptionIndex": 1,
-    "explanation": "কয়েকজন যুক্তিবাদী ও প্রগতিশীল শিক্ষক ও ছাত্রের উদ্যোগে প্রতিষ্ঠিত সাহিত্য ও সাংস্কৃতিক সংগঠন।",
+    "explanation": "ঢাকা মুসলিম সাহিত্য সমাজ ১৯২৬ সালে প্রতিষ্ঠিত হয়।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 9; not an official BPSC publication.",
     "verified": true
   },
@@ -163,13 +164,13 @@ export const fiftiethBcsQuestions = [
     "topic": "সাহিত্য — নজরুল সাহিত্য",
     "prompt": "কোনটি কাজী নজরুল ইসলামের প্রবন্ধ গ্রন্থ?",
     "options": [
-      "মৃত্যুস্কুধা",
+      "মৃত্যুক্ষুধা",
       "সিন্ধু হিন্দোল",
       "যুগবাণী",
       "অগ্নিবীণা"
     ],
     "correctOptionIndex": 2,
-    "explanation": "'যুগবাণী' প্রবন্ধগ্রন্থ: কাজী নজরুল ইসলামের প্বঙক্ধের এই 'ুগবাণী'১৯২২ খ্রিষ্টাব্দের অক্টোবরে প্রকাশিত হয়। এটি নজরুলের প্রথম প্রবন্ধের বই।",
+    "explanation": "‘যুগবাণী’ কাজী নজরুল ইসলামের প্রবন্ধগ্রন্থ।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 10; not an official BPSC publication.",
     "verified": true
   },
@@ -178,7 +179,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — চর্যাপদ",
-    "prompt": "প্রশ্ন ১১. 'কাআ তরুবর পঞ্চ বি ডাল'- পদটির রচয়িতা কে?",
+    "prompt": "'কাআ তরুবর পঞ্চ বি ডাল'- পদটির রচয়িতা কে?",
     "options": [
       "লুইপা",
       "ভুসুরুপা",
@@ -186,7 +187,7 @@ export const fiftiethBcsQuestions = [
       "কাহ্নপা"
     ],
     "correctOptionIndex": 0,
-    "explanation": "কাআ তরুবর পাঞ্চ বি ডাল। চঞ্চল চীএ পৈঠা কাল।",
+    "explanation": "‘কাআ তরুবর পঞ্চ বি ডাল’ চর্যাপদটির রচয়িতা লুইপা।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 11; not an official BPSC publication.",
     "verified": true
   },
@@ -195,7 +196,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — কবিতা ও প্রকাশনা",
-    "prompt": "জসীমউদ্দিনের 'কবর' কবিতাটি কোন্‌ পত্রিকায় প্রথম প্রকাশিত হয়?",
+    "prompt": "জসীমউদ্দিনের 'কবর' কবিতাটি কোন্ পত্রিকায় প্রথম প্রকাশিত হয়?",
     "options": [
       "তত্ত্ব-বোধিনী",
       "ধূমকেতু",
@@ -203,7 +204,7 @@ export const fiftiethBcsQuestions = [
       "কল্লোল"
     ],
     "correctOptionIndex": 3,
-    "explanation": "'কবর' কবিতা: 'কবর' কবিতাটি কবি জসীম উদ্দীনের প্রথম কাব্যগ্রন্থ 'রাখালী' (১৯২৭) এর অন্তর্ভুক্ত ৷ কবর কবিতাটি প্রথম একাশিত হয় 'কল্লোল' পরিকায় ।",
+    "explanation": "জসীমউদ্দীনের ‘কবর’ কবিতাটি প্রথম ‘কল্লোল’ পত্রিকায় প্রকাশিত হয়।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 12; not an official BPSC publication.",
     "verified": true
   },
@@ -220,7 +221,7 @@ export const fiftiethBcsQuestions = [
       "সেলিনা হোসেন"
     ],
     "correctOptionIndex": 2,
-    "explanation": "শওকত জালীর A একটি মৃক্ত্যিদ্ধভিভিক উপন্যাস উপন্যাসে ১৯৭১ সালের ২৫শে মার্চের ভয়াল কালরাতের কাহিনি বর্ণিত হয়েছে।",
+    "explanation": "‘যাত্রা’ মুক্তিযুদ্ধভিত্তিক উপন্যাসটির লেখক শওকত আলী।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 15; not an official BPSC publication.",
     "verified": true
   },
@@ -237,7 +238,7 @@ export const fiftiethBcsQuestions = [
       "স্বরসঙ্গতি"
     ],
     "correctOptionIndex": 3,
-    "explanation": "স্বরসঙ্গতি: একটি স্বরধ্বনির এভাবে শব্দে অপর বরের পারিবতর্ন ঘটলে তাকে স্বরসঙ্গতি বলে। যেমন: দেশি » দিশি, বিলাতি » বিলিতি, মুলা > মুলো ইত্যাদি।",
+    "explanation": "এক স্বরধ্বনির প্রভাবে অন্য স্বরধ্বনির পরিবর্তন ঘটাকে স্বরসঙ্গতি বলে।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 16; not an official BPSC publication.",
     "verified": true
   },
@@ -254,7 +255,7 @@ export const fiftiethBcsQuestions = [
       "ঝাঁঝালো"
     ],
     "correctOptionIndex": 0,
-    "explanation": "ফিকা (বিশেষণ পদ), এটি একটি দেশি শব্দ। ফিকা /ফিকা/ [দেশি.",
+    "explanation": "‘ফিকা’ অর্থ ফ্যাকাশে বা অনুজ্জ্বল।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 17; not an official BPSC publication.",
     "verified": true
   },
@@ -271,7 +272,7 @@ export const fiftiethBcsQuestions = [
       "পল্লী জীবনের সুখ দুঃখ"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সঠিক উত্তর- আধ্যাত্মিক প্রেম ও অন্তর্গত অনুসন্ধান।",
+    "explanation": "বাউল গানে আধ্যাত্মিক প্রেম ও অন্তর্গত অনুসন্ধান প্রধান বৈশিষ্ট্য।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 18; not an official BPSC publication.",
     "verified": true
   },
@@ -280,16 +281,16 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "বাংলা ভাষা ও লিপি — শব্দের উৎস",
-    "prompt": "'ময়দান, মুনাফা, বই' শব্দ তিনটি কোন্‌ ভাষা থেকে আগত?",
+    "prompt": "‘ময়দান, মুনাফা, বই’ শব্দ তিনটি কোন্ ভাষা থেকে আগত?",
     "options": [
       "উর্দু",
       "ফারসি",
       "আরবি",
-      "পর্তুগীজ"
+      "পর্তুগিজ"
     ],
     "correctOptionIndex": 2,
-    "explanation": "ময়দান (আরবি ভাষার শব্দ), শব্দটি বিশেষ্য পদ। ময়দান /ময়্দান/[আ.",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 19; not an official BPSC publication.",
+    "explanation": "বাংলা একাডেমির আধুনিক বাংলা অভিধানে উল্লিখিত শব্দগুলোর উৎস আরবি হিসেবে উল্লেখ করা হয়েছে.\n- ময়দান: মাঠ বা প্রান্তর।\n- মুনাফা: লাভ বা লভ্যাংশ।\n- বই: লিখিত বা মুদ্রিত পৃষ্ঠার সংকলন, পুস্তক।\nঅতএব, তিনটি শব্দই আরবি উৎসজাত।",
+    "sourceNote": "User-finalized answer; attribution follows the Bangla Academy Modern Bengali Dictionary as cited in the question solution. User-provided source note references a dictionary scan; cross-check page: https://bd3schools.com/questions/10530-50th-bcs-question-19. Supplied DOCX/LiveMCQ is not an official BPSC publication.",
     "verified": true
   },
   {
@@ -305,7 +306,7 @@ export const fiftiethBcsQuestions = [
       "পথের রাজা"
     ],
     "correctOptionIndex": 3,
-    "explanation": "তৎপুরুষ সমাস: সমস্যমান পদের বিভক্তি ও সম্মিহিত অনুসর্গ লাণ্পে পেয়ে যে সমাস হয়, তার নাম তৎপুরুষ সমাস। এই সমাসে পরপদের অর্থ প্রাধান্য পায়।",
+    "explanation": "‘রাজপথ’ শব্দের ব্যাসবাক্য ‘পথের রাজা’; এটি তৎপুরুষ সমাসের উদাহরণ।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 20; not an official BPSC publication.",
     "verified": true
   },
@@ -314,7 +315,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — দুর্ভিক্ষভিত্তিক সাহিত্য",
-    "prompt": "প্রশ্ন ২১. ১৩৫০ বঙ্গাব্দের দুর্ভিক্ষ নিয়ে রচিত উপন্যাস কোনটি?",
+    "prompt": "১৩৫০ বঙ্গাব্দের দুর্ভিক্ষ নিয়ে রচিত উপন্যাস কোনটি?",
     "options": [
       "ইছামতি",
       "অশনি সংকেত",
@@ -322,7 +323,7 @@ export const fiftiethBcsQuestions = [
       "বিষাদসিন্ধু"
     ],
     "correctOptionIndex": 1,
-    "explanation": "'অশনি সংকেত' উপন্যাসটির রচয়িতা বিভূতিভূষণ বন্দ্যোপাধ্যায়। দ্বিতীয় মহাযুদ্ধের বিষময় ফল ১৩৫০ বঙ্গাব্দের দুভিক্ষ।",
+    "explanation": "‘অশনি সংকেত’ উপন্যাসে ১৩৫০ বঙ্গাব্দের দুর্ভিক্ষের পটভূমি বর্ণিত হয়েছে।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 21; not an official BPSC publication.",
     "verified": true
   },
@@ -331,7 +332,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "শব্দার্থ — এক কথায় প্রকাশ",
-    "prompt": "প্রশ্ন ২২. 'আকাশ ও পৃথিবীর অন্তরাল'-এক কথায় প্রকাশ করলে সঠিক উত্তর কী হবে?",
+    "prompt": "'আকাশ ও পৃথিবীর অন্তরাল'-এক কথায় প্রকাশ করলে সঠিক উত্তর কী হবে?",
     "options": [
       "স্ফুলিঙ্গ",
       "রোদসী",
@@ -339,7 +340,7 @@ export const fiftiethBcsQuestions = [
       "আরক্ত"
     ],
     "correctOptionIndex": 1,
-    "explanation": "'আকাশ ও পৃথিবীর TCHT এর এক কথায় একাশ - রোদসী।",
+    "explanation": "‘রোদসী’ শব্দটি আকাশ ও পৃথিবী—উভয়কে বোঝায়।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 22; not an official BPSC publication.",
     "verified": true
   },
@@ -348,7 +349,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — কবি-সাহিত্যিক পরিচিতি",
-    "prompt": "কোন্‌ কবি 'মজলুম আদিব' ছদ্মনামে কবিতা লিখতেন?",
+    "prompt": "কোন্ কবি 'মজলুম আদিব' ছদ্মনামে কবিতা লিখতেন?",
     "options": [
       "আল মাহমুদ",
       "হেলাল হাফিজ",
@@ -356,7 +357,7 @@ export const fiftiethBcsQuestions = [
       "শামসুর রাহমান"
     ],
     "correctOptionIndex": 3,
-    "explanation": "লিখতেন। “মজলুম আদিব' ছদ্মনামে কবি শামসুর রাহমান “বন্দী শিবির থেকে' (১৯৭২) কাব্যগ্রন্থটি রচনা করেন।",
+    "explanation": "কবি শামসুর রাহমান ‘মজলুম আদিব’ ছদ্মনামে লিখতেন।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 23; not an official BPSC publication.",
     "verified": true
   },
@@ -365,15 +366,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "বাংলা ব্যাকরণ — সমাস",
-    "prompt": "প্রশ্ন ২৪. 'বেতার, বিপত্নীক'-শব্দ দুটি কোন্‌ সমাসের উদাহরণ?",
+    "prompt": "'বেতার, বিপত্নীক'-শব্দ দুটি কোন্ সমাসের উদাহরণ?",
     "options": [
-      "নঞ তৎপুরুষ, TR",
-      "কর্মধারয়, বহুৰীহি",
+      "নঞ তৎপুরুষ, বহুব্রীহি",
+      "কর্মধারয়, বহুব্রীহি",
       "অব্যয়ীভাব, তৎপুরুষ",
       "তৃতীয়া তৎপুরুষ, দ্বিগু সমাস"
     ],
     "correctOptionIndex": 0,
-    "explanation": "নঞ তৎপুরুষ সমাস: না বাচক নঞ অব্যয় (না, নেই, নাই, নয়) পূর্বে বসে যে তৎপুরুষ সমাস হয়, তাকে নঞ তৎপুরুষ সমাস বলে।",
+    "explanation": "‘বেতার’ নঞ্-তৎপুরুষ এবং ‘বিপত্নীক’ বহুব্রীহি সমাস।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 24; not an official BPSC publication.",
     "verified": true
   },
@@ -382,7 +383,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "বাংলা ব্যাকরণ — কারক ও কর্ম",
-    "prompt": "কোন্‌ বাক্যে সমধাতুজ কর্ম রয়েছে?",
+    "prompt": "কোন্ বাক্যে সমধাতুজ কর্ম রয়েছে?",
     "options": [
       "সে বই পড়ছে।",
       "সে গভীর চিন্তায় মগ্ন।",
@@ -390,7 +391,7 @@ export const fiftiethBcsQuestions = [
       "সে খেলা করছে।"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সঠিক উত্তর; গ) আজ এমন মুম মুমিয়েছি। বাক্যের ক্রিয়া ও কর্ম পদ একই ধাতু থেকে গঠিত হলে @ কর্মপদকে সমধাতুজ কর্ম বা ধাত্বর্থক কর্মপদ বলে।",
+    "explanation": "‘ঘুম ঘুমিয়েছি’ বাক্যে ক্রিয়া ও কর্ম একই ধাতু থেকে গঠিত।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 25; not an official BPSC publication.",
     "verified": true
   },
@@ -407,7 +408,7 @@ export const fiftiethBcsQuestions = [
       "নবীন"
     ],
     "correctOptionIndex": 0,
-    "explanation": "'প্রাচ্য এর বিপরীত শব্দ- এতীচা। উল্লেখ্য, ১.",
+    "explanation": "‘প্রাচ্য’ (পূর্ব) শব্দের বিপরীত ‘প্রতীচ্য’ (পশ্চিম)।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 28; not an official BPSC publication.",
     "verified": true
   },
@@ -416,15 +417,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলা ভাষা ও সাহিত্য",
     "topic": "সাহিত্য — পুঁথি সাহিত্য",
-    "prompt": "পুঁথি সাহিত্যে প্রাচীনতম লেখক কে? শুদ্ধ বানান: পিপীলিকা।",
+    "prompt": "পুঁথি সাহিত্যে প্রাচীনতম লেখক কে?",
     "options": [
-      "কাজী দৌলত অর্থ, পিঁপড়া।",
+      "ভারত চন্দ্র রায়",
+      "কাজী দৌলত",
       "আবদুল হাকিম",
-      "ফকির গরীবুল্লাহ",
-      "সমিচিন অশুদ্ধ বানান।"
+      "ফকির গরীবুল্লাহ"
     ],
     "correctOptionIndex": 3,
-    "explanation": "পুঁথি সাইতোর প্রাচীনতম লেখক - ফকির গরীবুল্লাহ। পুঁথি সাহিত্য আরবি, উর্দু, ফারসি ও হিন্দি ভাষার মিশ্রণে রচিত এক বিশেষ শ্রেণীর বাংলা সাহিত্য।",
+    "explanation": "প্রশ্নের উত্তরমালা অনুযায়ী পুঁথি সাহিত্যের প্রাচীনতম লেখক ফকির গরীবুল্লাহ।",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 29; not an official BPSC publication.",
     "verified": true
   },
@@ -441,7 +442,7 @@ export const fiftiethBcsQuestions = [
       "Helena told that she had the laptop taken home with her."
     ],
     "correctOptionIndex": 1,
-    "explanation": "In reported speech, the first-person pronouns change to match Helena: “I” becomes “she” and “me” becomes “her.” With the past reporting verb “said,” “took” backshifts to the past perfect “had taken.”",
+    "explanation": "In reported speech, “I” and “me” change to “she” and “her”; with “said” in the past, “took” backshifts to “had taken.”",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 31; not an official BPSC publication.",
     "verified": true
   },
@@ -450,7 +451,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Literature — Romantic Poetry",
-    "prompt": "The killing of albatross in The Rime of the Ancient Marinerwas indicative of -",
+    "prompt": "The killing of albatross in The Rime of the Ancient Mariner was indicative of -",
     "options": [
       "a trigger-happy Mariner",
       "the essential irrationality of man",
@@ -458,7 +459,7 @@ export const fiftiethBcsQuestions = [
       "the Mariner as a skillful fowler"
     ],
     "correctOptionIndex": 1,
-    "explanation": "সঠিক উত্তর হলো-_ খ) the essential irrationality of man.",
+    "explanation": "The albatross’s killing is presented as irrational destruction of nature, matching the option “the essential irrationality of man.”",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 35; not an official BPSC publication.",
     "verified": true
   },
@@ -475,7 +476,7 @@ export const fiftiethBcsQuestions = [
       "Inane and gaudy phraseology"
     ],
     "correctOptionIndex": 3,
-    "explanation": "Romantic Poetry এর মূল বৈশিষ্ট্যগুলো William Wordsworth-&3t Preface to Lyrical Ballads (১৮০০)-এ স্পষ্টভাবে বর্ণিত। এটি রোমান্টিক যুগের ম্যানিফেস্টো হিসেবে পরিচিত ।",
+    "explanation": "Romantic poetry often favored ordinary life, everyday language and feeling; “inane and gaudy phraseology” is not a defining characteristic.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 37; not an official BPSC publication.",
     "verified": true
   },
@@ -484,15 +485,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Literature — Shakespeare",
-    "prompt": "In William Shakespeare's play As You Like 10, the Seven Ages of Man speech was delivered by-",
+    "prompt": "In William Shakespeare's play As You Like It, the Seven Ages of Man speech was delivered by-",
     "options": [
       "Oliver",
-      "orlando",
+      "Orlando",
       "Jaques",
       "Rosalind"
     ],
     "correctOptionIndex": 2,
-    "explanation": "William Shakespeare-43 \"As You Like 10\" নাটকের সবচেয়ে বিখ্যাত monologue হলো \"Seven Ages of Man\" বদ্ধৃতা, যা Jaques নামক চরিত্র প্রদান করেন।",
+    "explanation": "Jaques delivers the “Seven Ages of Man” speech in Shakespeare’s As You Like It.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 38; not an official BPSC publication.",
     "verified": true
   },
@@ -501,16 +502,16 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Vocabulary — Antonyms",
-    "prompt": "What 15 the antonym of 'percipience'?",
+    "prompt": "What is the antonym of 'percipience'?",
     "options": [
-      "dullness",
-      "astuteness",
       "shrewdness",
-      "discerning"
+      "dullness",
+      "discerning",
+      "astuteness"
     ],
     "correctOptionIndex": 1,
-    "explanation": "The antonym of 'percipience’ is- dullness. Percipience (Noun) English Meaning: the quality of having sensitive insight or understanding; perceptiveness.",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 40; not an official BPSC publication.",
+    "explanation": "“Percipience” means perceptiveness or insight; “dullness” is its antonym.",
+    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 40; not an official BPSC publication. Vocabulary check: https://www.merriam-webster.com/dictionary/dullness",
     "verified": true
   },
   {
@@ -523,10 +524,10 @@ export const fiftiethBcsQuestions = [
       "He turned the volume up.",
       "Business confidence is on the up.",
       "We live just up the road.",
-      "Our system should ৮০ up by afternoon."
+      "Our system should be up by afternoon."
     ],
     "correctOptionIndex": 1,
-    "explanation": "সঠিক উত্তর হলো- খ) Business confidence 15 on the up. এই বাক্যে 'up' একটি noun হিসেবে ব্যবহৃত হয়েছে।",
+    "explanation": "In “Business confidence is on the up,” “up” is a noun meaning an improvement or rise.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 41; not an official BPSC publication.",
     "verified": true
   },
@@ -543,7 +544,7 @@ export const fiftiethBcsQuestions = [
       "A Passage to India by EM Forster"
     ],
     "correctOptionIndex": 3,
-    "explanation": "E.M.",
+    "explanation": "E. M. Forster’s A Passage to India explores colonial power, racial prejudice and the cultural divide between East and West.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 43; not an official BPSC publication.",
     "verified": true
   },
@@ -554,14 +555,14 @@ export const fiftiethBcsQuestions = [
     "topic": "English Vocabulary — Synonyms",
     "prompt": "A synonym of the word 'crepuscular' is-",
     "options": [
-      "diurnal",
-      "twilit",
       "nocturnal",
-      "cathemeral"
+      "diurnal",
+      "cathemeral",
+      "twilit"
     ],
     "correctOptionIndex": 3,
-    "explanation": "A synonym of the word 'crepuscular’ is- twilit. D ® Ivemcg.",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 46; not an official BPSC publication.",
+    "explanation": "“Crepuscular” relates to twilight; “twilit” means characterized by twilight.",
+    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 46; not an official BPSC publication. Vocabulary check: https://www.merriam-webster.com/thesaurus/crepuscular",
     "verified": true
   },
   {
@@ -572,12 +573,12 @@ export const fiftiethBcsQuestions = [
     "prompt": "'Let me not to the marriage of true minds/Admit impediments; love is not love/Which alters when it alteration finds'. Lines taken from a sonnet by _____.",
     "options": [
       "Spencer",
-      "petrarch",
+      "Petrarch",
       "Shakespeare",
       "Donne"
     ],
     "correctOptionIndex": 2,
-    "explanation": "'Let me not to the marriage of true minds/Admit impediments; love is not love/Which alters when it alteration finds'. Lines taken from a sonnet by Shakespeare.",
+    "explanation": "These lines are from Sonnet 116 by William Shakespeare.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 47; not an official BPSC publication.",
     "verified": true
   },
@@ -591,10 +592,10 @@ export const fiftiethBcsQuestions = [
       "bad weather is often replaced by good weather",
       "clouds often have shining surroundings",
       "every difficult situation has a more hopeful aspect though not apparent at the beginning",
-      "clouds and sunshine 8০ hand 117 hand"
+      "clouds and sunshine go hand in hand"
     ],
     "correctOptionIndex": 2,
-    "explanation": "The saying 'Every cloud has its silver lining' means: গ) every difficult situation has a more hopeful aspect though not apparent at the beginning.",
+    "explanation": "The idiom means that a difficult situation may contain a hopeful or positive aspect.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 48; not an official BPSC publication.",
     "verified": true
   },
@@ -611,7 +612,7 @@ export const fiftiethBcsQuestions = [
       "accubation"
     ],
     "correctOptionIndex": 0,
-    "explanation": ": The incorrect spelling is: ক) diletante. The correct spelling is- dilettante.",
+    "explanation": "“Diletante” is misspelled; the correct spelling is “dilettante.”",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 49; not an official BPSC publication.",
     "verified": true
   },
@@ -620,7 +621,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Literature — Gulliver’s Travels",
-    "prompt": "In Gulliver's Travels, which of these traits Swift does not show in his depiction of the land of 006 Lilliput?",
+    "prompt": "In Gulliver's Travels, which of these traits Swift does not show in his depiction of the land of the Lilliput?",
     "options": [
       "pride",
       "lies",
@@ -628,7 +629,7 @@ export const fiftiethBcsQuestions = [
       "silly rules"
     ],
     "correctOptionIndex": 2,
-    "explanation": "D ® Ivemcg.com @ 01701377322 Live 14700 সঠিক প্রস্তুতি,সহজ প্রিলি « Lilliputians শান্তিপূর্ণ বা জ্ঞানী নয়।",
+    "explanation": "Swift’s Lilliput satire depicts pride, conflict and absurd rules—not peace and wisdom.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 50; not an official BPSC publication.",
     "verified": true
   },
@@ -639,13 +640,13 @@ export const fiftiethBcsQuestions = [
     "topic": "English Grammar — Voice",
     "prompt": "'The villagers believed that he was an honest leader.' Passive form of this sentence is:",
     "options": [
-      "He was believed to ৮০ an honest leader",
+      "He was believed to be an honest leader",
       "He was believed to have been an honest leader",
-      "He has been believed to ৮০ an honest leader",
+      "He has been believed to be an honest leader",
       "He was believed he was an honest leader"
     ],
     "correctOptionIndex": 0,
-    "explanation": "Active: The villagers believed that he was an honest leader. Passive: He was believed to be an honest leader.",
+    "explanation": "The passive reporting construction is “He was believed to be an honest leader.”",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 53; not an official BPSC publication.",
     "verified": true
   },
@@ -654,15 +655,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Literature — Romantic Poetry",
-    "prompt": "'Poetry is 006 spontaneous overflow of powerful feeling: it takes its origin from emotion recollected in tranquillity' is a statement ascribed to-",
+    "prompt": "'Poetry is the spontaneous overflow of powerful feeling: it takes its origin from emotion recollected in tranquillity' is a statement ascribed to-",
     "options": [
       "Coleridge",
       "William Wordsworth",
       "TS Eliot",
-      "14 Richards"
+      "IA Richards"
     ],
     "correctOptionIndex": 1,
-    "explanation": "'Poetry 15 the spontaneous overflow of powerful feeling: it takes its origin from emotion recollected in tranquillity' is ৪ statement ascribed to William Wordsworth.",
+    "explanation": "The “spontaneous overflow of powerful feelings” quotation is from Wordsworth’s Preface to Lyrical Ballads.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 56; not an official BPSC publication.",
     "verified": true
   },
@@ -679,7 +680,7 @@ export const fiftiethBcsQuestions = [
       "common"
     ],
     "correctOptionIndex": 3,
-    "explanation": "\"Monarch' is ৪ common gender. Monarch (noun): English Meaning: a person who reigns over a kingdom or empire, such as a sovereign ruler; a king or queen.",
+    "explanation": "“Monarch” can refer to a king or queen, so it is a common-gender noun.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 59; not an official BPSC publication.",
     "verified": true
   },
@@ -688,15 +689,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ইংরেজি ভাষা ও সাহিত্য",
     "topic": "English Grammar — Transitive and Intransitive Verbs",
-    "prompt": "Which functions both as ৪ transitive and an intransitive verb?",
+    "prompt": "Which of the following verbs can function as both transitive and intransitive?",
     "options": [
       "sleep",
       "arrive",
       "break",
-      "016"
+      "die"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সঠিক উত্তর হলো-_ গ) break. \"Break\" verb টি উভয়ভাবে ব্যবহার হতে পারে - transitive এবং intransitive হিসেবে ।",
+    "explanation": "“Break” can take an object (“She broke the glass”) or occur without one (“The glass broke”).",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 60; not an official BPSC publication.",
     "verified": true
   },
@@ -705,15 +706,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "গাণিতিক যুক্তি",
     "topic": "জ্যামিতি — ত্রিভুজের কোণ",
-    "prompt": "একটি ত্রিভুজের তিনটি কোণের পরিমাণ x, (x/2) ও (3%/2)1 %) 1/15",
+    "prompt": "একটি ত্রিভুজের তিনটি কোণের পরিমাণ x, x/2 ও 3x/2। ক্ষুদ্রতম কোণের মান রেডিয়ানে কত?",
     "options": [
-      "/6",
-      "/3",
-      "া/2",
-      "2m/3"
+      "π/6",
+      "π/3",
+      "π/2",
+      "2π/3"
     ],
     "correctOptionIndex": 0,
-    "explanation": "সমাধান: দেওয়া আছে, ত্রিভুজের তিনটি কোণ যথাক্রমে, X, X/2 ও 3%/2 এখন x + (x/2) + (3%/2) = 1805 = (2x + x + 3x)/2 = 180° = 6x/2 = 180° = 3x = 180° = x = 180°/3 S X = 60° তিনটি কোণের মান হবে যথাক্রমে, X = 60° X/2 = 60°/2 = 30° এবং 3x/2 = (3 x 60°)/2 = 90° ক্ষুদ্রতম কোণ = 30° 2 30° = 30° x (1r/180) =1/6 ক্ষুদ্রতম কোণের মান 10/6 রেডিয়ান হবে।",
+    "explanation": "The angles sum to 180°: x + x/2 + 3x/2 = 3x, so x = 60°. The smallest angle is 30° = π/6 radians.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 63; not an official BPSC publication.",
     "verified": true
   },
@@ -722,15 +723,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "গাণিতিক যুক্তি",
     "topic": "বীজগণিত — লগারিদম",
-    "prompt": "যদি log,324 = 4 হয়, তবে X এর মান হবে:",
+    "prompt": "যদি logₓ 324 = 4 হয়, তবে x-এর মান কত?",
     "options": [
       "4",
-      "2%3",
-      "343",
-      "342"
+      "2√3",
+      "3√3",
+      "3√2"
     ],
     "correctOptionIndex": 3,
-    "explanation": "সমাধান: দেওয়া আছে, log,324 = 4 =x'=324 =x'=81x4 =xt=3'x 2\" 1ম (V2)! = x'= (3v2)",
+    "explanation": "logₓ(324) = 4 means x⁴ = 324; the positive fourth root is √18 = 3√2.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 64; not an official BPSC publication.",
     "verified": true
   },
@@ -739,7 +740,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "গাণিতিক যুক্তি",
     "topic": "অনুপাত ও সমানুপাত — সমানুপাত",
-    "prompt": "প্রশ্ন ৬৬. যদি (a/b) = (b/c) = (2/3) হয়, তবে ৪ : ¢ এর মান কত হবে?",
+    "prompt": "যদি (a/b) = (b/c) = (2/3) হয়, তবে a:c এর মান কত?",
     "options": [
       "2:3",
       "3:4",
@@ -747,7 +748,7 @@ export const fiftiethBcsQuestions = [
       "9:4"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সমাধান: দেওয়া আছে, (a/b) = (b/c) = (2/3) তাহলে, a/b=2/3 s~a=(2/3) xb..",
+    "explanation": "Since a/b = 2/3 and b/c = 2/3, a/c = (a/b)(b/c) = 4/9.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 66; not an official BPSC publication.",
     "verified": true
   },
@@ -756,7 +757,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "গাণিতিক যুক্তি",
     "topic": "বীজগণিত — রাশির সর্বনিম্ন মান",
-    "prompt": "20৫+ 3% + 1 এর ক্ষুদ্রতম মান হবে:",
+    "prompt": "2x² + 3x + 1 এর ক্ষুদ্রতম মান কত?",
     "options": [
       "-3/4",
       "-1/8",
@@ -764,7 +765,7 @@ export const fiftiethBcsQuestions = [
       "3/4"
     ],
     "correctOptionIndex": 1,
-    "explanation": "f(x) = 2x\"+ 3x + 1 এখন, f(x) = ax’+ bx + ¢ এর সাথে তুলনা করে পাই, a=2b=3d®c=1 যদি a > 0 হয়, তাহলে সমীকরণটির (দ্বিঘাত ফাংশনের) ক্ষুদ্রতম মান = ¢ - (৮%/43) 1-08%(4*2) =1-(9/8) =(8-9)/8",
+    "explanation": "The quadratic 2x² + 3x + 1 has its minimum at x = −3/4; substituting gives −1/8.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 68; not an official BPSC publication.",
     "verified": true
   },
@@ -773,15 +774,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "গাণিতিক যুক্তি",
     "topic": "অসমতা — এক চলকের অসমতা",
-    "prompt": "I3x - 11 < 2 এর সমাধান সেট হবে:",
+    "prompt": "|3x - 1| < 2 এর সমাধান সেট কোনটি?",
     "options": [
-      "(1/3, 0)",
-      "(1/3,০)",
+      "(-1/3, 0)",
+      "(-1/3, ∞)",
       "(-1/3, 1)",
-      "(o0, 1/3)"
+      "(-∞, 1/3)"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সমাধান: দেওয়া আছে, 3x-1]<2 =-2<3x-1<2 = -2+41<3K-1+1<2+1 ; [উভয় পাশে 1 যোগ করে পাই] =-1<3x<3 = -1/3 <x <3/3 ; [উভয় পাশে 3 দ্বারা ভাগ করে পাই] f-1/3<x<1 সমাধান সেট: x €(-1/3,1) ) 32 N 16 )8 @ livemcg.",
+    "explanation": "Solving −2 < 3x − 1 < 2 gives −1/3 < x < 1.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 70; not an official BPSC publication.",
     "verified": true
   },
@@ -798,7 +799,7 @@ export const fiftiethBcsQuestions = [
       "Gazette"
     ],
     "correctOptionIndex": 3,
-    "explanation": "সমাধান: সঠিক বানান: ঘ) Gazette 682606' শব্দের বাংলা পরিভাষা - ঘোষণাপত্র, সরকারি ইশতাহার, গেজেট। এটি সাধারণত সরকারি সিদ্ধান্ত, প্রজ্ঞাপন ও আইনি নোটিশ প্রকাশের মাধ্যম হিসেবে ব্যবহৃত হয়।",
+    "explanation": "“Gazette” is the correctly spelled word; the other options misspell it or are not the target word.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 81; not an official BPSC publication.",
     "verified": true
   },
@@ -807,7 +808,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "মানসিক দক্ষতা",
     "topic": "পরিমাণগত যুক্তি — ক্ষেত্রফল ও পরিসীমা",
-    "prompt": "সমান দৈর্ঘ্যের দুইটি দড়ির একটি দিয়ে আয়তক্ষেত্রাকার বেষ্টনী তৈরী করা হয় এবং অপরটি দিয়ে বর্গক্ষেত্রাকার বেষ্টনী তৈরী করা হয়। কোন্‌ তথ্যটি সত্য?",
+    "prompt": "সমান দৈর্ঘ্যের দুইটি দড়ির একটি দিয়ে বর্গাকার এবং অপরটি দিয়ে বর্গ নয় এমন আয়তক্ষেত্রাকার বেষ্টনী তৈরি করা হয়। কোনটির ক্ষেত্রফল বেশি?",
     "options": [
       "আয়তক্ষেত্রের ক্ষেত্রফল বর্গক্ষেত্রের চেয়ে বেশী",
       "বর্গক্ষেত্রের ক্ষেত্রফল আয়তক্ষেত্রের চেয়ে বেশী",
@@ -815,7 +816,7 @@ export const fiftiethBcsQuestions = [
       "কোনটির ক্ষেত্রফল বেশী বা উভয়ের ক্ষেত্রফল সমান কিনা তা বর্ণিত তথ্য থেকে নির্ণয় করা সম্ভব নয়"
     ],
     "correctOptionIndex": 1,
-    "explanation": "সমাধান: ধরি, দড়ি দুইটির দৈর্ঘ্য - ২০ মিটার। বর্গক্ষেত্রের ক্ষেত্রে: প্রতিটি বাহু - ২০/৪ = ৫ মিটার।",
+    "explanation": "For a fixed perimeter, a square has the greatest area among rectangles, so its area exceeds that of a non-square rectangle.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 82; not an official BPSC publication.",
     "verified": true
   },
@@ -826,13 +827,13 @@ export const fiftiethBcsQuestions = [
     "topic": "যৌক্তিক বিশ্লেষণ — অবস্থান ও সম্পর্ক",
     "prompt": "একটি বাক্সের মধ্যে একটি পেন্সিল আছে। বাক্সটি একটি তাকের উপরে অবস্থান করছে। তাকটি জানালার নিচে অবস্থান করছে। তাহলে নিচের কোন বাক্যটি উপরের বর্ণনার জন্য প্রযোজ্য হবে?",
     "options": [
-      "পেঙ্গিলটি জানালার নিচে আছে",
-      "পেঙ্সিলটি জানালার উপরে আছে",
-      "পেঙ্সিলটি জানালার মধ্যে অবস্থান করছে",
+      "পেন্সিলটি জানালার নিচে আছে",
+      "পেন্সিলটি জানালার উপরে আছে",
+      "পেন্সিলটি জানালার মধ্যে অবস্থান করছে",
       "বাক্সটি পেন্সিলের নিচে অবস্থান করছে"
     ],
     "correctOptionIndex": 0,
-    "explanation": "সমাধান: বর্ণনা অনুযায়ী অবস্থানের ক্রম হলো: ১. সবার উপরে আছে জানালা।",
+    "explanation": "The pencil is inside a box on a shelf below the window, so it is below the window.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 83; not an official BPSC publication.",
     "verified": true
   },
@@ -849,7 +850,7 @@ export const fiftiethBcsQuestions = [
       "শারীরিক শক্তি"
     ],
     "correctOptionIndex": 1,
-    "explanation": "সমাধান: 'প্রেষণা' মানুষকে লক্ষ্যবস্তর দিকে পরিচালিত করে। o প্রেষণা: মনোবিজ্ঞানে প্রেষণা শব্দটিকে অত্যন্ত ব্যাপক অর্থে গ্রহণ করা হয়ে থাকে।",
+    "explanation": "Motivation directs a person toward a goal or target.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 84; not an official BPSC publication.",
     "verified": true
   },
@@ -858,15 +859,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "মানসিক দক্ষতা",
     "topic": "পরিমাণগত যুক্তি — বর্ষপঞ্জি",
-    "prompt": "এখন জানুয়ারী মাস হলে এখন থেকে ১০০ মাস পর কোন্‌ মাস হবে?",
+    "prompt": "এখন জানুয়ারী মাস হলে এখন থেকে ১০০ মাস পর কোন্ মাস হবে?",
     "options": [
       "মে",
-      "মাচ",
+      "মার্চ",
       "এপ্রিল",
       "ফেব্রুয়ারী"
     ],
     "correctOptionIndex": 0,
-    "explanation": "সমাধান: বর্তমান মাস বা এখন জানুয়ারি মাস। যে কোনো মাস হতে ১২ মাস পর পর (১৩তম মাসে) একই মাস পাওয়া যায়।",
+    "explanation": "100 months is 8 years and 4 months; four months after January is May.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 86; not an official BPSC publication.",
     "verified": true
   },
@@ -875,7 +876,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "মানসিক দক্ষতা",
     "topic": "বৈজ্ঞানিক যুক্তি — ভাসমান বস্তু",
-    "prompt": "একটি কঠিন ঘনক অর্ধেক পানির উপরে ও অর্ধেক পানির নিচে ভাসছে। আপনি যদি ঘনকটি পানির মধ্যে ২ সে মি.গভীরে ঠেলে দেন এবং তারপর সেটিকে ছেড়ে দেন, তাহলে কি ঘটবে?",
+    "prompt": "একটি কঠিন ঘনক অর্ধেক পানির উপরে ও অর্ধেক পানির নিচে ভাসছে। আপনি যদি ঘনকটি পানির মধ্যে ২ সে.মি.গভীরে ঠেলে দেন এবং তারপর সেটিকে ছেড়ে দেন, তাহলে কি ঘটবে?",
     "options": [
       "ঘনকটি পানির ২ সে.মি. গভীরে থাকবে",
       "ঘনকটি সম্পূর্ণভাবে ডুবে যাবে",
@@ -883,7 +884,7 @@ export const fiftiethBcsQuestions = [
       "ঘনকটি প্রথমে যতটুকু ভেসে ছিল তার চেয়ে উপরে উঠবে"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সমাধান: একটি বস্ত যখন স্থিরভাবে ভাসছে, তখন তার ওজন এবং পানির উর্ধ্বসুখী বল বা প্লবতা সমান থাকে। যখন ঘনকটিকে ২ সে.",
+    "explanation": "Pushing the floating cube below its equilibrium increases buoyancy; when released, it rises back to its half-submerged equilibrium.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 88; not an official BPSC publication.",
     "verified": true
   },
@@ -892,7 +893,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "মানসিক দক্ষতা",
     "topic": "ভাষাগত দক্ষতা — শুদ্ধ বানান",
-    "prompt": "কোন্‌ গুচ্ছের সবগুলো বানানই শুদ্ধ?",
+    "prompt": "কোন্ গুচ্ছের সবগুলো বানানই শুদ্ধ?",
     "options": [
       "সারথী, নিরীহ, নীরোগ",
       "প্রমান, অঙ্গন, দর্পণ",
@@ -900,7 +901,7 @@ export const fiftiethBcsQuestions = [
       "একত্রিত, স্থায়িত্ব, অর্ধাঙ্গিনী"
     ],
     "correctOptionIndex": 3,
-    "explanation": "সমাধান: বানানগুলো শুদ্ধ। একত্রিত: একত্র করা হয়েছে এমন।",
+    "explanation": "Option D contains the correctly spelled words “একত্রিত,” “স্থায়িত্ব,” and “অর্ধাঙ্গিনী.”",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 89; not an official BPSC publication.",
     "verified": true
   },
@@ -909,7 +910,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "মানসিক দক্ষতা",
     "topic": "স্থানিক দক্ষতা — দিক ও ঘূর্ণন",
-    "prompt": "এহসান টেবিলের উপর চায়ের কাপের হ্যান্ডেলটি পূর্বদিকে করে 'রাখল। সে ঘড়ির কাঁটা যেদিকে ঘোরে সেদিকে চায়ের কাপটি ১৮০০ ঘোরালো। এখন চায়ের কাপের হ্যান্ডলটি থাকবে:",
+    "prompt": "এহসান টেবিলের উপর চায়ের কাপের হ্যান্ডেলটি পূর্বদিকে করে রাখল। সে ঘড়ির কাঁটা যেদিকে ঘোরে সেদিকে চায়ের কাপটি ১৮০°ঘোরালো। এখন চায়ের কাপের হ্যান্ডলটি থাকবে:",
     "options": [
       "পশ্চিম দিকে",
       "দক্ষিণ দিকে",
@@ -917,7 +918,7 @@ export const fiftiethBcsQuestions = [
       "পূর্বদিকে"
     ],
     "correctOptionIndex": 0,
-    "explanation": "সমাধান: প্রাথমিকভাবে হ্যান্ডেলটির অবস্থান - পূর্ব দিক। কাপটিকে ১৮০০ ঘোরানো হলো।",
+    "explanation": "A 180° clockwise rotation points an east-facing handle west.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 90; not an official BPSC publication.",
     "verified": true
   },
@@ -934,7 +935,7 @@ export const fiftiethBcsQuestions = [
       "২৪"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সমাধান: ঘড়ির ঘণ্টার কাঁটা ও মিনিটের কাঁটা ১২ ঘণ্টায় ১১ বার মিলিত হয়। [ কারণ ১১ টা থেকে ১ টা এই দুই ঘণ্টায় ১ বার মিলিত হয়] : ২৪ ঘণ্টায় ঘণ্টার কাঁটা ও মিনিটের কাঁটা ১১ * ২ = ২২ বার মিলিত হবে।",
+    "explanation": "The minute and hour hands coincide 11 times in 12 hours, or 22 times in a day.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 92; not an official BPSC publication.",
     "verified": true
   },
@@ -943,15 +944,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "মানসিক দক্ষতা",
     "topic": "স্থানিক দক্ষতা — সমতল দর্পণ",
-    "prompt": "একটি আয়না থেকে একটি বস্ত আয়নার পৃষ্ঠ থেকে পৃষ্ঠের লম্ব বরাবর সেকেন্ডে ১০ সেমি. বেগে চলতে শুরু করল। 8 সেকেন্ড পর বস্তুটি ও তার প্রতিবিস্বের মধ্যে দূরত্ব কত হবে?",
+    "prompt": "একটি বস্তু আয়নার পৃষ্ঠের লম্ব বরাবর সেকেন্ডে ১০ সেমি বেগে চলতে শুরু করল। ৪ সেকেন্ড পর বস্তুটি ও তার প্রতিবিম্বের মধ্যে দূরত্ব কত?",
     "options": [
-      "80 সেমি.",
-      "১৬০ সেমি.",
-      "৮০ সেমি.",
-      "০ সেমি."
+      "৪০ সেমি",
+      "১৬০ সেমি",
+      "৮০ সেমি",
+      "০ সেমি"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সমাধান: দেওয়া আছে, বেগ: v = 10 cm/s সময়: চ-4 বস্তু চলে গেছে: s=vxt=10x4=40 001 আয়নার ক্ষেত্রে, প্রতিবিশ্বের দূরত্ব দ্বিগুণ হয়: দূরত্ব (বস্তু <> প্রতিবিদ্ব) = 2 x 5 - 2 * 40 = 80 cm :. 4 সেকেন্ড পর বস্তুটি ও তার প্রতিবিশ্বের মধ্যে দূরত্ব 80 সে.",
+    "explanation": "At 10 cm/s for 4 seconds the object moves 40 cm from the mirror; its image is 40 cm behind it, so their separation is 80 cm.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 93; not an official BPSC publication.",
     "verified": true
   },
@@ -968,7 +969,7 @@ export const fiftiethBcsQuestions = [
       "0001001000110100"
     ],
     "correctOptionIndex": 3,
-    "explanation": "Ox লেখা হয় সংখ্যাটি হেক্সাডেসিমাল (base-16) বোঝানোর G 1 বিভিন্ন সংখা পদ্ধতি আলাদা করে চিনতে সুবিধার জন্য এই প্রিফিস্স বাবহার করা হয়।",
+    "explanation": "Hexadecimal 0x1234 is 0001 0010 0011 0100 in binary.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 96; not an official BPSC publication.",
     "verified": true
   },
@@ -985,7 +986,7 @@ export const fiftiethBcsQuestions = [
       "Picture element"
     ],
     "correctOptionIndex": 3,
-    "explanation": "Pixel’ শব্দটি Picture Element-7 সংক্ষিও রাপ ৷ এটি ডিজিটাল ছবি বা স্ক্রিনে গদশিতি সবচেয়ে ছোট একক 1 একটি ছবি T সুর T পির্ঞেল দিয়ে গঠিত হয় এবং প্রতিটি পিক্ঞেল নিদিষ্ট রঙ ও উজ্জ্বলতার বহন করে স্ক্রিনে যত বেশি [T থাকে, ছবি তত বেশি স্পষ্ট ও বিজ্ারিত দেখা যায়।",
+    "explanation": "“Pixel” is short for “picture element,” the smallest addressable unit of a digital image or display.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 98; not an official BPSC publication.",
     "verified": true
   },
@@ -994,7 +995,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "কম্পিউটার ও তথ্য প্রযুক্তি",
     "topic": "ক্লাউড কম্পিউটিং — সেবা মডেল",
-    "prompt": "ক্লাউড কম্পিউটিং কোন্‌ পরিষেবা প্রদান করে?",
+    "prompt": "ক্লাউড কম্পিউটিং কোন্ পরিষেবা প্রদান করে?",
     "options": [
       "শুধুমাত্র লোকাল স্টোরেজ",
       "ভার্চুয়াল কম্পিউটিং রিসোর্সেস",
@@ -1002,7 +1003,7 @@ export const fiftiethBcsQuestions = [
       "উপরের সবগুলো"
     ],
     "correctOptionIndex": 1,
-    "explanation": "তাই সাঠক উত্তর হলো (91 FIGC কম্পিউটিংয়ের মাধামে বাবহারকারী ইন্টারনেটের সাহায্যে সাভার্র, স্টোরেজ, ডেটাবেস, নেটওয়াকির সফটওয়্যার ইত্যাদি ভাঢয়ালি ব্যবহার করতে পারে ৷ এটি শুধু লোকাল স্টোরেজ বা শুধু G স্টোরেজের মধ্যে সীমাবদ্ধ T | বরং প্রয়োজন অনুযায়ী কম্পিউটিং শক্তি বাড়ানো বা কমানো সঙব হয় ৷ ফলে খরচ কম্যে কাজের গতি বাড়ে এবং ডেটা নিরাপদভাবে সংরক্ষণ ও ব্যবস্থাপনা করা যায় ।",
+    "explanation": "Cloud computing provides virtual computing resources, such as processing, storage and networking, over a network.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 99; not an official BPSC publication.",
     "verified": true
   },
@@ -1011,7 +1012,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "কম্পিউটার ও তথ্য প্রযুক্তি",
     "topic": "সাইবার নিরাপত্তা — ট্রোজান হর্স",
-    "prompt": "কম্পিউটার AT Trojan Horse একটি-",
+    "prompt": "কম্পিউটার সায়েন্সে Trojan Horse একটি-",
     "options": [
       "ছবি এডিট করার সফটওয়্যার",
       "অপারেটিং সিস্টেম",
@@ -1019,7 +1020,7 @@ export const fiftiethBcsQuestions = [
       "ম্যালওয়্যার"
     ],
     "correctOptionIndex": 3,
-    "explanation": "কম্পিউটার সায়েলে Trojan Horse হলো একটি ম্যালওয়ার যা ব্যবহারকারীর অনুমতি বা জ্ঞানের বাইরে কম্পিউটারে ক্ষতিকর কাজ করে।",
+    "explanation": "A Trojan horse is malware disguised as legitimate software or content to trick a user into running it.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 102; not an official BPSC publication.",
     "verified": true
   },
@@ -1028,15 +1029,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "কম্পিউটার ও তথ্য প্রযুক্তি",
     "topic": "কম্পিউটার নেটওয়ার্ক — TCP ও OSI মডেল",
-    "prompt": "Transmission Control Protocol (TCP) OSI রেফারেল মডেলের কোন্‌ লেয়ারের প্রোটোকল?",
+    "prompt": "Transmission Control Protocol (TCP) OSI রেফারেন্স মডেলের কোন্ লেয়ারের প্রোটোকল?",
     "options": [
-      "আযপ্লিকেশন লেয়ার",
+      "অ্যাপ্লিকেশন লেয়ার",
       "নেটওয়ার্ক লেয়ার",
-      "ট্রাপোর্ট লেয়ার",
+      "ট্রান্সপোর্ট লেয়ার",
       "ডেটালিঙ্ক লেয়ার"
     ],
     "correctOptionIndex": 2,
-    "explanation": "Transmission Control Protocol (TCP) হলো OSI রেফারেঙ্ মডেলের Transport Layer বা ড্রীলপোর্ট লেয়ারের প্রোটোকল 1 এটি ডেটা ড্রীঙ্গফারকে নিভর্রযোগা ও সিকোয়েঙ্গ অনুযায়ী সম্পন্ন করতে সাহায্য করে।",
+    "explanation": "TCP is a transport-layer protocol in the OSI reference model.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 104; not an official BPSC publication.",
     "verified": true
   },
@@ -1045,15 +1046,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "কম্পিউটার ও তথ্য প্রযুক্তি",
     "topic": "কম্পিউটার রক্ষণাবেক্ষণ — কর্মদক্ষতা বৃদ্ধি",
-    "prompt": "আপনার পারসোনাল কম্পিউটারে (পিসি) কোন একটি প্রোগ্রাম এর কর্মদক্ষতা (performance) বৃদ্ধির জন্য কোন্‌ কাজটি করা সর্বোত্তম হবে বলে আপনি মনে করেন?",
+    "prompt": "আপনার পারসোনাল কম্পিউটারে (পিসি) কোন একটি প্রোগ্রাম এর কর্মদক্ষতা (performance) বৃদ্ধির জন্য কোন্ কাজটি করা সর্বোত্তম হবে বলে আপনি মনে করেন?",
     "options": [
       "প্রোগ্রামটির জন্য এমন একটা এলগরিদম তৈরি করা যা asymptotically faster",
       "পিসির Configuration উন্নত করা",
-      "খুব দ্রুত গতির 1/0 devices লাগানো",
+      "খুব দ্রুত গতির I/O devices লাগানো",
       "খ এবং গ উভয়েই"
     ],
     "correctOptionIndex": 0,
-    "explanation": "আপনার পারসোনাল কম্পিউটারে কোনো প্রোগ্রামের কমদিক্ষতা বাড়ানোর ক্ষেত্রে সবচেয়ে কাযর্ক্র উপায় হলো প্রোগ্রামের জন্য এমন একটি এলগরিদম তৈরি করা যা asymptotically faster | কারণ একাটি কাযককর এলগারিদম প্রোগ্রামের মূল লজিক ও কাজের খারা পরিবতন করে, ফলে প্রোগ্রাম বড় ডেটা সেটেও দ্রুত P হয় ।",
+    "explanation": "A more asymptotically efficient algorithm can reduce a program’s running time as input size grows.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 105; not an official BPSC publication.",
     "verified": true
   },
@@ -1070,7 +1071,7 @@ export const fiftiethBcsQuestions = [
       "NAND গেট"
     ],
     "correctOptionIndex": 0,
-    "explanation": "ST লজিক সাকিট হলো এমন সাকিট যেটির আউটপুট শুধুমাত্র ইনপুটের উপর নিভর করে এবং এর কোনো মেমরি বা স্টোরেজ এলিমেন্ট থাকে না ।",
+    "explanation": "A register stores state, so it is a sequential circuit rather than a combinational logic circuit.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 106; not an official BPSC publication.",
     "verified": true
   },
@@ -1079,7 +1080,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "কম্পিউটার ও তথ্য প্রযুক্তি",
     "topic": "কম্পিউটার অ্যাপ্লিকেশন — OCR",
-    "prompt": "OCR ______ থেকে _____ এ রূপান্তরের জন্য ব্যবহার করা হ্য়।",
+    "prompt": "OCR ______ থেকে _____ এ রূপান্তরের জন্য ব্যবহার করা হয়।",
     "options": [
       "অডিও হতে টেক্সট",
       "ইমেজ হতে টেক্সট",
@@ -1087,7 +1088,7 @@ export const fiftiethBcsQuestions = [
       "বাইনারি হতে ডেসিমেল"
     ],
     "correctOptionIndex": 1,
-    "explanation": "OCR (Optical Character Recognition) একটি পযুজি যা ইমেজ থেকে টেক্সটে রাপাঙভর করার জন্য ব্যবহৃত হয় ।",
+    "explanation": "Optical character recognition converts text in an image into machine-readable text.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 109; not an official BPSC publication.",
     "verified": true
   },
@@ -1096,15 +1097,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "কম্পিউটার ও তথ্য প্রযুক্তি",
     "topic": "কম্পিউটার অ্যাপ্লিকেশন — GPS ও স্যাটেলাইট সংকেত",
-    "prompt": "স্মার্টফোনে ০75 ব্যবহারের জন্য কোনটি প্রয়োজন?",
+    "prompt": "স্মার্টফোনে GPS ব্যবহারের জন্য কোনটি প্রয়োজন?",
     "options": [
       "DHCP",
       "Accelerometer",
       "Gyroscope",
-      "satellite Signal"
+      "Satellite Signal"
     ],
     "correctOptionIndex": 3,
-    "explanation": "T GPS ব্যবহার করতে মুলত সেটেলাইট সিগন্যাল (Satellite Signal) প্রয়োজন ৷ 65 বা ঠোবাল পজিশানিং সিস্টেম স্যাটেলাইটের মাধামে কাজ করে, যা পৃথিবীর বিভিন্ন স্থানে অবস্থান নিধার্নণ রতে সাহায্য করে | ফোনের GPS রিসিভার এই স্যাটেলাইট থেকে সংকেত এহণ করে এবং সময় ও GG হিসাব অনুযায়ী বাযবহারকারীর সাঠিক GG বের করে ৷ অন্য অপশনঙলো যেমন DHCP ইন্টারনেট সংযোগের জন্য, আযাস্রেলরোমিটার এবং জাইরোক্কোপ মোবাইলের আন্দোলন, G বা BT আরিয়েন্টেশন বুঝতে বাবহৃত হয়, কিন্ত 'ন নিধর্রিণের জন্য সরাসারি প্রয়োজন হয় না। তাই GPS ঢালু করতে সেটেলাইট সিগন্যাল অপরিহায।",
+    "explanation": "GPS determines location using signals received from satellites.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 110; not an official BPSC publication.",
     "verified": true
   },
@@ -1113,7 +1114,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "ভাইরাস — ভাইরাসের বৈশিষ্ট্য",
-    "prompt": "ভাইরাস সম্পর্কে কোন্‌ বিবৃতিটি সঠিক?",
+    "prompt": "ভাইরাস সম্পর্কে কোন্ বিবৃতিটি সঠিক?",
     "options": [
       "এদের যেকোনো সিনথেটিক নিউট্রিয়েন্ট মিডিয়ামে কালচার করা যায়",
       "এদের জেনেটিক উপাদান হিসেবে ডিএনএ এবং আরএনএ থাকে",
@@ -1121,7 +1122,7 @@ export const fiftiethBcsQuestions = [
       "ভাইরাস হল অণুবীক্ষণিক জীবন্ত প্রাণী"
     ],
     "correctOptionIndex": 2,
-    "explanation": "ভাইরাস নিজেরা স্বাধীনভাবে বেঁচে থাকতে বা বংশবিস্তার করতে পারে না।",
+    "explanation": "Viruses are obligate intracellular parasites: they reproduce only inside living host cells.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 111; not an official BPSC publication.",
     "verified": true
   },
@@ -1130,15 +1131,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "রসায়ন — লিথিয়াম-আয়ন ব্যাটারি",
-    "prompt": "লিথিয়াম-আয়ন ব্যাটারির সম্পর্কে কোন্‌ বিবৃতিটি মিথ্যা?",
+    "prompt": "লিথিয়াম-আয়ন ব্যাটারির সম্পর্কে কোন্ বিবৃতিটি মিথ্যা?",
     "options": [
       "Ni-Cd ব্যাটারির তুলনায় এদের শক্তির ঘনত্ব বেশি",
-      "এতে লিখিয়াম কোবাল্ট অক্সাইড ক্যাথোড ব্যবহার করা হয়",
-      "'মেমরি এফে্ট'-এর কারণে এদের পর্যায়ত্রমিক সম্পূর্ণ ডিসচার্জের প্রয়োজন হয়",
+      "এতে লিথিয়াম কোবাল্ট অক্সাইড ক্যাথোড ব্যবহার করা হয়",
+      "'মেমরি এফেক্ট'-এর কারণে এদের পর্যায়ক্রমিক সম্পূর্ণ ডিসচার্জের প্রয়োজন হয়",
       "এখানে অতিরিক্ত চার্জিং-এর ফলে আগুন লাগতে পারে"
     ],
     "correctOptionIndex": 2,
-    "explanation": "পর্যায়ক্রমিক সম্পূর্ণ ডিসচার্জের প্রয়োজন হয়- এই বিবৃতিটি মিথ্যা, কারণ মেমরি এফেক্ট (স্মৃতি প্রভাব) মূলত Ni-cd ব্যাটারির একটি সমস্যা, লিখিয়াম- আয়ন ব্যাটারির নয়, বরং লিথিয়াম-আয়ন ব্যাটারির অতিরিক্ত চার্জিং বা সম্পূর্ণ ডিসচার্জ না করলে তাদের পারফরম্যান্স কিছুটা কমতে পারে কিন্তু মেমরি এফেন্ট হয় না।",
+    "explanation": "Lithium-ion batteries do not require periodic full discharge to prevent a memory effect; that claim is the false statement.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 112; not an official BPSC publication.",
     "verified": true
   },
@@ -1149,13 +1150,13 @@ export const fiftiethBcsQuestions = [
     "topic": "জীববিজ্ঞান — মানবদেহের টিস্যু",
     "prompt": "কোন্‌ টিস্যু পেশীকে হাড়ের সাথে সংযুক্ত রাখে?",
     "options": [
-      "তরুণাস্ছি",
+      "তরুণাস্থি",
       "লিগামেন্ট",
       "টেন্ডন",
-      "আ্যারিওলার টিস্যু"
+      "অ্যারিওলার টিস্যু"
     ],
     "correctOptionIndex": 2,
-    "explanation": "টেন্ডন হলো এক ধরনের শক্ত, তন্তময় ও শ্বেত বর্ণের যোজক কলা, যা কঙ্কাল পেশীকে হাড়ের (অস্থি) সাথে দৃঢ়ভাবে সংযুক্ত রাখে।",
+    "explanation": "Tendons connect muscle to bone; ligaments connect bone to bone.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 113; not an official BPSC publication.",
     "verified": true
   },
@@ -1166,13 +1167,13 @@ export const fiftiethBcsQuestions = [
     "topic": "জ্বালানি ও পরিবেশ — সবুজ হাইড্রোজেন",
     "prompt": "'গ্রে-হাইড্রোজেন'-এর তুলনায় 'গ্রীন-হাইড্রোজেনের' সুবিধা হল -",
     "options": [
-      "এটি উৎপাদন করা সম্তা",
+      "এটি উৎপাদন করা সস্তা",
       "এতে কার্বন নিঃসরণ প্রায় শূন্য হয়",
       "এটি সংরক্ষণ এবং পরিবহন করা সহজ",
       "প্রতি একক আয়তনে এর শক্তি ঘনত্ব বেশি"
     ],
     "correctOptionIndex": 1,
-    "explanation": "গ্রে-হাইড্রোজেনের তুলনায় গ্রীন-হাইড্রোজেনের প্রধান সুবিধা হলো এর উৎপাদন ও ব্যবহারে কার্বন নিঃসরণ প্রায় শূন্য হয়, যা পরিবেশবান্ধব, যদিও বর্তমানে এটি উৎপাদন করা ব্যয়বহুল | হাইড্রোজেনের রঙভিত্তিক শ্রেণীবিভাগ: ক্রমবর্ধমান বিশ্বব্যাপী সমর্থন, ব্যবহারের বহুমুখীতা এবং উচ্চ শক্তির ঘনত্ব জন্য এমন একটি শ্রেণীবিন্যাস প্রবর্তন করা প্রয়োজন যা ব্যবহৃত হাইড্রোজেনের কার্বন পদচিহ্নকে আলাদা করে।",
+    "explanation": "Green hydrogen made with renewable electricity can have near-zero production-related carbon emissions.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 114; not an official BPSC publication.",
     "verified": true
   },
@@ -1184,12 +1185,12 @@ export const fiftiethBcsQuestions = [
     "prompt": "একজন টাইপ-১ ডায়াবেটিক রোগীর ক্ষেত্রে কোন্‌ বক্তব্যটি সঠিক?",
     "options": [
       "নির্দিষ্ট কোষের ইনসুলিন প্রতিরোধিতা",
-      "বিটা কোষগুলির অটো-ইমিউন ধ্বংসের কারণে অগ্ন্যাশয় অপর্যাণ্ত ইনসুলিন তৈরি করে",
-      "অগ্ন্যাশয়ের আলফা কোষ দ্বারা গলুকাগনের অতিরিক্ত উৎপাদন",
+      "বিটা কোষগুলির অটো-ইমিউন ধ্বংসের কারণে অগ্ন্যাশয় অপর্যাপ্ত ইনসুলিন তৈরি করে",
+      "অগ্ন্যাশয়ের আলফা কোষ দ্বারা গ্লুকাগনের অতিরিক্ত উৎপাদন",
       "প্রো-ইনসুলিন থেকে ইনসুলিনে রূপান্তরে ত্রুটি"
     ],
     "correctOptionIndex": 1,
-    "explanation": "টাইপ-১ ডায়াবেটিস একটি দীর্ঘস্থায়ী অটো-ইমিউন অবস্থা @R রোগে শরীরের রোগ প্রতিরোধ ব্যবস্থা ভুলবশত অগ্ল্যাশয়ের ইনসুলিন উৎপাদনকারী বিটা কোষগুলোকে (Beta cells) আক্রমণ করে ধ্বংস করে ফেলে যার ফলে অগ্ল্যাশয় শরীরের জন্য প্রয়োজনীয় ইনসুলিন তৈরি করতে পারে না বা একেবারেই সামান্য তৈরি করে, যার ফলে রক্তে শর্করার মাত্রা অত্যধিক বেড়ে যায়।",
+    "explanation": "Type 1 diabetes commonly results from autoimmune destruction of pancreatic beta cells, reducing insulin production.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 115; not an official BPSC publication.",
     "verified": true
   },
@@ -1198,7 +1199,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "জ্যোতির্বিজ্ঞান — মহাকাশ পর্যবেক্ষণ",
-    "prompt": "জেমস ওয়েব স্পেস টেলিস্কোপ (JWST) মূলতঃ তড়িৎ-চুম্বকীয় বর্ণালীর কোন্‌ অংশে মহাবিশ্ব পর্যবেক্ষণ করার জন্য ডিজাইন করা হয়েছে?",
+    "prompt": "জেমস ওয়েব স্পেস টেলিস্কোপ (JWST) মূলতঃ তড়িৎ-চুম্বকীয় বর্ণালীর কোন্ অংশে মহাবিশ্ব পর্যবেক্ষণ করার জন্য ডিজাইন করা হয়েছে?",
     "options": [
       "অবলোহিত অঞ্চল",
       "দৃশ্যমান এবং নিকট-অবলোহিত অঞ্চল",
@@ -1206,7 +1207,7 @@ export const fiftiethBcsQuestions = [
       "এক্স-রে এবং গামা-রে অঞ্চল"
     ],
     "correctOptionIndex": 0,
-    "explanation": "বা অবলোহিত আলো সনাঙ্গ করে যাতে এখম ছায়াপথ এবং প্রোটোস্টারের মতো উতৎসগুলো পতর্বেক্ষণ করা যায় যা এই তরঙ্গদৈর্ঘোয বিকিরণ করে।",
+    "explanation": "JWST was designed primarily to observe the universe in infrared wavelengths.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 116; not an official BPSC publication.",
     "verified": true
   },
@@ -1219,11 +1220,11 @@ export const fiftiethBcsQuestions = [
     "options": [
       "অতিরিক্ত নিউট্রন শোষণ এবং চেইন বিক্রিয়া নিয়ন্ত্রণ",
       "চুল্লির কেন্দ্রে উৎপন্ন তাপ স্থানান্তর করে শীতল করা",
-      "ভ্রুতগতি সম্পন্ন নিউট্রনগুলোকে ধীরগতি করে ফিশনের সম্ভাবনা বাড়ানো",
+      "দ্রুতগতি সম্পন্ন নিউট্রনগুলোকে ধীরগতি করে ফিশনের সম্ভাবনা বাড়ানো",
       "ক্ষতিকারক গামা বিকিরণ থেকে সুরক্ষা প্রদান"
     ],
     "correctOptionIndex": 2,
-    "explanation": "পারমাণবিক চুল্লিতে ফিশন প্রক্রিয়ার সময় অত্যন্ত উচ্চ গতিসম্পন্ন বা উচ্চ শক্তির নিউট্রন উৎপন্ন হয়।",
+    "explanation": "A moderator slows fast neutrons, increasing the likelihood of further fission in a thermal reactor.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 117; not an official BPSC publication.",
     "verified": true
   },
@@ -1240,7 +1241,7 @@ export const fiftiethBcsQuestions = [
       "ঘূর্ণনের কারণে ডাই-ইলেকট্রিক হিটিং"
     ],
     "correctOptionIndex": 3,
-    "explanation": "TGRS ওভেনের কাযনীতিকে সরবোর্তমভাবে ঘ) ঘৃণর্নের কারণে ডাই-ইলেকাছিক হিটিং - অপশনটি 39 করে।",
+    "explanation": "Microwave ovens heat food mainly through dielectric heating as polar molecules, especially water, respond to the alternating field.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 118; not an official BPSC publication.",
     "verified": true
   },
@@ -1249,15 +1250,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "রোগপ্রতিরোধ ও টিকা — কোভিড-১৯ টিকা",
-    "prompt": "'কোভিড-১৯'-এর জন্য তৈরি টিকা কীভাবে কাজ করে?",
+    "prompt": "কোভিড-১৯ mRNA টিকা কীভাবে কাজ করে?",
     "options": [
       "রোগ প্রতিরোধ ক্ষমতা উদ্দীপিত করার জন্য দুর্বল ভাইরাসের একটি রূপ প্রবর্তন করে",
       "পরিশোধিত ভাইরাল প্রোটিনের সাবইউনিট প্রবিষ্ট করানোর মাধ্যমে",
       "হোস্ট কোষে জেনেটিক উপাদান বহন করার জন্য একটি ভাইরাস ঘটিত বাহক ব্যবহার করে",
-      "mRNA সরবরাহ করে যা হোস্ট কোষ গুলোকে একটি ভাইরাল প্রোটিন"
+      "mRNA সরবরাহ করে যা হোস্ট কোষ গুলোকে একটি ভাইরাল প্রোটিন তৈরির নির্দেশ দেয়"
     ],
     "correctOptionIndex": 3,
-    "explanation": "'কোভিড-১৯-এর জন্য তৈরি টিকা mRNA সরবরাহ করে যা হোস্ট কোষ গুলোকে একটি ভাইরাল G5 তৈরির নির্দেশ দেয়, কারণ mRNA টিকা শরীরের কোষে প্রবেশ করে এবং কোষকে নিদিষ্ট ভাইরাল প্রোটিন (যেমন- SARS-CoV-2 স্পাইক প্রোটিন) তৈরি করতে নিদেশ দেয় 1 রোগ এতিরোধ বাবস্থা ওই প্রোটিন চিনে জযান্টিবডি তৈরি করে, যা ভবিষ্যতে ভাইরাসের সংক্রমণ AT সাহায্য করে | 795 ভাইরাস (৮০০০!",
+    "explanation": "An mRNA COVID-19 vaccine delivers instructions that prompt host cells to make a viral antigen; the immune system then responds to that antigen.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 119; not an official BPSC publication.",
     "verified": true
   },
@@ -1266,15 +1267,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "পদার্থবিজ্ঞান — MRI",
-    "prompt": "MRI কোন্‌ নীতিতে কাজ করে?",
+    "prompt": "MRI কোন্ নীতিতে কাজ করে?",
     "options": [
-      "শরীরের ব্রি-মাত্রিক চিত্র তৈরি করতে এক্স-রে ব্যবহার করে",
-      "তেজক্কিয় ট্রেসার দ্বারা নির্গত গামা-রে সনাক্তের মাধ্যমে",
+      "শরীরের ত্রি-মাত্রিক চিত্র তৈরি করতে এক্স-রে ব্যবহার করে",
+      "তেজস্ক্রিয় ট্রেসার দ্বারা নির্গত গামা-রে সনাক্তের মাধ্যমে",
       "শক্তিশালী চুম্বক এবং রেডিও তরঙ্গ ব্যবহার করে ইমেজ তৈরির মাধ্যমে",
-      "উচ্চ ফ্রিকোয়েল্ি শব্দ তরঙ্গ ব্যবহার করে ইমেজ তৈরির মাধ্যমে"
+      "উচ্চ ফ্রিকোয়েন্সি শব্দ তরঙ্গ ব্যবহার করে ইমেজ তৈরির মাধ্যমে"
     ],
     "correctOptionIndex": 2,
-    "explanation": "MRI (Magnetic Resonance Imaging) মানবদেহের হাইড্রোজেন পরমাণুর প্রোটনকে শক্তিশালী চৌম্বক ক্ষেত্র ও রেডিও তরঙ্গের সাহায্যে সারিবদ্ধ করে এবং তাদের শক্তি নির্গমনের মাধ্যমে শরীরের অভ্যন্তরীণ অঙ্গ- প্রত্যঙ্গের বিস্তারিত ত্রিমাত্রিক ছবি তৈরি করে, যা এক্স-রে বা শব্দ তরঙ্গের চেয়ে ভিন্ন।",
+    "explanation": "MRI uses strong magnetic fields and radiofrequency signals to produce images; it does not use X-rays or ultrasound.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 120; not an official BPSC publication.",
     "verified": true
   },
@@ -1283,7 +1284,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "জ্যোতির্বিজ্ঞান — কৃষ্ণগহ্বর গবেষণা",
-    "prompt": "কোন্‌ বাঙালি বিজ্ঞানী কৃষ্ণগগহবর নিয়ে গবেষনা করেছেন?",
+    "prompt": "কোন্ বাঙালি বিজ্ঞানী কৃষ্ণগহ্বর নিয়ে গবেষনা করেছেন?",
     "options": [
       "ড. কুদরত-ই-খুদা",
       "কাজী মোতাহার হোসেন",
@@ -1291,7 +1292,7 @@ export const fiftiethBcsQuestions = [
       "অতীশ দীপংকর"
     ],
     "correctOptionIndex": 2,
-    "explanation": "জামাল নজরুল ইসলাম ছিলেন একজন প্রখ্যাত বাঙালি গণিতবিদ ও পদার্থবিজ্ঞনী এবং স্টিফেন হকিংয়ের একজন সহকর্মী ।",
+    "explanation": "Jamal Nazrul Islam was a Bangladeshi mathematical physicist known for research on cosmology and black holes.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 121; not an official BPSC publication.",
     "verified": true
   },
@@ -1308,7 +1309,7 @@ export const fiftiethBcsQuestions = [
       "ব্যাকটেরিয়া"
     ],
     "correctOptionIndex": 2,
-    "explanation": "ভাইরাস হলো একটি অকোষীয় (acellular) অণুজীব। এদের দেহে থাকে না।",
+    "explanation": "Viruses are acellular and lack both a nucleus and cytoplasm.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 122; not an official BPSC publication.",
     "verified": true
   },
@@ -1322,10 +1323,10 @@ export const fiftiethBcsQuestions = [
       "ইউরেনিয়াম-২৩৫",
       "ইউরেনিয়াম-২৩৮",
       "থোরিয়াম-১৩২",
-      "পলটোনিয়াম-২৪০"
+      "প্লুটোনিয়াম-২৪০"
     ],
     "correctOptionIndex": 0,
-    "explanation": "পারমাণবিক চুল্লিতে প্রধানত বিভাজনযোগ্য আইসোটোপ ব্যবহার করা হয় যা নিউট্রন আঘাত করলে ভেঙে গিয়ে প্রচুর শক্তি উৎপন্ন করে।",
+    "explanation": "Uranium-235 is a commonly used fissile fuel in nuclear reactors.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 123; not an official BPSC publication.",
     "verified": true
   },
@@ -1334,7 +1335,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "সাধারণ বিজ্ঞান",
     "topic": "রসায়ন — কাগজের রাসায়নিক উপাদান",
-    "prompt": "কাগজের প্রধান রাসায়নিক উপাদান কোনটি? আইসোটোপকে আঘাত করে, এভাবে আরো নিউট্রন উৎপন্ন",
+    "prompt": "কাগজের প্রধান রাসায়নিক উপাদান কোনটি?",
     "options": [
       "লিগনিন",
       "রেজিন",
@@ -1342,7 +1343,7 @@ export const fiftiethBcsQuestions = [
       "সেলুলোজ"
     ],
     "correctOptionIndex": 3,
-    "explanation": "কাগজ তৈরির প্রধান রাসায়নিক উপাদান হলো সেলুলোজ। এটি উদ্ভিদের কোষ প্রাচীরের মূল উপাদান যা সাধারণত কাঠ, বাঁশ, তুলা বা ঘাসের মতো উৎস থেকে সংগ্রহ করা হয়।",
+    "explanation": "Cellulose is the main structural chemical component of paper, derived primarily from plant cell walls.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 124; not an official BPSC publication.",
     "verified": true
   },
@@ -1359,7 +1360,7 @@ export const fiftiethBcsQuestions = [
       "আয়ন"
     ],
     "correctOptionIndex": 1,
-    "explanation": "একটি NPN ট্রানজিস্টরে প্রধান চার্জ বাহক হলো ইলেকট্রন | NPN ট্রানজিস্টরে দুটি N-type সেমিকন্ডাক্টর স্তরের মাঝে একটি পাতলা p-type স্তর থাকে।",
+    "explanation": "Electrons are the majority charge carriers in an NPN transistor.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 125; not an official BPSC publication.",
     "verified": true
   },
@@ -1368,16 +1369,16 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "বাংলাদেশের অর্থনীতি — অর্থপাচার",
-    "prompt": "কোন বিষয়টি মুদ্রাপাচারের অন্তর্ভুক্ত নয়?",
+    "prompt": "নিচের কোনটি বাণিজ্যভিত্তিক মুদ্রাপাচারের প্রচলিত কৌশল নয়?",
     "options": [
-      "রপ্তানী পণ্যের অবমূল্যায়ন",
-      "আমদানী পণ্যের অধিক মূল্য নির্ধারণ",
-      "আয়কর ফাঁকি দেয়া",
+      "রপ্তানি পণ্যের অবমূল্যায়ন (Under-invoicing)",
+      "আমদানি পণ্যের অধিক মূল্য নির্ধারণ (Over-invoicing)",
+      "আয়কর ফাঁকি দেওয়া",
       "অবৈধ চ্যানেলে বিদেশে টাকা পাঠানো"
     ],
     "correctOptionIndex": 2,
-    "explanation": "T আয়কর ফাঁকি দেয়ার বিষয়টি মুদ্রাপাচারের অন্তর্ভুক্ত নয়। এটি একটি পৃথক অপরাধ (আয়কর আইন, ২০২৩ অনুসারে), যা আয় গোপন করে কর এড়ানো ফাঁকি নিজে মুদ্রাপাচারের সংজ্ঞায় পড়ে না।",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 126; not an official BPSC publication.",
+    "explanation": "বাণিজ্যভিত্তিক মুদ্রাপাচারে আন্তর্জাতিক বাণিজ্যের পণ্যমূল্য বা চালানের তথ্যে কারসাজি করে অবৈধভাবে অর্থ স্থানান্তর বা গোপন করা হয়।\n- রপ্তানি পণ্যের প্রকৃত মূল্যের তুলনায় কম মূল্য দেখানোকে Under-invoicing বলে।\n- আমদানি পণ্যের প্রকৃত মূল্যের তুলনায় বেশি মূল্য নির্ধারণকে Over-invoicing বলে।\n- অবৈধ চ্যানেলে অর্থ বিদেশে পাঠানোও অর্থ পাচারের অন্তর্ভুক্ত হতে পারে।\n- আয়কর ফাঁকি নিজে বাণিজ্যভিত্তিক মুদ্রাপাচারের নির্দিষ্ট কৌশল নয়।\nতবে Money Laundering Prevention Act, 2012-এর ধারা ২-এ করসংক্রান্ত অপরাধকে সম্পৃক্ত অপরাধ (Predicate Offence) হিসেবে অন্তর্ভুক্ত করা হয়েছে। কর ফাঁকি থেকে অর্জিত অর্থ পরবর্তীতে পাচার হলে সেটি মানিলন্ডারিং অপরাধের সঙ্গে সম্পর্কিত হতে পারে।",
+    "sourceNote": "User-finalized stem, answer and explanation. Money Laundering Prevention Act, 2012, definition and predicate offences: https://bdlaws.minlaw.gov.bd/act-1088.html. Supplied DOCX/LiveMCQ is not an official BPSC publication.",
     "verified": true
   },
   {
@@ -1385,7 +1386,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "বাংলাদেশের অর্থনীতি — মধ্যম আয়ের ফাঁদ",
-    "prompt": "বাংলাদেশের মধ্যম আয়ের ফাঁদে (Middle-Income Trap) পড়ার ঝুঁকি মূলত কোন্‌ কাঠামোগত প্রতিবন্ধকতার সঙ্গে যুক্ত?",
+    "prompt": "বাংলাদেশের মধ্যম আয়ের ফাঁদে (Middle-Income Trap) পড়ার ঝুঁকি মূলত কোন্ কাঠামোগত প্রতিবন্ধকতার সঙ্গে যুক্ত?",
     "options": [
       "কৃষি রপ্তানি হ্রাস",
       "নগর জনসংখ্যার উচ্চ ঘনত্ব",
@@ -1393,7 +1394,7 @@ export const fiftiethBcsQuestions = [
       "পুঁজি বৃদ্ধি সত্ত্বেও মোট উৎপাদনশীলতার (Total Factor Productivity) বৃদ্ধি ধীর গতির হওয়া"
     ],
     "correctOptionIndex": 3,
-    "explanation": "It পুঁজি বৃদ্ধি সত্ত্বেও মোট উৎপাদনশীলতার বৃদ্ধি ধীর গতির হওয়া বাংলাদেশের মধ্যম আয়ের ফাঁদে পড়ার ঝুঁকির সঙ্গে যুক্ত।",
+    "explanation": "Low total-factor-productivity growth despite capital accumulation is a structural risk associated with the middle-income trap.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 127; not an official BPSC publication.",
     "verified": true
   },
@@ -1410,7 +1411,7 @@ export const fiftiethBcsQuestions = [
       "২৬ মার্চ, ১৯৭৩"
     ],
     "correctOptionIndex": 1,
-    "explanation": "$ সংবিধান: গণপরিষদের মাধ্যমে বাংলাদেশের সংবিধান রচিত হয়। হস্তলিখিত সংবিধানের মূল লেখক: আব্দুর রউফ | মোট অনুচ্ছেদ: ১৫৩টি।",
+    "explanation": "The Constitution of Bangladesh came into effect on 16 December 1972.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 129; not an official BPSC publication.",
     "verified": true
   },
@@ -1419,15 +1420,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "স্থানীয় সরকার — প্রাতিষ্ঠানিক চ্যালেঞ্জ",
-    "prompt": "বাংলাদেশে স্থানীয় সরকার ব্যবস্থা দুর্বল হওয়ার পেছনে সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্ব কোনটি?",
+    "prompt": "বাংলাদেশে স্থানীয় সরকার ব্যবস্থা দুর্বল হওয়ার পেছনে সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্দ্ব কোনটি?",
     "options": [
       "উপজেলা ও ইউনিয়ন পরিষদের মধ্যে দ্বৈত প্রশাসনিক কর্তৃত্ব",
-      "সংবিধানে আর্থিক ক্ষমতার বিকেন্দ্রীকরণের বিধান থাকা সত্ত্বেও বাস্তবে তা",
+      "সংবিধানে আর্থিক ক্ষমতার বিকেন্দ্রীকরণের বিধান থাকা সত্ত্বেও বাস্তবে তা কেন্দ্রীয় সরকারের হাতে অতিকেন্দ্রীভূত",
       "পৌরসভা পর্যায়ে সরকারি বেসরকারি অংশীদারিত্বের অভাব",
-      "দাতা সংস্থাগুলোর মধ্যে সমস্বয়হীনতা"
+      "দাতা সংস্থাগুলোর মধ্যে সমন্বয়হীনতা"
     ],
     "correctOptionIndex": 1,
-    "explanation": "$ বাংলাদেশের স্থানীয় সরকার ব্যবস্থা: বর্তমান বাংলাদেশে শহুরে ও গ্রামীণ দুই ধরনের স্থানীয় সরকার কার্যকর রয়েছে। বাংলাদেশে শহরের জন্য ২ স্তর বিশিষ্ট ।",
+    "explanation": "The option describes the gap between constitutional decentralization and fiscal authority remaining highly centralized in practice.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 130; not an official BPSC publication.",
     "verified": true
   },
@@ -1436,7 +1437,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "বাংলাদেশের অর্থনীতি — GDP হিসাব",
-    "prompt": "কোন্‌ সংস্থা বাংলাদেশের GDP হিসাব করে?",
+    "prompt": "কোন্ সংস্থা বাংলাদেশের GDP হিসাব করে?",
     "options": [
       "বাংলাদেশ পরিসংখ্যান ব্যুরো",
       "বাংলাদেশ ব্যাংক",
@@ -1444,7 +1445,7 @@ export const fiftiethBcsQuestions = [
       "বাংলাদেশ পরিকল্পনা কমিশন"
     ],
     "correctOptionIndex": 0,
-    "explanation": "$+ মোট দেশজ উৎপাদন (GDP): GDP এর পূর্ণরূপ 01055 Domestic Product.",
+    "explanation": "The Bangladesh Bureau of Statistics compiles Bangladesh’s national accounts and GDP estimates.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 131; not an official BPSC publication.",
     "verified": true
   },
@@ -1453,16 +1454,16 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "বিচার বিভাগ — আদালত ও আপিল",
-    "prompt": "কোন্‌ আদালতের সিদ্ধান্তের বিরুদ্ধে আপীল করা যায় না?",
+    "prompt": "কোন্ আদালতের সিদ্ধান্তের বিরুদ্ধে সাধারণ আদালতে আপিল বা আবেদন করা যায় না?",
     "options": [
-      "অর্থ খণ আদালত",
-      "আন্তর্জাতিক অপরাধ ট্রাইবুনাল",
+      "অর্থঋণ আদালত",
+      "আন্তর্জাতিক অপরাধ ট্রাইব্যুনাল",
       "সামরিক আদালত",
-      "সুপ্রীম কোর্টের হাইকোর্ট ডিভিশন"
+      "সুপ্রিম কোর্টের হাইকোর্ট বিভাগ"
     ],
     "correctOptionIndex": 2,
-    "explanation": "$ বাংলাদেশে সামরিক আদালত: বাংলাদেশে সামরিক আদালত এর রায়ের বিরুদ্ধে সাধারণত কোনো সরাসরি আপিল করার সুযোগ নেই।",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 132; not an official BPSC publication.",
+    "explanation": "বাংলাদেশের Army Act, 1952-এর ১৩৩ ধারায় সামরিক আদালতের (Court Martial) সিদ্ধান্তের বিরুদ্ধে অন্য কোনো আদালতে আপিল বা আবেদন করার সুযোগ নিষিদ্ধ করা হয়েছে। তবে আইনের ১৩১ ধারায় সামরিক কর্তৃপক্ষের নির্ধারিত ঊর্ধ্বতন কর্তৃপক্ষের কাছে পিটিশন দাখিলের সুযোগ রয়েছে। অতএব, সামরিক আদালতের সিদ্ধান্তের বিরুদ্ধে সাধারণ বিচারিক আদালতে আপিল করা যায় না; তবে আইনে নির্ধারিত সামরিক প্রশাসনিক প্রতিকার রয়েছে।",
+    "sourceNote": "User-finalized wording, answer and explanation. Army Act, 1952, sections 131 and 133: https://bdlaws.minlaw.gov.bd/act-248/section-7987.html and https://bdlaws.minlaw.gov.bd/act-248/section-7989.html. Supplied DOCX/LiveMCQ is not an official BPSC publication.",
     "verified": true
   },
   {
@@ -1470,7 +1471,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "প্রাচীন বাংলার ইতিহাস — জনপদ",
-    "prompt": "প্রাচীন 'হরিকেল জনপদটি' কোন কোন বিভাগ সমস্বয়ে গঠিত?",
+    "prompt": "প্রাচীন 'হরিকেল জনপদটি' কোন কোন বিভাগ সমন্বয়ে গঠিত?",
     "options": [
       "রাজশাহী ও রংপুর",
       "চট্টগ্রাম ও সিলেট",
@@ -1478,7 +1479,7 @@ export const fiftiethBcsQuestions = [
       "খুলনা ও ঢাকা"
     ],
     "correctOptionIndex": 1,
-    "explanation": "প্রাচীন 'হরিকেল জনপদটি' চট্টগ্রাম ও সিলেট বিভাগ সমস্বয়ে গঠিত। + প্রাচীন জনপদ: প্রাচীন যুগে বাংলা বিভিন্ন জনপদে বিভক্ত ছিল এবং এই জনপদবাসীরাই স্ব- স্ব জনপদের নামেই পরিচিতি লাভ করে।",
+    "explanation": "The traditional description of Harikela places it in areas corresponding broadly to present-day Chattogram and Sylhet.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 133; not an official BPSC publication.",
     "verified": true
   },
@@ -1487,7 +1488,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "কৃষি — ফসল বহুমুখীকরণ",
-    "prompt": "কোন্‌ ফসলটি TSN বহুমুখীকরনে সম্ভাবনাময়?",
+    "prompt": "কোন্ ফসলটি রপ্তানী বহুমুখীকরনে সম্ভাবনাময়?",
     "options": [
       "আউশ ধান",
       "তেলবীজ",
@@ -1495,7 +1496,7 @@ export const fiftiethBcsQuestions = [
       "আলু"
     ],
     "correctOptionIndex": 3,
-    "explanation": "» আলু রপ্তানী বছমুখীকরনে সবচেয়ে সম্ভাবনাময় ফসল।",
+    "explanation": "The cited answer identifies potato as a promising crop for export diversification.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 134; not an official BPSC publication.",
     "verified": true
   },
@@ -1509,10 +1510,10 @@ export const fiftiethBcsQuestions = [
       "পরিকল্পনা কমিশন",
       "অর্থ মন্ত্রনালয়",
       "পরিকল্পনা মন্ত্রনালয়",
-      "জাতীয় অর্থনৈতিক পরিষদের নির্বাহি কমিটি"
+      "জাতীয় অর্থনৈতিক পরিষদের নির্বাহী কমিটি (ECNEC)"
     ],
     "correctOptionIndex": 3,
-    "explanation": "$ বাংলাদেশের অর্থনৈতিক নীতি ও উন্নয়ন পরিকল্পনা অনুমোদনের সর্বোচ্চ কর্তৃপক্ষ জাতীয় অর্থনৈতিক পরিষদের নির্বাহী কমিটি (80480) ৷ + ECNEC: ECNEC এর পূর্ণরূপ - Executive Committee of the National Economic Council.",
+    "explanation": "ECNEC—the Executive Committee of the National Economic Council—approves major development plans and projects.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 135; not an official BPSC publication.",
     "verified": true
   },
@@ -1521,15 +1522,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "সংবিধান — রিট ও মৌলিক অধিকার",
-    "prompt": "Habeas Corpus writ দায়ের করা হয় সংবিধানের ____ অনুচ্ছেদ লংঘনের কারনে।",
+    "prompt": "Habeas Corpus writ দায়ের করা হয় সংবিধানের ______ অনুচ্ছেদ লংঘনের কারনে।",
     "options": [
       "৩১",
-      "0",
+      "৩২",
       "৩৪",
       "৩৩"
     ],
     "correctOptionIndex": 3,
-    "explanation": "Habeas Corpus writ দায়ের করা হয় সংবিধানের ৩৩ নং অনুচ্ছেদ লংঘনের কারনে। + Habeas Corpus writ: বাংলাদেশের সংবিধানের ১০২ অনুচ্ছেদের (২)(খ) অনুসারে Writ of Habeas Corpus-43 জন্য যে কোনো ব্যক্তি আবেদন করতে পারেন।",
+    "explanation": "Article 33 sets safeguards on arrest and detention; a habeas corpus petition is brought under Article 102(2)(b)(i).",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 137; not an official BPSC publication.",
     "verified": true
   },
@@ -1543,10 +1544,10 @@ export const fiftiethBcsQuestions = [
       "শিল্পাঞ্চলের অভাব",
       "রাজনৈতিক অস্থিরতা",
       "দক্ষ মানবসম্পদের ঘাটতি এবং শিক্ষার সঙ্গে কর্মক্ষেত্রের অসামঞ্জস্য",
-      "ক্ষুদ্রখণের স্বল্পতা"
+      "ক্ষুদ্রঋণের স্বল্পতা"
     ],
     "correctOptionIndex": 2,
-    "explanation": "$ শ্রমনির্ভর অর্থনীতি: শ্রমনির্ভর অর্থনীতি হলো এমন একটি অর্থনৈতিক ব্যবস্থা যেখানে পণ্য ও সেবা উৎপাদনের প্রক্রিয়ায় মানুষের শ্রম মূলধন বা যন্ত্রপাতি এর তুলনায় অনেক বেশি ব্যবহার করা হয়।",
+    "explanation": "A shortage of skilled workers and mismatch between education and workplace needs can obstruct the shift to production-based industries.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 138; not an official BPSC publication.",
     "verified": true
   },
@@ -1555,7 +1556,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "যোগাযোগ ও অবকাঠামো — রেল যোগাযোগ",
-    "prompt": "'_____ ' জেলায় রেল যোগাযোগ নেই।",
+    "prompt": "'______' জেলায় রেল যোগাযোগ নেই।",
     "options": [
       "জামালপুর",
       "পটুয়াখালী",
@@ -1563,25 +1564,8 @@ export const fiftiethBcsQuestions = [
       "নেত্রকোনা"
     ],
     "correctOptionIndex": 1,
-    "explanation": "— পটুয়াখালী জেলায় রেল যোগাযোগ নেই। + রেল যোগাযোগ ব্যবস্থা: দেশে বর্তমানে ৪৯টি জেলায় রেলপথ রয়েছে।",
+    "explanation": "The supplied exam solution identifies Patuakhali as the district without rail service at the time of the question.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 140; not an official BPSC publication.",
-    "verified": true
-  },
-  {
-    "id": "bcs-50th-141",
-    "examTrack": "BCS",
-    "subject": "বাংলাদেশ বিষয়াবলি",
-    "topic": "নাগরিক অধিকার — সংবাদপত্রের স্বাধীনতা",
-    "prompt": "সংবাদপত্রের স্বাধীনতা কোন্‌ ধরনের অধিকার?",
-    "options": [
-      "ব্যাক্তিগত",
-      "সামাজিক",
-      "রাষ্ট্রীয়",
-      "নীতিগত"
-    ],
-    "correctOptionIndex": 1,
-    "explanation": "সংবাদপত্রের স্বাধীনতা সামাজিক অধিকার। + সামাজিক অধিকার: যে সকল অধিকার সভ্য সমাজে বাস করার জন্য প্রয়োজন তাকে সামাজিক অধিকার বলে।",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 141; not an official BPSC publication.",
     "verified": true
   },
   {
@@ -1591,13 +1575,13 @@ export const fiftiethBcsQuestions = [
     "topic": "বাংলাদেশের অর্থনীতি — উন্নয়নের কাঠামোগত বৈপরীত্য",
     "prompt": "বাংলাদেশের উন্নয়ন ধারার সবচেয়ে বড় কাঠামোগত বৈপরীত্য কোনটি?",
     "options": [
-      "জনসংখ্যা বৃদ্ধির স্থবিরতা wgs জিডিপির দ্রুত প্রবৃদ্ধি",
+      "জনসংখ্যা বৃদ্ধির স্থবিরতা সত্ত্বেও জিডিপির দ্রুত প্রবৃদ্ধি",
       "শক্তিশালী সামষ্টিক অর্থনৈতিক সূচকের পাশাপাশি দুর্বল প্রাতিষ্ঠানিক শাসনব্যবস্থা",
-      "রেমিট্যান্স বৃদ্ধি কিন্তু শরম অভিবাসন হ্রাস",
-      "রগ্ানি বৃদ্ধি কিন্তু শিল্পায়ন কমে যাওয়া"
+      "রেমিট্যান্স বৃদ্ধি কিন্তু শ্রম অভিবাসন হ্রাস",
+      "রপ্তানি বৃদ্ধি কিন্তু শিল্পায়ন কমে যাওয়া"
     ],
     "correctOptionIndex": 1,
-    "explanation": "It বাংলাদেশের উন্নয়ন ধারার সবচেয়ে বড় কাঠামোগত বৈপরীত্য হল শক্তিশালী সামষ্টিক অর্থনৈতিক সূচকের পাশাপাশি দুর্বল প্রাতিষ্ঠানিক শাসনব্যবস্থা।",
+    "explanation": "The stated contrast is strong macroeconomic indicators alongside weak institutions and governance.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 142; not an official BPSC publication.",
     "verified": true
   },
@@ -1610,11 +1594,11 @@ export const fiftiethBcsQuestions = [
     "options": [
       "জনশক্তি রপ্তানী",
       "তৈরি পোশাক রপ্তানী",
-      "জাতিসংঘ শাস্তি মিশনে শান্তিরক্ষী প্রেরণ",
+      "জাতিসংঘ শান্তি মিশনে শান্তিরক্ষী প্রেরণ",
       "চামড়া জাতীয় পণ্য রপ্তানী"
     ],
     "correctOptionIndex": 1,
-    "explanation": "It বাংলাদেশে রপ্তানী আয়ের প্রধান উৎস তৈরি পোশাক। + রপ্তানি আয়: ২০২৪-২৫ অর্থবছরে শীর্ষ রপ্তানি খাত নীটওয়্যার ৷ এর মধ্যে নীটওয়্যার: ৪৩.",
+    "explanation": "Ready-made garments are Bangladesh’s leading merchandise-export source in the referenced exam context.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 143; not an official BPSC publication.",
     "verified": true
   },
@@ -1623,7 +1607,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "কৃষি — উচ্চফলনশীল শস্য",
-    "prompt": "বাংলাদেশের উচ্চফলনশীল (উফশী) জাতের ধান ও গমের নাম যথাক্রমে-",
+    "prompt": "বাংলাদেশে ১৯৭০-এর দশকে অবমুক্ত ধানের ও গমের জাতের নাম যথাক্রমে কোনটি?",
     "options": [
       "হরিধান, রূপালী",
       "ইরাটম, বর্ণালী",
@@ -1631,8 +1615,8 @@ export const fiftiethBcsQuestions = [
       "হীরা, উত্তরণ"
     ],
     "correctOptionIndex": 2,
-    "explanation": "উচ্চ ফলনশীল ধানের জাত: সুফলা, প্রগতি।",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 145; not an official BPSC publication.",
+    "explanation": "BRRI Shail (BR4) বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) কর্তৃক ১৯৭৫ সালে অবমুক্ত একটি আমন ধানের জাত। Balaka বাংলাদেশ কৃষি গবেষণা ইনস্টিটিউট (BARI)-এর একটি গমের জাত, যা ১৯৭৯ সালে অবমুক্ত হয়। Balaka একটি পুরোনো, কম ফলনশীল জাত এবং বর্তমানে চাষের জন্য অনুমোদিত নয়। তাই প্রশ্নটি কেবল ঐতিহাসিকভাবে অবমুক্ত জাতের নাম জানতে চায়—উচ্চফলনশীলতা বা বর্তমান অনুমোদন নয়।",
+    "sourceNote": "User-finalized historical-variety question. BRRI Shail: Bangladesh Rice Knowledge Bank, https://knowledgebank-brri.org/brri-rice-varieties/aman-rice-varieties. Balaka: Banglapedia, Wheat Research Centre, https://en.banglapedia.org/index.php/Wheat_Research_Centre. Supplied DOCX/LiveMCQ is not an official BPSC publication.",
     "verified": true
   },
   {
@@ -1640,7 +1624,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "মুক্তিযুদ্ধ ও শান্তিচুক্তি — পার্বত্য চট্টগ্রাম চুক্তি",
-    "prompt": "বাংলাদেশ সরকার এবং পিসিজেএসএস (20155)-এর মধ্যে পার্বত্য চট্টগ্রাম শান্তিচুক্তি কবে স্বাক্ষরিত হয়েছিল?",
+    "prompt": "বাংলাদেশ সরকার এবং পিসিজেএসএস (PCJSS)-এর মধ্যে পার্বত্য চট্টগ্রাম শান্তিচুক্তি কবে স্বাক্ষরিত হয়েছিল?",
     "options": [
       "০৪ ডিসেম্বর ১৯৯৫",
       "০৬ নভেম্বর ১৯৯৮",
@@ -1648,7 +1632,7 @@ export const fiftiethBcsQuestions = [
       "০৭ ডিসেম্বর ১৯৯৮"
     ],
     "correctOptionIndex": 2,
-    "explanation": "» বাংলাদেশ সরকার এবং পিসিজেএসএস (2055)-এর মধ্যে পার্বত্য চট্টগ্রাম শান্তিচুক্তি কবে স্বাক্ষরিত হয়েছিল - ২ ডিসেম্বর, ১৯৯৭ সালে।",
+    "explanation": "The Chittagong Hill Tracts Peace Accord between the Government and PCJSS was signed on 2 December 1997.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 147; not an official BPSC publication.",
     "verified": true
   },
@@ -1665,7 +1649,7 @@ export const fiftiethBcsQuestions = [
       "রংপুর"
     ],
     "correctOptionIndex": 2,
-    "explanation": "বাংলাদেশের সর্বশেষ সিটি কর্পোরেশন ময়মনসিংহ সিটি কর্পোরেশন। + ময়মনসিংহ সিটি কর্পোরেশন: ময়মনসিংহ শহর প্রতিষ্ঠিত হয়: ১৮১১ সালে।",
+    "explanation": "Mymensingh was the most recently established city corporation among the listed choices at the time of the exam.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 148; not an official BPSC publication.",
     "verified": true
   },
@@ -1674,7 +1658,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "বাংলাদেশ বিষয়াবলি",
     "topic": "জাতীয় সংসদ — উচ্চকক্ষ",
-    "prompt": "সংস্কার কমিশন নতুন সংস্কার প্রস্তাবে বাংলাদেশ সংসদের উচ্চ কক্ষে ___ 5 আসন প্রস্থাব করে।",
+    "prompt": "সংস্কার কমিশন নতুন সংস্কার প্রস্তাবে বাংলাদেশ সংসদের উচ্চ কক্ষে _______ টি আসন প্রস্থাব করে।",
     "options": [
       "২৫",
       "৫০",
@@ -1682,25 +1666,8 @@ export const fiftiethBcsQuestions = [
       "১০০"
     ],
     "correctOptionIndex": 3,
-    "explanation": "স্যাখ্যা:-» সংস্কার কমিশন নতুন সংস্কার প্রস্তাবে বাংলাদেশ সংসদের উচ্চ কক্ষে ১০০টি আসন প্রস্থাব করে।",
+    "explanation": "The cited reform proposal recommended 100 seats in the upper chamber of Parliament.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 149; not an official BPSC publication.",
-    "verified": true
-  },
-  {
-    "id": "bcs-50th-150",
-    "examTrack": "BCS",
-    "subject": "বাংলাদেশ বিষয়াবলি",
-    "topic": "সংবিধান — সংবিধানের রক্ষাকর্তা",
-    "prompt": "বাংলাদেশের সংবিধানের রক্ষাকর্তা কে?",
-    "options": [
-      "প্রধান বিচারপতি",
-      "প্রধানমন্ত্রী",
-      "সেনাবাহিনী প্রধান",
-      "রাষ্ট্রপতি"
-    ],
-    "correctOptionIndex": 0,
-    "explanation": "বাংলাদেশের সংবিধানের রক্ষক হল বাংলাদেশের সর্বোচ্চ আদালত অর্থাৎ সুপ্রিমকোর্ট। সুপ্রিমকোর্টের আপিল বিভাগের প্রধান হিসেবে সংবিধানের রক্ষাকর্তা হলেন প্রধান বিচারপতি।",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 150; not an official BPSC publication.",
     "verified": true
   },
   {
@@ -1708,15 +1675,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "জলবায়ু কূটনীতি — Green Climate Fund",
-    "prompt": "কোন্‌ জলবায়ু চুক্তির অধীনে 'সবুজ জলবায়ু তহবিল' বা Green Climate Fund প্রতিষ্ঠ করা হয়েছিল?",
+    "prompt": "কোন্ জলবায়ু চুক্তির অধীনে 'সবুজ জলবায়ু তহবিল' বা Green Climate Fund প্রতিষ্ঠা করা হয়েছিল?",
     "options": [
       "ক্যানকুন চুক্তি",
-      "প্যারিস ঢুক্তি",
+      "প্যারিস চুক্তি",
       "কিয়োটো প্রোটোকল",
       "কোপেনহেগেন চুক্তি"
     ],
     "correctOptionIndex": 0,
-    "explanation": "সবুজ জলবায়ু তহবিল (Green Climate Fund - GCF) ২০১০ সালে মেক্সিকোর ক্যানকুনে অনুষ্ঠিত ০০৮-16-এ গৃহীত ক্যানকুন চুক্তির অধীনে প্রতিষ্ঠিত হয়।",
+    "explanation": "The Green Climate Fund was established under the Cancun Agreements adopted at COP16 in 2010.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 151; not an official BPSC publication.",
     "verified": true
   },
@@ -1733,7 +1700,7 @@ export const fiftiethBcsQuestions = [
       "মলদোভা এবং বেলারুশ"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সম্প্রতি এবং সর্বশেষ ফিনল্যান্ড (৪ এপ্রিল, ২০২৩) এবং সুইডেন (৭ মার্চ, ২০২৪) আনুষ্ঠানিকভাবে ন্যাটোতে (NATO) যোগদান করেছে, যা ইউরোপের নিরাপত্তা পরিস্থিতিকে নতুন রূপ প্রদান করেছে।",
+    "explanation": "Finland joined NATO in 2023 and Sweden in 2024.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 152; not an official BPSC publication.",
     "verified": true
   },
@@ -1742,15 +1709,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "ভূরাজনীতি — হার্টল্যান্ড তত্ত্ব",
-    "prompt": "কোন্‌ ভূ-রাজনৈতিক তত্ত্ব বিশ্ব আধিপত্যের চাবিকাঠি হিসাবে ইউরেশিয়ার নিয়ন্ত্রণকে সমর্থন করে?",
+    "prompt": "কোন্ ভূ-রাজনৈতিক তত্ত্ব বিশ্ব আধিপত্যের চাবিকাঠি হিসাবে ইউরেশিয়ার নিয়ন্ত্রণকে সমর্থন করে?",
     "options": [
       "হার্টল্যান্ড তত্ত্ব",
       "ডমিনো তত্ত্ব",
-      "রিমল্যান্ড তন্ত্ব",
+      "রিমল্যান্ড তত্ত্ব",
       "কন্টেইনমেন্ট তত্ত্ব"
     ],
     "correctOptionIndex": 0,
-    "explanation": "স্যার হালফোর্ড ম্যাকিন্ডারের বিখ্যাত 'হার্টল্যান্ড তত্ত্ব' ইউরেশিয়ার নিয়ন্ত্রণকে বিশ্ব আধিপত্যের চাবিকাঠি হিসেবে সমর্থন করে।",
+    "explanation": "Mackinder’s Heartland theory treats control of Eurasia as central to global power.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 154; not an official BPSC publication.",
     "verified": true
   },
@@ -1759,7 +1726,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "আন্তর্জাতিক অর্থনীতি — Bretton Woods সম্মেলন",
-    "prompt": "আন্তর্জাতিক অর্থায়নের ভিত্তি স্থাপনে @B উডস্‌ (Bretton Woods) সম্মেলন কোথায় অনুষ্ঠিত হয়েছিল?",
+    "prompt": "আন্তর্জাতিক অর্থায়নের ভিত্তি স্থাপনে ব্রেটন উডস্ (Bretton Woods) সম্মেলন কোথায় অনুষ্ঠিত হয়েছিল?",
     "options": [
       "নেদারল্যান্ডস",
       "নিউ ইয়র্ক",
@@ -1767,7 +1734,7 @@ export const fiftiethBcsQuestions = [
       "নিউ জার্সি"
     ],
     "correctOptionIndex": 2,
-    "explanation": "আন্তর্জাতিক অর্থায়নের ভিত্তি স্থাপনে এঁতিহাসিক ব্রেটন উডস সম্মেলন ১৯৪৪ সালের ১ থেকে ২২ জুলাই মার্কিন যুক্তরাষ্ট্রের নিউ হ্যাম্পশায়ারের ব্রেটন উডসের মাউন্ট ওয়াশিংটন হোটেলে অনুষ্ঠিত হয়েছিল।",
+    "explanation": "The 1944 Bretton Woods Conference was held in Bretton Woods, New Hampshire, United States.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 155; not an official BPSC publication.",
     "verified": true
   },
@@ -1784,7 +1751,7 @@ export const fiftiethBcsQuestions = [
       "ঘাটতি অর্থায়ন"
     ],
     "correctOptionIndex": 1,
-    "explanation": "বিশ্ব অর্থনীতিতে 'পেপার গোল্ড' (Paper Gold) বলতে বোঝায় বিশেষ উত্তোলন অধিকার (SDR) | SDR: 57-এর পূর্ণরূপ: Special Drawing Rights বা বিশেষ উত্তোলন অধিকার।",
+    "explanation": "“Paper gold” refers to the IMF’s Special Drawing Rights (SDRs), an international reserve asset.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 156; not an official BPSC publication.",
     "verified": true
   },
@@ -1793,7 +1760,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "অলিম্পিক — বাংলাদেশের অংশগ্রহণ",
-    "prompt": "বাংলাদেশ সাল থেকে গ্রীষ্মকালীন অলিম্পিকে অংশগ্রহন করে আসছে।",
+    "prompt": "বাংলাদেশ _______ সাল থেকে গ্রীষ্মকালীন অলিম্পিকে অংশগ্রহন করে আসছে।",
     "options": [
       "১৯৮৫",
       "১৯৮৪",
@@ -1801,7 +1768,7 @@ export const fiftiethBcsQuestions = [
       "১৯৮৩"
     ],
     "correctOptionIndex": 1,
-    "explanation": "বাংলাদেশ ১৯৮৪ সাল থেকে গ্রীষ্মকালীন অলিম্পিকে অংশগ্রহণ করে আসছে। বাংলাদেশ ১৯৮৪ সালের গ্রীষ্মকালীন অলিম্পিকে প্রথমবারের মতো অংশগ্রহণ করে।",
+    "explanation": "Bangladesh first competed in the Summer Olympics in 1984, at Los Angeles.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 157; not an official BPSC publication.",
     "verified": true
   },
@@ -1810,15 +1777,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "আন্তর্জাতিক নিরাপত্তা — লোহিত সাগরের সামুদ্রিক নিরাপত্তা",
-    "prompt": "অপারেশন '____' লোহিত সাগরে হুথি (Houthi) হামলার জবাবে মার্কিন নেতৃত্বাধীন সামুদ্রিক নিরাপত্তা উদ্যোগ।",
+    "prompt": "অপারেশন '_______' লোহিত সাগরে হুথি (Houthi) হামলার জবাবে মার্কিন নেতৃত্বাধীন সামুদ্রিক নিরাপত্তা উদ্যোগ।",
     "options": [
       "ডেজার্ট স্টর্ম",
       "এন্ডিউরিং ফ্রিডম",
-      "বু হেলমেট",
+      "ব্লু হেলমেট",
       "প্রসপারিটি গার্ডিয়ান"
     ],
     "correctOptionIndex": 3,
-    "explanation": "অপারেশন প্রসপারিটি গার্ডিয়ান লোহিত সাগরে ইয়েমেনের হুথি বিদ্রোহীদের ধারাবাহিক হামলা ও বাণিজ্যিক জাহাজ চলাচলের হুমকির জবাবে মার্কিন নেতৃত্বাধীন একটি বছজাতিক সামুদ্রিক নিরাপত্তা উদ্যোগ।",
+    "explanation": "Operation Prosperity Guardian is the U.S.-led maritime security initiative launched in response to Houthi attacks in the Red Sea.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 158; not an official BPSC publication.",
     "verified": true
   },
@@ -1827,16 +1794,16 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "জলবায়ু কূটনীতি — UNFCCC COP",
-    "prompt": "জলবায়ু পরিবর্তন সংক্রান্ত জাতিসংঘ ফ্রেমওয়ার্ক কনভেনশনের (UNFCCC) প্রথম কনফারেন অফ দ্য পার্টিস (007) কোন্‌ শহরে অনুষ্ঠিত হয়েছিল?",
+    "prompt": "UNFCCC-এর প্রথম Conference of the Parties (COP1) কোন শহরে অনুষ্ঠিত হয়েছিল?",
     "options": [
       "কোপেনহেগেন",
       "প্যারিস",
       "ওয়ারশ",
-      "বন"
+      "বার্লিন"
     ],
     "correctOptionIndex": 3,
-    "explanation": "জাতিসংঘের জলবায়ু পরিবর্তন সংক্রান্ত ফ্রেমওয়ার্ক কনভেনশন (UNFCCC)-91 প্রথম কনফারেল অফ দ্য পার্টিস (COP-1) ১৯৯৫ সালের ২৮ মার্চ ৭ এপ্রিল পর্যন্ত জার্মানির বার্লিন শহরে অনুষ্ঠিত হয়েছিল।",
-    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 159; not an official BPSC publication.",
+    "explanation": "UNFCCC COP1 met in Berlin, Germany, from 28 March to 7 April 1995.",
+    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 159; not an official BPSC publication. Official check: https://unfccc.int/conference/berlin-climate-change-conference-march-1995",
     "verified": true
   },
   {
@@ -1844,7 +1811,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "BRICS — New Development Bank",
-    "prompt": "'____ ' ব্রিকস (BRICS) কর্তৃক অবকাঠামো এবং টেকসই উন্নয়ন প্রকল্পের অর্থায়নের লক্ষ্যে প্রতিষ্ঠিত হয়।",
+    "prompt": "'______' ব্রিকস (BRICS) কর্তৃক অবকাঠামো এবং টেকসই উন্নয়ন প্রকল্পের অর্থায়নের লক্ষ্যে প্রতিষ্ঠিত হয়।",
     "options": [
       "NDB",
       "ADB",
@@ -1852,7 +1819,7 @@ export const fiftiethBcsQuestions = [
       "IMF"
     ],
     "correctOptionIndex": 0,
-    "explanation": "NDB ব্রিকস (BRICS) কর্তৃক অবকাঠামো এবং টেকসই উন্নয়ন প্রকল্পের অর্থায়নের লক্ষ্যে প্রতিষ্ঠিত হয়।",
+    "explanation": "BRICS established the New Development Bank (NDB) to finance infrastructure and sustainable-development projects.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 160; not an official BPSC publication.",
     "verified": true
   },
@@ -1865,11 +1832,11 @@ export const fiftiethBcsQuestions = [
     "options": [
       "ইউনিসেফ",
       "ইউনেস্কো",
-      "ডরিউটিও",
+      "ডব্লিউটিও",
       "আইএলও"
     ],
     "correctOptionIndex": 2,
-    "explanation": "জাতিসংঘের প্রতিষ্ঠান নয়- ডব্লিউটিও। WTO: WTO-&3 পূর্ণরূপ: World Trade Organization.",
+    "explanation": "The WTO is a separate international organization, not a United Nations specialized agency.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 161; not an official BPSC publication.",
     "verified": true
   },
@@ -1878,7 +1845,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "BRICS — লক্ষ্য ও কার্যক্রম",
-    "prompt": "কোনটি ব্রিকস (BRICS)-7 প্রধান লক্ষ্য?",
+    "prompt": "কোনটি ব্রিকস (BRICS)-এর প্রধান লক্ষ্য?",
     "options": [
       "ন্যাটোর সম্প্রসারণে সহায়তা প্রদান",
       "বিশ্ব আর্থিক প্রতিষ্ঠানগুলোর সংস্কার পূর্বক উদীয়মান অর্থনৈতিক দেশগুলোর স্বার্থরক্ষা",
@@ -1886,7 +1853,7 @@ export const fiftiethBcsQuestions = [
       "জি-৭ এর সদস্য সংখা বৃদ্ধি"
     ],
     "correctOptionIndex": 1,
-    "explanation": "ব্রিকস (BRICS)-47 প্রধান লক্ষ্য বিশ্ব আর্থিক প্রতিষ্ঠানগুলোর সংস্কার পূর্বক উদীয়মান অর্থনৈতিক দেশগুলোর স্বার্থরক্ষা।",
+    "explanation": "BRICS promotes reform of global financial institutions and a stronger role for emerging economies.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 164; not an official BPSC publication.",
     "verified": true
   },
@@ -1895,7 +1862,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "বিশ্ব বাণিজ্য — WTO ও আন্তর্জাতিক চুক্তি",
-    "prompt": "'বিশ্ব বাণিজ্য সংস্থা' (10) প্রতিষ্ঠিত হয়েছিল _____ চুক্তির মাধ্যমে।",
+    "prompt": "'বিশ্ব বাণিজ্য সংস্থা' (WTO) প্রতিষ্ঠিত হয়েছিল ______ চুক্তির মাধ্যমে।",
     "options": [
       "ব্রেটন উডস",
       "লিসবন",
@@ -1903,7 +1870,7 @@ export const fiftiethBcsQuestions = [
       "মারাকেশ"
     ],
     "correctOptionIndex": 3,
-    "explanation": "o 'বিশ্ব বাণিজ্য সংস্থা' (WTo) প্রতিষ্ঠিত হয়েছিল মারাকেশ চুক্তির মাধ্যমে 'বিশ্ব বাণিজ্য সংস্থা' (70) প্রতিষ্ঠিত হয়েছিল মারাকেশ চুক্তির (Marrakesh Agreement Establishing the World Trade Organization) মাধ্যমে।",
+    "explanation": "The Marrakesh Agreement established the World Trade Organization.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 165; not an official BPSC publication.",
     "verified": true
   },
@@ -1912,15 +1879,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "আন্তর্জাতিক নিরাপত্তা — সুদানের সংঘাত",
-    "prompt": "২০২৩ সালের এপ্রিল থেকে কোন্‌ বিদ্রোহী আধাসামরিক গোষ্ঠী সুদানের P বাহিনীর বিরুদ্ধে গৃহযুদ্ধে লিও?",
+    "prompt": "২০২৩ সালের এপ্রিল থেকে কোন্ বিদ্রোহী আধাসামরিক গোষ্ঠী সুদানের সশস্ত্র বাহিনীর বিরুদ্ধে গৃহযুদ্ধে লিপ্ত?",
     "options": [
       "আল শাবাব",
       "জান জাউইদ",
       "ফ্রি সুদান মুভমেন্ট",
-      "র্যাপিড সাপোর্ট ফোর্স (২3)"
+      "র‍্যাপিড সাপোর্ট ফোর্স (RSF)"
     ],
     "correctOptionIndex": 3,
-    "explanation": "D \\ ® Ivemcg.",
+    "explanation": "The Rapid Support Forces (RSF) have fought Sudan’s armed forces since the conflict began in April 2023.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 167; not an official BPSC publication.",
     "verified": true
   },
@@ -1937,7 +1904,7 @@ export const fiftiethBcsQuestions = [
       "লাগোস"
     ],
     "correctOptionIndex": 1,
-    "explanation": "অবস্থিত। আফ্রিকান উন্নয়ন ব্যাংক (African Development Bank - AfDB): আফ্রিকান উন্নয়ন ব্যাংক হলো আফ্রিকা মহাদেশের প্রধান মাল্টিল্যাটারাল ডেভেলপমেন্ট ব্যাংক।",
+    "explanation": "The African Development Bank’s headquarters are in Abidjan, Côte d’Ivoire.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 168; not an official BPSC publication.",
     "verified": true
   },
@@ -1946,15 +1913,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "আন্তর্জাতিক সংস্থা — IFAD ও SDGs",
-    "prompt": "২০৩০ সালের মধ্যে টেকসই উন্নয়ন লক্ষ্যমাত্রা অর্জনে ইফাদ (IFAD), SDG এর কোন্‌ দুটি লক্ষ্যমাত্রা নিয়ে কাজ করে?",
+    "prompt": "২০৩০ সালের মধ্যে টেকসই উন্নয়ন লক্ষ্যমাত্রা অর্জনে ইফাদ (IFAD), SDG এর কোন্ দুটি লক্ষ্যমাত্রা নিয়ে কাজ করে?",
     "options": [
-      "৭ও৯",
-      "১১ও ১৩",
-      "৩ও৬",
-      "১ও২"
+      "৭ ও ৯",
+      "১১ ও ১৩",
+      "৩ ও ৬",
+      "১ ও ২"
     ],
     "correctOptionIndex": 3,
-    "explanation": "২০৩০ সালের মধ্যে টেকসই উন্নয়ন লক্ষ্যমাত্রা (500) অর্জনে 'ইফাদ (IFAD) প্রধানত যে দুটি লক্ষ্যমাত্রা (০০815) নিয়ে কাজ করে, তা হলো SDG ১: দারিদ্র্য বিলোপ (No Poverty) ও SDG ২: ক্ষুধা মুক্তি (297০ Hunger) | IFAD: জাতিসংঘের আন্তর্জাতিক কৃষি উন্নয়ন তহবিল 1741)-এর পূর্ণরূপ: International Fund for Agricultural Development.",
+    "explanation": "IFAD’s work is closely tied to SDG 1 (No Poverty) and SDG 2 (Zero Hunger).",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 169; not an official BPSC publication.",
     "verified": true
   },
@@ -1963,7 +1930,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "আন্তর্জাতিক নিরাপত্তা — আন্তর্জাতিক অপরাধ চক্র",
-    "prompt": "মিয়ানমারে পরিচালিত স্ক্যাম সেন্টারগুলো মোকাবিলায় সম্প্রতি কোন্‌ দেশ 'স্ক্যাম সেন্টার স্ট্রাইক ফোর্স' চালু করেছে?",
+    "prompt": "মিয়ানমারে পরিচালিত স্ক্যাম সেন্টারগুলো মোকাবিলায় সম্প্রতি কোন্ দেশ 'স্ক্যাম সেন্টার স্ট্রাইক ফোর্স' চালু করেছে?",
     "options": [
       "রাশিয়া",
       "চীন",
@@ -1971,7 +1938,7 @@ export const fiftiethBcsQuestions = [
       "থাইল্যান্ড"
     ],
     "correctOptionIndex": 2,
-    "explanation": "মিয়ানমারে পরিচালিত স্ব্যাম সেন্টারগুলো মোকাবিলায় সম্প্রতি মার্কিন যুক্তরাষ্ট্র 'স্ক্যাম সেন্টার স্ট্রাইক ফোর্স' চালু করেছে।",
+    "explanation": "The United States announced the Scam Center Strike Force in November 2025 to target scam operations in Myanmar and the region.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 170; not an official BPSC publication.",
     "verified": true
   },
@@ -1980,7 +1947,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "জলবায়ু কূটনীতি — CBDR নীতি",
-    "prompt": "জলবায়ু কূটনীতিতে 'Common ৮৮৮ Differentiated Responsibilities (CBDR)' নীতি প্রথম কোথায় স্বীকৃত হয়েছিল?",
+    "prompt": "জলবায়ু কূটনীতিতে 'Common but Differentiated Responsibilities (CBDR)' নীতি প্রথম কোথায় স্বীকৃত হয়েছিল?",
     "options": [
       "রিও-ঘোষণা",
       "কিয়োটো প্রোটোকল",
@@ -1988,7 +1955,7 @@ export const fiftiethBcsQuestions = [
       "স্টকহোম ঘোষণা"
     ],
     "correctOptionIndex": 0,
-    "explanation": "জলবায়ু কূটনীতিতে 'Common but Differentiated Responsibilities (CBDR)' নীতিটি প্রথম আনুষ্ঠানিকভাবে স্বীকৃত হয়েছিল ১৯৯২ সালে রিও ডি জেনিরোতে অনুষ্ঠিত আর্থ সামিটে ।",
+    "explanation": "The CBDR principle is associated with the 1992 Rio Earth Summit and Rio Declaration.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 171; not an official BPSC publication.",
     "verified": true
   },
@@ -1997,7 +1964,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "ভূরাজনীতি — বেল্ট অ্যান্ড রোড ইনিশিয়েটিভ",
-    "prompt": "চীনের উদ্যোগে চালু করা 'বেল্ট আ্যান্ড রোড ইনিশিয়েটিভ'(টাা)- এর প্রাথমিক লক্ষ্য কী?",
+    "prompt": "চীনের উদ্যোগে চালু করা 'বেল্ট অ্যান্ড রোড ইনিশিয়েটিভ'(BRI)-এর প্রাথমিক লক্ষ্য কী?",
     "options": [
       "একটি নতুন আন্তর্জাতিক মুদ্রা প্রতিষ্ঠা করা",
       "নৌ ঘাঁটির মাধ্যমে বিশ্বব্যাপী অর্থনৈতিক সম্প্রসারণ",
@@ -2005,7 +1972,7 @@ export const fiftiethBcsQuestions = [
       "বাণিজ্য এবং অবকাঠামোর একটি বিশ্বব্যাপী নেটওয়ার্ক তৈরি করা"
     ],
     "correctOptionIndex": 3,
-    "explanation": "চীনের উদ্যোগে চালু করা 'বেল্ট আ্যন্ড রোড ARG (BRI)- এর প্রাথমিক লক্ষ্য বাণিজ্য এবং অবকাঠামোর একটি বিশ্বব্যাপী নেটওয়ার্ক তৈরি করা।",
+    "explanation": "The Belt and Road Initiative aims to build international infrastructure and trade connectivity.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 172; not an official BPSC publication.",
     "verified": true
   },
@@ -2014,15 +1981,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "আন্তর্জাতিক বিষয়াবলি",
     "topic": "আন্তর্জাতিক নিরাপত্তা — সাইবার হুমকি",
-    "prompt": "আন্তর্জাতিক নিরাপত্তা আলোচনায় নিচের কোন্‌ সাইবার হুমকিটি ত্রমবর্ধমানভাবে তাৎপর্যপূর্ণ হয়ে উঠেছে?",
+    "prompt": "আন্তর্জাতিক নিরাপত্তা আলোচনায় নিচের কোন্ সাইবার হুমকিটি ক্রমবর্ধমানভাবে তাৎপর্যপূর্ণ হয়ে উঠেছে?",
     "options": [
       "ফিশিং (Phishing)",
       "স্প্যাম ইমেইল (Spam e-mail)",
-      "র্যানসমওয়ার আ্যাটাক (Ransomware Attack)",
-      "পরিচয় চুরি (10910 Theft)"
+      "র‍্যানসমওয়ার অ্যাটাক (Ransomware Attack)",
+      "পরিচয় চুরি (Identity Theft)"
     ],
     "correctOptionIndex": 2,
-    "explanation": "আন্তর্জাতিক নিরাপত্তা আলোচনায় র্যানসমওয়্যার (Ransomware) ভ্রমবর্ধমানভাবে তাৎপর্যপূর্ণ হয়ে উঠেছে।",
+    "explanation": "The answer key identifies ransomware attacks as a growing concern in international security discussions.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 173; not an official BPSC publication.",
     "verified": true
   },
@@ -2031,15 +1998,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
     "topic": "ভৌত ভূগোল — অক্ষাংশ ও অভিকর্ষ",
-    "prompt": "বস্তুর ওজন পৃথিবীর কোন্‌ স্থানে সবচেয়ে বেশি?",
+    "prompt": "বস্তুর ওজন পৃথিবীর কোন্ স্থানে সবচেয়ে বেশি?",
     "options": [
       "মেরু অঞ্চল",
       "নিরক্ষীয় অঞ্চল",
       "একটি পাহাড়ের চূড়ায়",
-      "পৃথিবীর কেন্দ্র"
+      "পৃথিবীর কেন্দ্রে"
     ],
     "correctOptionIndex": 0,
-    "explanation": "বস্তুর ওজন মেরু অঞ্চলে সবচেয়ে বেশি হবে। ওজন: বস্তুর ওজন W = mg m = বস্তুর ভর (সব জায়গায় একই থাকে)।",
+    "explanation": "Earth’s effective gravity, and therefore an object’s weight, is greatest near the poles.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 176; not an official BPSC publication.",
     "verified": true
   },
@@ -2056,7 +2023,7 @@ export const fiftiethBcsQuestions = [
       "গড়াই ও ধলেশ্বরী"
     ],
     "correctOptionIndex": 3,
-    "explanation": "বাংলাদেশের পদ্মা নদীর শাখা - গড়াই।",
+    "explanation": "The answer key pairs the Gorai and Dhaleshwari with the Padma–Jamuna river system.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 178; not an official BPSC publication.",
     "verified": true
   },
@@ -2065,7 +2032,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
     "topic": "ভৌত ভূগোল — হিমালয় পর্বতমালা",
-    "prompt": "এভারেস্ট শৃঙ্গের তিৰ্বতী ও চীনা নাম কী কী?",
+    "prompt": "এভারেস্ট শৃঙ্গের তিব্বতী ও চীনা নাম কী কী?",
     "options": [
       "দালাইলামা এবং চিংলু",
       "চোমোলাংমা এবং কোমোলাংমা",
@@ -2073,7 +2040,7 @@ export const fiftiethBcsQuestions = [
       "চোমোলাংমা এবং এলবার্গ"
     ],
     "correctOptionIndex": 1,
-    "explanation": "Chomolungma এবং Qomolangma হলো একটাই তিব্বতী নামের ভিন্ন ইংরেজি রোমানাইজেশন, যার অর্থ \"বিশ্বের দেবী মা\"। চীনারা ডাকে Qomolangma যা হলো চীনা পিনইন (pinyin) এর প্রতিবর্ণকরণ।",
+    "explanation": "Chomolungma and Qomolangma are the Tibetan and Chinese romanized names given in the answer key for Everest.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 180; not an official BPSC publication.",
     "verified": true
   },
@@ -2087,10 +2054,10 @@ export const fiftiethBcsQuestions = [
       "উদ্ধার",
       "পুনর্বাসন",
       "পুনর্গঠন",
-      "প্রস্ততি"
+      "প্রস্তুতি"
     ],
     "correctOptionIndex": 3,
-    "explanation": "দুর্যোগ ব্যবস্থাপনার প্রথম ধাপ প্রস্তুতি। পূর্ব প্রস্ততি (Preparedness): পদক্ষেপ গ্রহণ করা হয়, সেগুলোকে পূর্ব প্রস্তুতি বলে।",
+    "explanation": "Preparedness is a pre-disaster phase that includes planning, warnings, training and readiness to respond.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 181; not an official BPSC publication.",
     "verified": true
   },
@@ -2107,7 +2074,7 @@ export const fiftiethBcsQuestions = [
       "কলোরাডো লাইন"
     ],
     "correctOptionIndex": 2,
-    "explanation": "কারমান লাইন হলো পৃথিবীর বায়ুমণ্ডতল এবং মহাশূন্যের মধ্যে কাল্পনিক সীমারেখা। এটি সমুদ্রপৃষ্ঠ থেকে প্রায় ৮০ থেকে ১০০ কিলোমিটার (৫০ থেকে ৬২ মাইল) উপরে অবস্থিত।",
+    "explanation": "The Kármán line is a commonly used boundary between the atmosphere and outer space.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 183; not an official BPSC publication.",
     "verified": true
   },
@@ -2116,7 +2083,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা",
     "topic": "দুর্যোগ ব্যবস্থাপনা — ঘূর্ণিঝড়",
-    "prompt": "ঘূর্ণিঝড়, 'সিডর' ও 'আইলা' বাংলাদেশে আঘাত হানে ____ এবং সালে।",
+    "prompt": "ঘূর্ণিঝড়, 'সিডর' ও 'আইলা' বাংলাদেশে আঘাত হানে _____ এবং _____ সালে।",
     "options": [
       "২০০৭, ২০০৮",
       "২০০৮, ২০০৯",
@@ -2124,7 +2091,7 @@ export const fiftiethBcsQuestions = [
       "২০০৭, ২০০৬"
     ],
     "correctOptionIndex": 2,
-    "explanation": "ঘূর্ণিঝড় 'সিডর' ও 'আইলা' বাংলাদেশে আঘাত হানে ২০০৭ এবং ২০০৯ সালে।",
+    "explanation": "Cyclone Sidr struck Bangladesh in 2007 and Aila in 2009.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 185; not an official BPSC publication.",
     "verified": true
   },
@@ -2133,15 +2100,15 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "নৈতিকতা, মূল্যবোধ ও সু-শাসন",
     "topic": "সুশাসন — সংজ্ঞা ও বৈশিষ্ট্য",
-    "prompt": "সুশাসন কোন্‌ বিষয়টির প্রতিশ্রুতি দেয়?",
+    "prompt": "সুশাসন কোন্ বিষয়টির প্রতিশ্রুতি দেয়?",
     "options": [
       "শুধুমাত্র কঠোর আইন প্রয়োগের",
       "রাজনৈতিক প্রাধান্য ও প্রশাসনিক নিয়ন্ত্রনের",
-      "সংস্কার ছাড়া এঁতিহ্য সংরক্ষণের",
+      "সংস্কার ছাড়া ঐতিহ্য সংরক্ষণের",
       "স্বচ্ছতা, জবাবদিহিতা ও নৈতিক নেতৃত্বের"
     ],
     "correctOptionIndex": 3,
-    "explanation": "সুশাসন যে বিষয়টির প্রতিশ্রুতি দেয় - স্বচ্ছতা, জবাবদিহিতা ও নৈতিক নেতৃত্বের সুশাসন: শব্দের ইংরেজি প্রতিশব্দ হচ্ছে Good Governance | সুশাসন (Good Governance) অর্থ হচ্ছে নির্ভুল, দক্ষ ও কার্যকরী শাসন।",
+    "explanation": "The answer describes good governance through transparency, accountability and ethical leadership.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 186; not an official BPSC publication.",
     "verified": true
   },
@@ -2154,11 +2121,11 @@ export const fiftiethBcsQuestions = [
     "options": [
       "নৈতিক নীতি, নিয়ম ও রাজনৈতিক নির্দেশ মানা",
       "নৈতিক নীতি, স্বচ্ছতা ও সামাজিক দায়বদ্ধতা",
-      "স্তরবিন্যাস, স্বচ্ছতা ও এঁতিহ্য",
+      "স্তরবিন্যাস, স্বচ্ছতা ও ঐতিহ্য",
       "নৈতিকতা ছাড়া প্রশাসনিক দক্ষতা"
     ],
     "correctOptionIndex": 1,
-    "explanation": "মূল্যবোধ ও শাসনের মধ্যে সম্পর্ক হলো - নৈতিক নীতি, স্বচ্ছতা ও সামাজিক দায়বদ্ধতা। মূল্যবোধ: 4 হলো মানুষের আচরণের সামাজিক মাপকাঠি এবং আচরণ পরিচালনাকারী নীতি ও মানদণ্ড।",
+    "explanation": "The selected option links governance with ethical principles, transparency and social responsibility.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 187; not an official BPSC publication.",
     "verified": true
   },
@@ -2171,11 +2138,11 @@ export const fiftiethBcsQuestions = [
     "options": [
       "ঘন ঘন আইনের সংস্কার",
       "নিয়মিত বেতন বৃদ্ধি",
-      "নৈতিক শিক্ষা ও প্রাতিষ্ঠানিক শিক্ষার s",
+      "নৈতিক শিক্ষা ও প্রাতিষ্ঠানিক শিক্ষার সমন্নয়",
       "আমলাতান্ত্রিক নিয়ন্ত্রণ বৃদ্ধি"
     ],
     "correctOptionIndex": 2,
-    "explanation": "শাসন ব্যবস্থায় মূল্যবোধ প্রাতিষ্ঠানিক করার সবচেয়ে কার্যকর কৌশল নৈতিক শিক্ষা ও প্রাতিষ্ঠানিক শিক্ষার সমল্নয়।",
+    "explanation": "The selected approach combines ethical education with institutional practices to embed values in governance.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 188; not an official BPSC publication.",
     "verified": true
   },
@@ -2187,12 +2154,12 @@ export const fiftiethBcsQuestions = [
     "prompt": "জীবনের তিনটি শ্রেষ্ঠ মূল্যবোধ কী কী?",
     "options": [
       "সম্পদ, ক্ষমতা ও সদগূন",
-      "সত্য, আনন্দ ও সদগুন",
-      "সত্য, সুন্দর ও সদপ্ডন",
+      "সত্য, আনন্দ ও সদগূন",
+      "সত্য, সুন্দর ও সদগুন",
       "আনন্দ, বিবেক ও সাহস"
     ],
     "correctOptionIndex": 2,
-    "explanation": "জীবনের তিনটি শ্রেষ্ঠ মূল্যবোধ হলো সত্য, সুন্দর ও সদগুন। জীবনের শ্রেষ্ঠ মূল্যবোধ: মূল্যবোধ সততা ও সৎ হতে উৎসারিত একটি স্বীয় প্রত্যয়- যা ব্যক্তিকে মানবিকবোধে উজ্জীবিত করে।",
+    "explanation": "The answer key gives truth, beauty and goodness as three major human values.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 189; not an official BPSC publication.",
     "verified": true
   },
@@ -2201,7 +2168,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "নৈতিকতা, মূল্যবোধ ও সু-শাসন",
     "topic": "মূল্যবোধ — সাংস্কৃতিক মূল্যবোধ",
-    "prompt": "সাংস্কৃতিক মূল্যবোধগুলো বেশি উদ্ভূত হয় 'সামাজিক ____' থেকে।",
+    "prompt": "সাংস্কৃতিক মূল্যবোধগুলো বেশি উদ্ভূত হয় 'সামাজিক ______' থেকে।",
     "options": [
       "আচরন",
       "বৈষম্য",
@@ -2209,7 +2176,7 @@ export const fiftiethBcsQuestions = [
       "নীতি"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সাংস্কৃতিক মূল্যবোধগুলো বেশি উদ্ভুত হয় সামাজিক প্রথা থেকে। মূল্যবোধ: মূল্যবোধ মানুষের মনস্তম্ত্বের সাথে সম্পর্কিত।",
+    "explanation": "Cultural values are transmitted through social customs and traditions.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 190; not an official BPSC publication.",
     "verified": true
   },
@@ -2218,7 +2185,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "নৈতিকতা, মূল্যবোধ ও সু-শাসন",
     "topic": "সুশাসন — দুর্বল শাসনের প্রভাব",
-    "prompt": "কোনটি সুশাসনের অনুপস্থিতিতে সমাজ যে ‘hidden ০০১৮ বহন করে তার উৎকৃষ্ট উদাহরন?",
+    "prompt": "কোনটি সুশাসনের অনুপস্থিতিতে সমাজ যে ‘hidden cost’ বহন করে তার উৎকৃষ্ট উদাহরন?",
     "options": [
       "কর আদায়ের হার বৃদ্ধি",
       "মেধা পাচার",
@@ -2226,7 +2193,7 @@ export const fiftiethBcsQuestions = [
       "রপ্তানি আয় বৃদ্ধি"
     ],
     "correctOptionIndex": 1,
-    "explanation": "সুশাসনের অনুপস্থিতিতে সমাজ যে ‘hidden ০০০০ বহন করে, তার অন্যতম একটি উৎকৃষ্ট উদাহরণ হলো মেধা পাচার।",
+    "explanation": "Brain drain is an example of a hidden social cost associated with poor governance.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 191; not an official BPSC publication.",
     "verified": true
   },
@@ -2243,7 +2210,7 @@ export const fiftiethBcsQuestions = [
       "কোনোটিই নয়"
     ],
     "correctOptionIndex": 2,
-    "explanation": "“বিশ্বব্যাংক বর্ণিত সুশাসন সূচক” বলতে সাধারণত Worldwide Governance Indicators (WGI)-4% মূল সূচক-মান (governance estimate) বোঝানো হয়। এই স্কেলে কোনো দেশের সূচক 0.",
+    "explanation": "A WGI estimate of 0 is around the midpoint of its −2.5 to +2.5 scale, hence the exam key’s ‘moderate’ classification.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 192; not an official BPSC publication.",
     "verified": true
   },
@@ -2252,7 +2219,7 @@ export const fiftiethBcsQuestions = [
     "examTrack": "BCS",
     "subject": "নৈতিকতা, মূল্যবোধ ও সু-শাসন",
     "topic": "গণতন্ত্র — কার্যকারিতা ও অগ্রাধিকার",
-    "prompt": "গণতান্ত্রিক ব্যবস্থার ফলগ্রসূতার জন্য অগ্রাধিকার পাবে ____।",
+    "prompt": "গণতান্ত্রিক ব্যবস্থার ফলপ্রসূতার জন্য অগ্রাধিকার পাবে _____।",
     "options": [
       "আইনসমূহ",
       "টাকা",
@@ -2260,7 +2227,7 @@ export const fiftiethBcsQuestions = [
       "অবকাঠামোগত সুবিধাসমূহ"
     ],
     "correctOptionIndex": 2,
-    "explanation": "গণতান্ত্রিক ব্যবস্থার ফল্রসূতার জন্য অগ্রাধিকার পাবে গুণগত শিক্ষা। গণতান্ত্রিক ব্যবস্থা: গণতন্ত্রের অর্থ হল জনগণের শাসন।",
+    "explanation": "The exam key prioritizes quality education as a foundation for effective democratic participation.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 193; not an official BPSC publication.",
     "verified": true
   },
@@ -2277,7 +2244,7 @@ export const fiftiethBcsQuestions = [
       "রাজনৈতিক দ্বন্দ দূর করে"
     ],
     "correctOptionIndex": 1,
-    "explanation": "টেকসই উন্নয়নের জন্য সুশাসন অপরিহার্য, কারণ এটি অর্থনৈতিক প্রবৃদ্ধি ও সামাজিক ন্যায়ের ভারসাম্য রক্ষা করে।",
+    "explanation": "Good governance supports sustainable development by balancing economic growth with social justice.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 194; not an official BPSC publication.",
     "verified": true
   },
@@ -2294,7 +2261,7 @@ export const fiftiethBcsQuestions = [
       "এটি কেবল অর্থনৈতিক প্রবৃদ্ধিকে অগ্রাধিকার দেয়"
     ],
     "correctOptionIndex": 2,
-    "explanation": "সুশাসনের আদর্শকে সবচেয়ে ভালোভাবে প্রকাশ করে- এটি নৈতিক মানদন্ড ও জনস্বার্থ দ্বারা পরিচালিত | সুশাসনের আদর্শ; সুশাসনের মূল আদর্শ হলো এটি নৈতিক মানদণ্ড ও জনস্বার্থ দ্বারা পরিচালিত সুশাসন স্বচ্ছতা, জবাবদিহিতা, আইনের শাসন, অংশগ্রহণ এবং ন্যায়পরায়ণতার মাধ্যমে সমাজ ও রাষ্ট্রের সামগ্রিক কল্যাণ নিশ্চিত করে।",
+    "explanation": "The answer emphasizes ethical standards and public interest as foundations of good governance.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 195; not an official BPSC publication.",
     "verified": true
   },
@@ -2311,7 +2278,7 @@ export const fiftiethBcsQuestions = [
       "প্রযুক্তির অভাব"
     ],
     "correctOptionIndex": 2,
-    "explanation": "দুর্বল শাসন ব্যবস্থায় উন্নয়ন প্রকল্প ব্যর্থ হয় কারণ সিদ্ধান্ত গ্রহণে স্বচ্ছতা ও সততার অভাব।",
+    "explanation": "Lack of transparent and honest decision-making can undermine development projects.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 196; not an official BPSC publication.",
     "verified": true
   },
@@ -2328,7 +2295,7 @@ export const fiftiethBcsQuestions = [
       "গোপনীয়তা"
     ],
     "correctOptionIndex": 1,
-    "explanation": "ও সাধারনের দৃষ্টিতে মূল্যবোধ সম্পন্ন শাসন ব্যবস্থার বৈশিষ্ট্য - নাগরিকের অংশগ্রহণ। মূল্যবোধ: ধ ব্যক্তির এমন কতিপয় ব্যক্তিগত বিশ্বাস, বৈশিষ্ট্য বা মানবিক গুণাবলি যা তার আচরণের মান বা আদর্শ হিসেবে বিবেচিত হয়ে থাকে।",
+    "explanation": "Citizen participation is a feature of values-based governance from the public’s perspective.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 197; not an official BPSC publication.",
     "verified": true
   },
@@ -2345,7 +2312,7 @@ export const fiftiethBcsQuestions = [
       "উপরের সবগুলো"
     ],
     "correctOptionIndex": 2,
-    "explanation": "স্বচ্ছতা সু-শাসন সম্পর্কে নাগরিকদের ধারণা উন্নত ও স্বচ্ছ করে কারণ এটি জনগনের নজরদারি ও সচেতন মূল্যায়নের জন্য সুযোগ দেয়। সুশাসন ও স্বচ্ছতা: স্বচ্ছতা সুশাসনের একটি মুল স্তম্ভ।",
+    "explanation": "Transparency enables public oversight and informed evaluation of government actions.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 199; not an official BPSC publication.",
     "verified": true
   },
@@ -2357,13 +2324,51 @@ export const fiftiethBcsQuestions = [
     "prompt": "কোনটি মূল্যবোধের সারসত্তাকে প্রতিফলিত করে?",
     "options": [
       "কর্তৃপক্ষ কর্তৃক আরোপিত নিয়ম",
-      "নৈতিক নির্দেশ ছাড়া প্রথা ও এঁতিহ্য",
+      "নৈতিক নির্দেশ ছাড়া প্রথা ও ঐতিহ্য",
       "নৈতিক আচরন নির্দেশক বিশ্বাস ও নীতি",
       "সামাজিক শৃংখলার আইনি বাধ্যবাধকতা"
     ],
     "correctOptionIndex": 2,
-    "explanation": "মূল্যবোধের সারসত্তাকে প্রতিফলিত করে - নৈতিক আচরন নির্দেশক বিশ্বাস ও নীতি। মূল্যবোধ: ধ হলো মানুষের অন্তর্নিহিত বিশ্বাস, আদর্শ ও নৈতিক নীতিমালা, যা তার আচরণ, সিদ্ধান্ত ও জীবনদৃষ্টিকে পরিচালিত করে।",
+    "explanation": "Values are beliefs and principles that guide ethical conduct.",
     "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 200; not an official BPSC publication.",
+    "verified": true
+  }
+];
+
+// Preserved for editorial review; do not spread into the active learner seed.
+export const fiftiethBcsReviewQuestions = [
+  {
+    "id": "bcs-50th-141",
+    "examTrack": "BCS",
+    "subject": "বাংলাদেশ বিষয়াবলি",
+    "topic": "নাগরিক অধিকার — সংবাদপত্রের স্বাধীনতা",
+    "prompt": "সংবাদপত্রের স্বাধীনতা কোন্ ধরনের অধিকার?",
+    "options": [
+      "ব্যাক্তিগত",
+      "সামাজিক",
+      "রাষ্ট্রীয়",
+      "নীতিগত"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "The supplied exam key classifies freedom of the press as a social right; this taxonomy may depend on the textbook’s classification.",
+    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 141; not an official BPSC publication. Compare the supplied classification with Constitution of Bangladesh, Part III, Article 39: https://bdlaws.minlaw.gov.bd/act-367/section-24587.html",
+    "verified": true
+  },
+  {
+    "id": "bcs-50th-150",
+    "examTrack": "BCS",
+    "subject": "বাংলাদেশ বিষয়াবলি",
+    "topic": "সংবিধান — সংবিধানের রক্ষাকর্তা",
+    "prompt": "বাংলাদেশের সংবিধানের রক্ষাকর্তা কে?",
+    "options": [
+      "প্রধান বিচারপতি",
+      "প্রধানমন্ত্রী",
+      "সেনাবাহিনী প্রধান",
+      "রাষ্ট্রপতি"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "The expected exam answer is the Chief Justice, who heads the Supreme Court; strictly, the Supreme Court is the institution described as guardian of the Constitution.",
+    "sourceNote": "PROSTUTI team-verified by user confirmation; supplied 50th_BCS_Preliminary_200_Questions.docx / LiveMCQ, question 150; not an official BPSC publication. Institutional wording cross-check: Supreme Court of Bangladesh Annual Report 2023, https://supremecourt.gov.bd/resources/contents/Annual_Report_2023.pdf",
     "verified": true
   }
 ];

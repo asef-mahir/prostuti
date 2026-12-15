@@ -99,6 +99,17 @@
   margin-top: 34px;
 }
 
+.topicSection {
+  scroll-margin-top: 24px;
+}
+
+.topicHint {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .sectionHeading {
   display: flex;
   align-items: end;
@@ -146,7 +157,9 @@
 
 .subjectCard:hover:not(:disabled) {
   transform: translateY(-1px);
-  border-color: #b6c9b8;
+  border-color: #a6bf77;
+  background: #f8faef;
+  box-shadow: inset 3px 0 #a6bf77;
 }
 
 .subjectActive {
@@ -167,6 +180,12 @@
 .moreButton:focus-visible {
   outline: 3px solid #a6c85d;
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subjectCard {
+    transition: none;
+  }
 }
 
 .subjectNumber {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BCS_PRELIMINARY_SYLLABUS_URL } from "../../lib/questions/bcs-syllabus.js";
 import styles from "./prepare.module.css";
@@ -10,6 +10,8 @@ export default function PrepareClient() {
   const [selectedSubject, setSelectedSubject] = useState("");
   const [catalogState, setCatalogState] = useState("loading");
   const [error, setError] = useState("");
+  const [topicRevealRequest, setTopicRevealRequest] = useState(0);
+  const topicHeadingRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -32,7 +34,6 @@ export default function PrepareClient() {
 
         const catalog = Array.isArray(result.subjects) ? result.subjects : [];
         setSubjects(catalog);
-        setSelectedSubject(catalog.find((subject) => subject.questionCount > 0)?.name ?? "");
         setCatalogState("ready");
       } catch (loadError) {
         if (cancelled) return;
@@ -50,9 +51,25 @@ export default function PrepareClient() {
   function chooseSubject(subject) {
     if (subject.questionCount === 0) return;
     setSelectedSubject(subject.name);
+    setTopicRevealRequest((request) => request + 1);
   }
 
   const activeSubject = subjects.find((subject) => subject.name === selectedSubject);
+
+  useEffect(() => {
+    if (topicRevealRequest === 0 || !activeSubject) return;
+
+    const heading = topicHeadingRef.current;
+    if (!heading) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      heading.focus({ preventScroll: true });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeSubject, topicRevealRequest]);
 
   return (
     <main className={styles.page}>
@@ -131,6 +148,8 @@ export default function PrepareClient() {
                     onClick={() => chooseSubject(subject)}
                     disabled={unavailable}
                     aria-pressed={active}
+                    aria-expanded={active}
+                    aria-controls={active ? "selected-topic-panel" : undefined}
                   >
                     <span className={styles.subjectNumber}>{String(index + 1).padStart(2, "0")}</span>
                     <strong>{subject.name}</strong>
@@ -139,18 +158,30 @@ export default function PrepareClient() {
                       <span aria-hidden="true"> · </span>
                       {unavailable ? "প্রশ্ন যোগ হচ্ছে" : `${subject.questionCount}টি প্রশ্ন`}
                     </span>
-                  </button>
-                );
-              })}
+                </button>
+              );
+            })}
             </div>
+            {!activeSubject && (
+              <p className={styles.topicHint} role="status">
+                টপিক দেখতে একটি বিষয় বেছে নিন।
+              </p>
+            )}
           </section>
 
           {activeSubject && activeSubject.questionCount > 0 && (
-            <section className={styles.topicSection} aria-labelledby="topic-title">
+            <section
+              className={styles.topicSection}
+              id="selected-topic-panel"
+              aria-labelledby="topic-title"
+              aria-live="polite"
+            >
               <div className={styles.sectionHeading}>
                 <div>
                   <p className={styles.eyebrow}>{activeSubject.name}</p>
-                  <h2 id="topic-title">কোন টপিক থেকে শুরু করবেন?</h2>
+                  <h2 id="topic-title" ref={topicHeadingRef} tabIndex={-1}>
+                    কোন টপিক থেকে শুরু করবেন?
+                  </h2>
                 </div>
                 <span className={styles.totalCount}>{activeSubject.questionCount}টি প্রশ্ন</span>
               </div>

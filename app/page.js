@@ -57,7 +57,7 @@ export default function Home() {
             </a>
           </div>
           <p className={styles.heroFootnote}>
-            বর্তমানে BCS প্রিলিমিনারির ১০টি বিষয়েই ১৬১টি যাচাইকৃত প্রশ্ন আছে।
+            বর্তমানে BCS প্রিলিমিনারির ১০টি বিষয়েই ১৫৯টি যাচাইকৃত প্রশ্ন আছে।
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export default function Home() {
           </div>
           <p className={styles.cardLabel}>বাংলাদেশ বিষয়াবলি</p>
           <div className={styles.questionCount}>
-            <strong>১২</strong>
+            <strong>১১</strong>
             <span>টি টপিক<br />সংবিধান · সুন্দরবন · অর্থনীতি</span>
           </div>
           <div className={styles.cardDivider} />
@@ -121,7 +121,7 @@ export default function Home() {
           <article className={`${styles.coverageCard} ${styles.availableCard}`}>
             <span className={styles.coverageTag}>এখন অনুশীলন করুন</span>
             <h3>বাংলাদেশ বিষয়াবলি</h3>
-            <p>৪০টি যাচাইকৃত প্রশ্ন</p>
+            <p>৩৮টি যাচাইকৃত প্রশ্ন</p>
             <div className={styles.topicTags}>
               <span>সংবিধান</span>
               <span>সুন্দরবন</span>

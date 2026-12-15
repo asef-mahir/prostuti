@@ -35,16 +35,17 @@ test("BCS catalog follows the official 10-subject, 200-mark preliminary structur
   assert.equal(catalog.length, 10);
   assert.deepEqual(
     catalog.map(({ questionCount }) => questionCount),
-    [25, 16, 40, 20, 6, 16, 9, 5, 10, 14],
+    [25, 16, 38, 20, 6, 16, 9, 5, 10, 14],
   );
-  assert.equal(catalog.reduce((total, subject) => total + subject.questionCount, 0), 161);
+  assert.equal(catalog.reduce((total, subject) => total + subject.questionCount, 0), 159);
   assert.equal(catalog[2].name, "বাংলাদেশ বিষয়াবলি");
   assert.equal(catalog[2].marks, 30);
   const bangladeshTopics = new Map(catalog[2].topics.map(({ topic, questionCount }) => [topic, questionCount]));
   assert.equal(bangladeshTopics.get("সুন্দরবন"), 5);
-  assert.equal(bangladeshTopics.get("সংবিধান"), 18);
+  assert.equal(bangladeshTopics.get("সংবিধান"), 17);
   assert.equal(bangladeshTopics.get("বাংলাদেশের অর্থনীতি"), 6);
   assert.equal(bangladeshTopics.get("কৃষি"), 2);
+  assert.equal(bangladeshTopics.has("নাগরিক অধিকার"), false);
   assert.equal(bangladeshTopics.has("৫০তম BCS"), false);
 
   const internationalTopics = new Map(catalog[3].topics.map(({ topic, questionCount }) => [topic, questionCount]));

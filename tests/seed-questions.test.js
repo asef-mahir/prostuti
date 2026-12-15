@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { seedQuestions } from "../data/seed-questions.js";
-import { fiftiethBcsOmittedQuestionNumbers } from "../data/seed-50th-bcs-questions.js";
+import {
+  fiftiethBcsOmittedQuestionNumbers,
+  fiftiethBcsReviewQuestionNumbers,
+  fiftiethBcsReviewQuestions,
+} from "../data/seed-50th-bcs-questions.js";
 
-test("the BCS seed bank has 161 verified questions", () => {
-  assert.equal(seedQuestions.length, 161);
-  assert.equal(new Set(seedQuestions.map((question) => question.id)).size, 161);
+test("the active BCS seed bank has 159 verified questions", () => {
+  assert.equal(seedQuestions.length, 159);
+  assert.equal(new Set(seedQuestions.map((question) => question.id)).size, 159);
 
   for (const question of seedQuestions) {
     assert.equal(question.examTrack, "BCS");
@@ -19,13 +23,13 @@ test("the BCS seed bank has 161 verified questions", () => {
     assert.equal(question.verified, true);
 
     if (question.id.startsWith("bcs-50th-")) {
-      assert.match(question.sourceNote, /team-verified by user confirmation/);
+      assert.match(question.sourceNote, /team-verified by user confirmation|User-finalized/);
     } else {
       assert.match(question.sourceNote, /https?:\/\//);
     }
   }
 
-  assert.equal(seedQuestions.filter((question) => question.verified).length, 161);
+  assert.equal(seedQuestions.filter((question) => question.verified).length, 159);
   assert.equal(seedQuestions.filter((question) => !question.verified).length, 0);
 });
 
@@ -43,28 +47,98 @@ test("the new international-affairs and science questions use confirmed sources 
   assert.match(virus.sourceNote, /https:\/\/openstax\.org\/books\/microbiology\/pages\/6-1-viruses/);
 });
 
-test("the 50th BCS import contains the 139 team-confirmed questions and omits the 61 flagged items", () => {
+test("the active 50th BCS seed has 137 retained questions, omits 61 flagged items, and parks Q141/Q150", () => {
   const fiftiethBcsQuestions = seedQuestions.filter((question) => question.id.startsWith("bcs-50th-"));
   const questionsById = new Map(fiftiethBcsQuestions.map((question) => [question.id, question]));
   const omittedNumbers = new Set(fiftiethBcsOmittedQuestionNumbers);
+  const reviewNumbers = new Set(fiftiethBcsReviewQuestionNumbers);
+  const reviewQuestionsById = new Map(fiftiethBcsReviewQuestions.map((question) => [question.id, question]));
 
   assert.equal(fiftiethBcsOmittedQuestionNumbers.length, 61);
-  assert.equal(fiftiethBcsQuestions.length, 139);
+  assert.equal(fiftiethBcsReviewQuestionNumbers.length, 2);
+  assert.equal(fiftiethBcsQuestions.length, 137);
+  assert.equal(fiftiethBcsReviewQuestions.length, 2);
   assert.ok(fiftiethBcsQuestions.every(({ topic }) => !topic.includes("৫০তম BCS")));
   for (let number = 1; number <= 200; number += 1) {
     const question = questionsById.get(`bcs-50th-${String(number).padStart(3, "0")}`);
-    if (omittedNumbers.has(number)) {
+    if (omittedNumbers.has(number) || reviewNumbers.has(number)) {
       assert.equal(question, undefined, `flagged question ${number} should be omitted`);
     } else {
       assert.ok(question, `missing retained question ${number}`);
       assert.equal(question.verified, true);
     }
   }
+  assert.deepEqual(
+    fiftiethBcsReviewQuestionNumbers.map((number) => `bcs-50th-${String(number).padStart(3, "0")}`),
+    ["bcs-50th-141", "bcs-50th-150"],
+  );
+  assert.ok(fiftiethBcsReviewQuestions.every(({ verified }) => verified));
+  assert.equal(reviewQuestionsById.size, 2);
 
   assert.equal(questionsById.get("bcs-50th-110").correctOptionIndex, 3);
 
   const narration = questionsById.get("bcs-50th-031");
   assert.match(narration.prompt, /Helena said, “I took the laptop home with me\.”/);
   assert.equal(narration.options[narration.correctOptionIndex], "Helena said that she had taken the laptop home with her.");
-  assert.match(narration.explanation, /“I” becomes “she”/);
+  assert.match(narration.explanation, /“I” and “me” change to “she” and “her”/);
+
+  const transitiveIntransitive = questionsById.get("bcs-50th-060");
+  assert.equal(transitiveIntransitive.prompt, "Which of the following verbs can function as both transitive and intransitive?");
+  assert.deepEqual(transitiveIntransitive.options, ["sleep", "arrive", "break", "die"]);
+  assert.equal(transitiveIntransitive.options[transitiveIntransitive.correctOptionIndex], "break");
+  assert.match(transitiveIntransitive.explanation, /She broke the glass.*The glass broke/);
+
+  const puthi = questionsById.get("bcs-50th-029");
+  assert.deepEqual(puthi.options, ["ভারত চন্দ্র রায়", "কাজী দৌলত", "আবদুল হাকিম", "ফকির গরীবুল্লাহ"]);
+  assert.equal(puthi.options[puthi.correctOptionIndex], "ফকির গরীবুল্লাহ");
+
+  const percipience = questionsById.get("bcs-50th-040");
+  assert.equal(percipience.options[percipience.correctOptionIndex], "dullness");
+  const crepuscular = questionsById.get("bcs-50th-046");
+  assert.equal(crepuscular.options[crepuscular.correctOptionIndex], "twilit");
+
+  const mirror = questionsById.get("bcs-50th-093");
+  assert.match(mirror.prompt, /৪ সেকেন্ড/);
+  assert.equal(mirror.options[mirror.correctOptionIndex], "৮০ সেমি");
+
+  const mRNA = questionsById.get("bcs-50th-119");
+  assert.match(mRNA.prompt, /mRNA/);
+  assert.match(mRNA.options[mRNA.correctOptionIndex], /তৈরির নির্দেশ দেয়/);
+
+  const cop1 = questionsById.get("bcs-50th-159");
+  assert.equal(cop1.options[cop1.correctOptionIndex], "বার্লিন");
+  assert.match(cop1.sourceNote, /https:\/\/unfccc\.int\/conference\/berlin-climate-change-conference-march-1995/);
+
+  const wordOrigins = questionsById.get("bcs-50th-019");
+  assert.equal(wordOrigins.options[wordOrigins.correctOptionIndex], "আরবি");
+  assert.match(wordOrigins.explanation, /বাংলা একাডেমির আধুনিক বাংলা অভিধান/);
+  const laundering = questionsById.get("bcs-50th-126");
+  assert.match(laundering.prompt, /বাণিজ্যভিত্তিক মুদ্রাপাচার/);
+  assert.equal(laundering.options[laundering.correctOptionIndex], "আয়কর ফাঁকি দেওয়া");
+  const militaryCourt = questionsById.get("bcs-50th-132");
+  assert.match(militaryCourt.prompt, /সাধারণ আদালতে/);
+  assert.equal(militaryCourt.options[militaryCourt.correctOptionIndex], "সামরিক আদালত");
+  assert.match(militaryCourt.explanation, /১৩৩ ধারায়/);
+  const varieties = questionsById.get("bcs-50th-145");
+  assert.match(varieties.prompt, /১৯৭০-এর দশকে অবমুক্ত/);
+  assert.equal(varieties.options[varieties.correctOptionIndex], "ব্রি-শাইল, বলাকা");
+  assert.match(varieties.explanation, /কম ফলনশীল জাত এবং বর্তমানে চাষের জন্য অনুমোদিত নয়/);
+
+  const bangladeshAffairs = seedQuestions.find(({ id }) => id === "bcs-50th-126");
+  assert.match(bangladeshAffairs.prompt, /বাণিজ্যভিত্তিক মুদ্রাপাচার/);
+  const pressFreedom = reviewQuestionsById.get("bcs-50th-141");
+  const constitutionalGuardian = reviewQuestionsById.get("bcs-50th-150");
+  assert.equal(pressFreedom.verified, true);
+  assert.equal(constitutionalGuardian.verified, true);
+
+  const equalPerimeter = questionsById.get("bcs-50th-082");
+  assert.match(equalPerimeter.prompt, /বর্গ নয় এমন আয়তক্ষেত্র/);
+  assert.equal(equalPerimeter.options[equalPerimeter.correctOptionIndex], "বর্গক্ষেত্রের ক্ষেত্রফল আয়তক্ষেত্রের চেয়ে বেশী");
+
+  const knownOcrArtifacts = /5310|\b016\b|০75|Common ৮৮৮|hidden ০০১৮|D ®|Ivemcg|Marinerwas|As You Like 10|What 15|AT Trojan|TSN/;
+  for (const question of fiftiethBcsQuestions) {
+    for (const text of [question.prompt, ...question.options, question.explanation]) {
+      assert.doesNotMatch(text, knownOcrArtifacts, `known OCR artifact remains in ${question.id}`);
+    }
+  }
 });
