@@ -77,6 +77,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Open a selected topic on its own scrollable question page
 - [x] Render selectable MCQs and check one submitted answer at a time, without timer or overall score
 - [x] Return correctness, explanation, and source only after that question is submitted; allow per-question collapse, not global reveal
+- [x] Rotate question order for topics larger than one page; preserve the visit's order across pages without repeats; keep small topics unchanged
+- [x] Validate rotation cursors and verify no answer keys are included in topic-list responses
 
 ### Milestone 2 — Saved questions
 - [x] Add per-user saved-question persistence with unique user/question pairs and additive migration
@@ -112,6 +114,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Push the landing-page update; Vercel now shows 277 total questions, 59 Bangladesh-affairs, 55 international-affairs/science, and 163 across the other subjects
 - [x] Confirm shared Supabase has 277 verified BCS rows plus 2 inactive review rows; Vercel's anonymous preparation page correctly requires sign-in (401 from the protected catalog API)
 - [x] Validate content import and catalog coverage (69 tests pass; lint and production build pass)
+- [x] Add rotation regression tests for fresh visits, no-repeat pagination, and small topics (71 tests; lint and production build pass)
+- [ ] Push the topic-rotation change and confirm the production deployment is live
 
 ## Current handoff status — 16 Dec 2026
 Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. Vercel now serves the updated landing disclosure. Its question catalog is protected and requires sign-in; an anonymous browser receives the expected 401, so the team should confirm the topic list while signed in.

@@ -3,7 +3,10 @@ import { hasPracticeAccess } from "../../../lib/auth/practice-access.js";
 import { getSessionUserId } from "../../../lib/auth/session.js";
 import { prisma } from "../../../lib/prisma.js";
 import { getQuestionTopicGroup } from "../../../lib/questions/bcs-syllabus.js";
-import { listVerifiedTopicQuestions } from "../../../lib/questions/question-list.js";
+import {
+  isValidQuestionCursor,
+  listVerifiedTopicQuestions,
+} from "../../../lib/questions/question-list.js";
 
 const NO_STORE = { "Cache-Control": "no-store" };
 const MAX_PAGE_SIZE = 20;
@@ -34,7 +37,7 @@ export async function GET(request) {
     !subject || subject.length > MAX_FILTER_LENGTH ||
     !topicGroup || topicGroup.length > MAX_FILTER_LENGTH ||
     limit === null ||
-    (after !== null && !/^[A-Za-z0-9_-]{1,100}$/.test(after))
+    (after !== null && !isValidQuestionCursor(after))
   ) {
     return Response.json({ error: "Invalid question filters." }, { status: 400, headers: NO_STORE });
   }

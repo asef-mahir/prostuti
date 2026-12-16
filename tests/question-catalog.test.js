@@ -6,7 +6,11 @@ import {
   buildBcsQuestionCatalog,
   getQuestionTopicGroup,
 } from "../lib/questions/bcs-syllabus.js";
-import { listVerifiedTopicQuestions } from "../lib/questions/question-list.js";
+import {
+  isValidQuestionCursor,
+  listVerifiedTopicQuestions,
+  orderQuestionsForVisit,
+} from "../lib/questions/question-list.js";
 
 function groupSeedTopics(questions) {
   const rows = new Map();
@@ -73,9 +77,30 @@ test("topic labels group into browsable topics without changing source labels", 
   assert.equal(getQuestionTopicGroup("English Literature — Romantic Poetry"), "English Literature");
 });
 
-test("verified topic listing paginates and selects no answer or explanation fields", async () => {
-  let query;
-  let savedQuery;
+test("question visit ordering stays stable per seed and changes for a fresh visit", () => {
+  const questions = Array.from({ length: 12 }, (_, index) => ({ id: `q-${index + 1}` }));
+  const firstSeed = "00000000000000000000000000000000";
+  const secondSeed = "ffffffffffffffffffffffffffffffff";
+  const firstOrder = orderQuestionsForVisit(questions, firstSeed).map(({ id }) => id);
+  const secondOrder = orderQuestionsForVisit(questions, secondSeed).map(({ id }) => id);
+
+  assert.deepEqual(orderQuestionsForVisit(questions, firstSeed).map(({ id }) => id), firstOrder);
+  assert.notDeepEqual(secondOrder.slice(0, 10), firstOrder.slice(0, 10));
+  assert.equal(isValidQuestionCursor(`${firstSeed}_10`), true);
+  assert.equal(isValidQuestionCursor("q-10"), false);
+  assert.equal(isValidQuestionCursor(`${firstSeed}_0`), false);
+});
+
+test("verified topic listing rotates large topics and paginates without repeats or answer keys", async () => {
+  const queries = [];
+  const savedQueries = [];
+  const topicQuestions = Array.from({ length: 12 }, (_, index) => ({
+    id: `q-${String(index + 1).padStart(2, "0")}`,
+    subject: "বাংলাদেশ বিষয়াবলি",
+    prompt: `প্রশ্ন ${index + 1}`,
+    options: ["ক", "খ"],
+    topic: "সংবিধান — রাষ্ট্রভাষা",
+  }));
   const db = {
     question: {
       async groupBy() {
@@ -86,54 +111,95 @@ test("verified topic listing paginates and selects no answer or explanation fiel
         ];
       },
       async findMany(input) {
-        query = input;
-        return [
-          { id: "q-1", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ১", options: ["ক", "খ"], topic: "সংবিধান — রাষ্ট্রভাষা" },
-          { id: "q-2", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ২", options: ["ক", "খ"], topic: "সংবিধান — জাতীয় সংগীত" },
-          { id: "q-3", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ৩", options: ["ক", "খ"], topic: "সংবিধান — রাজধানী" },
-        ];
+        queries.push(input);
+        return topicQuestions;
       },
     },
     savedQuestion: {
       async findMany(input) {
-        savedQuery = input;
-        return [{ questionId: "q-2" }];
+        savedQueries.push(input);
+        return input.where.questionId.in.map((questionId) => ({ questionId }));
       },
     },
   };
 
-  const result = await listVerifiedTopicQuestions(db, {
+  const firstPage = await listVerifiedTopicQuestions(db, {
     userId: "user-7",
     subject: "বাংলাদেশ বিষয়াবলি",
     topicGroup: "সংবিধান",
-    limit: 2,
-    after: "q-0",
+    limit: 4,
   });
+  const secondPage = await listVerifiedTopicQuestions(db, {
+    userId: "user-7",
+    subject: "বাংলাদেশ বিষয়াবলি",
+    topicGroup: "সংবিধান",
+    limit: 4,
+    after: firstPage.nextCursor,
+  });
+  const thirdPage = await listVerifiedTopicQuestions(db, {
+    userId: "user-7",
+    subject: "বাংলাদেশ বিষয়াবলি",
+    topicGroup: "সংবিধান",
+    limit: 4,
+    after: secondPage.nextCursor,
+  });
+  const allPages = [...firstPage.questions, ...secondPage.questions, ...thirdPage.questions];
+  const allIds = allPages.map(({ id }) => id);
 
-  assert.equal(result.questions.length, 2);
-  assert.equal(result.nextCursor, "q-2");
-  assert.deepEqual(query.where, {
+  assert.equal(firstPage.questions.length, 4);
+  assert.match(firstPage.nextCursor, /^[a-f0-9]{32}_4$/);
+  assert.equal(secondPage.questions.length, 4);
+  assert.match(secondPage.nextCursor, /^[a-f0-9]{32}_8$/);
+  assert.equal(thirdPage.questions.length, 4);
+  assert.equal(thirdPage.nextCursor, null);
+  assert.equal(new Set(allIds).size, 12);
+  assert.deepEqual(queries[0].where, {
     examTrack: "BCS",
     verified: true,
     subject: "বাংলাদেশ বিষয়াবলি",
     topic: { in: ["সংবিধান — রাষ্ট্রভাষা", "সংবিধান — জাতীয় সংগীত"] },
-    id: { gt: "q-0" },
   });
-  assert.deepEqual(query.select, {
+  assert.deepEqual(queries[0].select, {
     id: true,
     subject: true,
     prompt: true,
     options: true,
     topic: true,
   });
-  assert.equal("correctOptionIndex" in result.questions[0], false);
-  assert.equal("explanation" in result.questions[0], false);
-  assert.equal(result.questions[0].isSaved, false);
-  assert.equal(result.questions[1].isSaved, true);
-  assert.deepEqual(savedQuery.where, {
+  assert.ok(allPages.every((question) => !("correctOptionIndex" in question) && !("explanation" in question)));
+  assert.ok(firstPage.questions.every(({ isSaved }) => isSaved));
+  assert.deepEqual(savedQueries[0].where, {
     userId: "user-7",
-    questionId: { in: ["q-1", "q-2"] },
+    questionId: { in: firstPage.questions.map(({ id }) => id) },
   });
+});
+
+test("small verified topics keep all questions in stable ID order without a rotation cursor", async () => {
+  const questions = [
+    { id: "q-1", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ১", options: ["ক", "খ"], topic: "সংবিধান — রাষ্ট্রভাষা" },
+    { id: "q-2", subject: "বাংলাদেশ বিষয়াবলি", prompt: "প্রশ্ন ২", options: ["ক", "খ"], topic: "সংবিধান — রাষ্ট্রভাষা" },
+  ];
+  const db = {
+    question: {
+      async groupBy() {
+        return [{ topic: "সংবিধান — রাষ্ট্রভাষা", _count: { _all: questions.length } }];
+      },
+      async findMany() {
+        return questions;
+      },
+    },
+    savedQuestion: { async findMany() { return []; } },
+  };
+
+  const result = await listVerifiedTopicQuestions(db, {
+    userId: "user-7",
+    subject: "বাংলাদেশ বিষয়াবলি",
+    topicGroup: "সংবিধান",
+    limit: 10,
+  });
+
+  assert.deepEqual(result.questions.map(({ id }) => id), ["q-1", "q-2"]);
+  assert.equal(result.nextCursor, null);
 });
 
 test("an empty verified topic returns an empty page without querying question details", async () => {
