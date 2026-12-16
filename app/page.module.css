@@ -44,6 +44,24 @@
   font-size: 13px;
 }
 
+.headerAction {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 15px;
+  border: 1px solid #dce6d7;
+  border-radius: 8px;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.headerAction:hover {
+  border-color: #a6bf77;
+  background: #f5f8ef;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -138,6 +156,91 @@
   margin-top: 16px;
   color: #79877e;
   font-size: 12px;
+}
+
+.homeIntro {
+  max-width: 680px;
+  padding: 82px 0 34px;
+}
+
+.homeIntro h1 {
+  margin-top: 18px;
+  color: var(--ink);
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.18;
+}
+
+.homeIntro > p:last-child {
+  max-width: 560px;
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.homeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 76px;
+}
+
+.homeAction {
+  position: relative;
+  display: block;
+  min-height: 174px;
+  padding: 23px 26px;
+  border: 1px solid #dce6d7;
+  border-radius: 13px;
+  background: var(--paper);
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.homeAction:hover {
+  transform: translateY(-2px);
+  border-color: #a6bf77;
+  background: #f8faef;
+}
+
+.homeAction:focus-visible,
+.headerAction:focus-visible {
+  outline: 3px solid #a6c85d;
+  outline-offset: 4px;
+}
+
+.homeActionNumber {
+  color: #86a05f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.homeActionTitle {
+  display: block;
+  margin-top: 17px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.homeActionDescription {
+  display: block;
+  max-width: 420px;
+  margin-top: 8px;
+  padding-right: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.homeActionArrow {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  color: var(--green);
+  font-size: 20px;
 }
 
 .heroCard {
@@ -430,6 +533,30 @@
 
   .headerNote {
     font-size: 11px;
+  }
+
+  .headerAction {
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .homeIntro {
+    padding: 58px 0 26px;
+  }
+
+  .homeIntro > p:last-child {
+    font-size: 14px;
+  }
+
+  .homeGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 56px;
+  }
+
+  .homeAction {
+    min-height: 150px;
+    padding: 20px;
   }
 
   .hero {

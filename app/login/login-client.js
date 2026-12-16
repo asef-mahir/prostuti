@@ -119,7 +119,9 @@ export default function LoginClient({ mode = "mock", terms = null }) {
         throw new Error("সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
       }
 
-      router.push("/quiz");
+      // Replace the login history entry so Back does not reopen OTP, and render
+      // the home page using the newly set HttpOnly session cookie.
+      router.replace("/");
     } catch (verifyError) {
       setError(verifyError.message || "সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
     } finally {

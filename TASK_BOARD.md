@@ -92,6 +92,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Update landing page feature list and current coverage disclosure to match shipped capabilities
 - [x] Run the existing suite covering answer-key protection, authentication, saved-question ownership, and empty question topics
 - [x] Review the landing page at the available 672px browser viewport; no horizontal overflow
+- [x] Keep the public landing for signed-out visitors and render a verified-session home hub after sign-in
+- [x] Send successful OTP sign-in to the home hub instead of starting the timed quiz
 
 ### Milestone 4 — Reviewed question expansion and release checks
 - [x] Add a small batch from the 48th Special BCS (Health) general section, with confirmed answers, explanations, and primary sources (UN admission date; virus characteristic; medical items excluded)
@@ -117,9 +119,14 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Add rotation regression tests for fresh visits, no-repeat pagination, and small topics (71 tests; lint and production build pass)
 - [x] Push the topic-rotation change (`0a48d96`)
 - [x] Confirm the Vercel deployment for the topic-rotation change completed successfully
+- [x] Keep the signed-out marketing landing and show a practice-choice home only for a valid signed session
+- [x] Redirect successful OTP sign-in to the home hub, not directly into the quiz
+- [x] Re-run tests, lint, and production build after the landing/home flow update (71 tests pass)
+- [x] Smoke-test signed-out landing and signed-in home rendering with a synthetic signed cookie; no database writes
+- [ ] Push the signed-in home flow and confirm the Vercel deployment
 
 ## Current handoff status — 16 Dec 2026
-Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. Vercel now serves the updated landing disclosure. Its question catalog is protected and requires sign-in; an anonymous browser receives the expected 401, so the team should confirm the topic list while signed in.
+Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. The local app now keeps the public landing for signed-out visitors and serves an action hub for valid sessions after OTP; Vercel deployment is pending. Vercel's question catalog remains protected and requires sign-in; an anonymous browser receives the expected 401.
 
 Phase 3 implementation is present, but the required real live OTP test, redacted evidence, and portal callback/toggle verification are not complete. The source-IP/allowlist issue remains an external blocker. Do not retry live OTP or enable live mode on Vercel without actionable support confirmation and explicit user approval. Public Vercel remains in labelled mock mode. No claim is made that the AppQuest real-API acceptance criterion has passed.
 
@@ -127,7 +134,7 @@ Phase 4 SMS is deferred/dropped for this delivery: its prerequisite (stable real
 
 Phase 5: Vercel deployment, deployed mock flow, responsive checks, and current public repo/deployed URL accessibility are verified. An eight-page English proposal PDF and truthful demo script are prepared under `submission/`. The video has not been recorded; the team must capture it. The listed 30 Nov 2026 submission deadline has passed; actual submission status is unknown, so do not claim it was submitted.
 
-Next smallest task: the team verifies the expanded subject/topic list in Vercel while signed in, then records the two-minute demo using `submission/DEMO_SCRIPT.md` and decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
+Next smallest task: push and verify the landing/home flow, then the team verifies the expanded subject/topic list in Vercel while signed in. Separately, the team records the two-minute demo using `submission/DEMO_SCRIPT.md` and decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
 
 ## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.
