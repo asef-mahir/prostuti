@@ -128,7 +128,18 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Confirm production deployment status; production authenticated-session UI smoke remains for the team to verify while signed in
 - [x] Push the fresh-navigation fix (`f7fcc20`); Vercel reports the deployment completed
 
-## Current handoff status — 16 Dec 2026
+### Demo entry flow — 17 Dec 2026
+- [x] Make signed-out `/` redirect to `/login`; render the practice hub for a valid session, with no quiz auto-start
+- [x] Move the public marketing landing to `/about`; update login back link and signed-out CTAs to `/login`
+- [x] Add sign-out to the signed-in hub using the existing logout API, with full navigation back to `/login`
+- [x] Show a mock-versus-AppLink mode badge on the hub and make quiz sign-in copy mode-aware
+- [x] Update `submission/DEMO_SCRIPT.md`, `README.md`, and `DECISIONS.md` for the login-first demo flow and honest mock/live guidance
+- [x] Run checks: 71/71 tests pass, lint clean, production build succeeds; mock-mode smoke 9/9; live-mode page rendering 4/4 with no live AppLink calls; sign-out button click verified in headless Chrome; 320px/375px responsive checks 6/6 with no overflow
+- [ ] Push the login-first flow and confirm the Vercel deployment (pending user go-ahead)
+
+## Current handoff status — 17 Dec 2026
+Dated update 17 Dec 2026: the login-first demo entry is implemented locally and verified against a production build, but it has not been pushed or deployed yet. Signed-out `/` now redirects to `/login`; a valid session shows the practice hub with a mode badge and sign-out; the public marketing landing is at `/about`; the quiz page's sign-in copy is mode-aware. Live AppLink OTP remains blocked by `E1303`, and the public deployment remains on labelled mock mode. `submission/DEMO_SCRIPT.md` now starts at login and includes honest live/mock demo guidance.
+
 Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. Vercel reports the public landing/home update deployed: signed-out visitors see the marketing landing, while a valid session renders the practice-choice hub after OTP. The follow-up navigation fix forces a fresh document request after OTP so the home page sees the newly issued cookie; Vercel reports that deployment completed. The catalog remains protected and requires sign-in; an anonymous browser receives the expected 401.
 
 Phase 3 implementation is present, but the required real live OTP test, redacted evidence, and portal callback/toggle verification are not complete. The source-IP/allowlist issue remains an external blocker. Do not retry live OTP or enable live mode on Vercel without actionable support confirmation and explicit user approval. Public Vercel remains in labelled mock mode. No claim is made that the AppQuest real-API acceptance criterion has passed.
@@ -137,7 +148,7 @@ Phase 4 SMS is deferred/dropped for this delivery: its prerequisite (stable real
 
 Phase 5: Vercel deployment, deployed mock flow, responsive checks, and current public repo/deployed URL accessibility are verified. An eight-page English proposal PDF and truthful demo script are prepared under `submission/`. The video has not been recorded; the team must capture it. The listed 30 Nov 2026 submission deadline has passed; actual submission status is unknown, so do not claim it was submitted.
 
-Next smallest task: the team verifies the expanded topic list and signed-in home in Vercel while signed in. Separately, the team records the two-minute demo using `submission/DEMO_SCRIPT.md` and decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
+Next smallest task: with the user's go-ahead, push the login-first demo flow and verify the Vercel deployment, then record the two-minute demo using the updated `submission/DEMO_SCRIPT.md`. Live AppLink OTP remains parked until source-IP allowlist confirmation and explicit user approval.
 
 ## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.

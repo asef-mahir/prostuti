@@ -28,6 +28,7 @@
 - Vercel hosts the public deployment and the AppLink callback at `https://prostuti-alpha.vercel.app`. The deployment runs `AUTH_MODE=mock` because Vercel's egress IP is not on the AppLink allowlist; live OTP must originate from a whitelisted machine. Supabase is reached through the transaction pooler (`DATABASE_URL`) with `connection_limit=1` for serverless.
 - The displayed price and frequency come from server-side `APPLINK_SUBSCRIPTION_PRICE_BDT` / `APPLINK_SUBSCRIPTION_FREQUENCY` and must match the portal exactly. Live mode fails closed when they are missing.
 - PROSTUTI issues its own signed session after verification; the browser never receives Applink credentials, the `referenceNo`, or answer keys.
+- Login-first demo entry (approved 17 Dec 2026): signed-out visitors to `/` redirect to `/login`; a valid session renders the practice home hub; the public marketing landing lives at `/about`. Successful OTP verification lands on the hub, never directly in a quiz. The hub labels mock versus AppLink mode and offers sign-out; quiz sign-in copy is mode-aware, and live OTP remains blocked until source-IP allowlisting is resolved.
 
 ## Decision process
 If a new technical decision is necessary, explain the trade-off and ask the team. Record the approved decision here before changing architecture or dependencies.

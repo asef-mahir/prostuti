@@ -1,23 +1,25 @@
 # PROSTUTI — two-minute English demo script
 
-**Purpose:** Show the currently deployed BCS preparation experience truthfully. This script uses the production site's clearly labelled mock OTP. Mock OTP sends no SMS and is not evidence of a successful Applink call.
+**Purpose:** Show the currently deployed BCS preparation experience truthfully. The public deployment runs clearly labelled mock OTP: it sends no SMS and creates no real subscription. The AppLink live adapter is implemented server-side, but the real live OTP test is still blocked by source-IP allowlisting (`E1303`). Never present mock as live.
 
 **Before recording**
 
-- Open https://prostuti-alpha.vercel.app in a clean browser window and confirm the landing page loads.
-- Use a Banglalink-format `019XXXXXXXX` demo number and the displayed mock code `123456` only if the app requests sign-in. Do not show personal account information.
+- Open https://prostuti-alpha.vercel.app in a clean browser window. Signed-out visitors are redirected from `/` to `/login`; confirm the **মক OTP মোড** notice is visible.
+- Use a Banglalink-format `019XXXXXXXX` demo number. Tick the demo acknowledgement, choose **ডেমো কোড নিন**, and use the on-screen mock code (`123456`). Do not show personal account information.
 - Keep browser zoom at 100% and use a readable desktop/mobile width.
 - Do not show developer tools, cookies, environment files, credentials, or private database data.
+- The public product overview is at `/about`. The signed-in hub has a sign-out control for resetting between runs.
 
 | Time | On screen | Narration |
 |---|---|---|
-| 0:00–0:12 | Landing page; point out the current coverage disclosure. | “This is PROSTUTI—Bangla-first BCS preparation built for learners who want to understand answers, not just collect scores. The current bank contains 159 verified learner-facing questions across ten BCS subjects.” |
-| 0:12–0:28 | Open **বিষয়ভিত্তিক অনুশীলন**; select a subject, then a topic. | “Learners can browse by subject and topic. Selecting a subject reveals its topics, and each topic opens a focused, scrollable practice page.” |
-| 0:28–0:55 | Answer one MCQ and submit/check it; show the explanation/source; collapse and reopen the answer. | “Study mode is untimed. The answer key is not shown in the question list. After I submit one answer, the app reveals correctness and the available explanation and source for that question.” |
-| 0:55–1:08 | Bookmark a question; visit **সংরক্ষিত প্রশ্ন**. | “A learner can bookmark a question and find it later in their own saved-question collection, where it can be practised again.” |
-| 1:08–1:28 | Open the timed quiz; show the ten-question start and timer UI. | “The separate timed mode offers a ten-question quiz with a display timer. The browser timer is only a guide; answer validation, deadline handling, and scoring are performed on the server.” |
-| 1:28–1:43 | Show result/explanation or progress screen if a completed demo attempt is available; avoid fabricating an outcome. | “After submission, the learner can review their result and explanations. Progress summarizes completed attempts for the signed-in learner.” |
-| 1:43–2:00 | Show the mock-mode notice, then close on the landing page. | “This public deployment currently uses clearly labelled mock OTP: it sends no SMS and creates no real subscription. The Applink adapter is implemented, but a successful live OTP test is still blocked by source-IP provisioning, so we do not claim that live integration has passed. PROSTUTI is ready to demonstrate its preparation flows while that external verification remains open.” |
+| 0:00–0:12 | Login screen (`/`) with the mock-mode notice. | “This is PROSTUTI, a Bangla-first BCS preparation site. The site opens at sign-in. This public deployment is running in clearly labelled mock OTP mode, so no SMS is sent and no subscription charge is made.” |
+| 0:12–0:28 | Enter an `019` demo number, tick the demo acknowledgement, request the code, show the on-screen mock code, and verify it. | “For this demo I use a demo Banglalink-format number. The mock flow mirrors the OTP screen without sending an SMS. On a live allowlisted host, the server-side AppLink adapter would call AppLink OTP request and verify, and verification would activate the disclosed subscription.” |
+| 0:28–0:40 | Land on the signed-in practice hub. Point out the four practice choices, the mode badge, and sign-out. | “After sign-in, the app lands on the practice hub instead of starting a quiz unexpectedly. The quiz starts only when the learner explicitly chooses it.” |
+| 0:40–1:00 | Open **বিষয়ভিত্তিক অনুশীলন**; select a subject and topic; submit one MCQ answer; show the revealed explanation and source; collapse the answer. | “Study mode is untimed and scrollable. The answer key is not shown in the question list. After I submit one answer, the server reveals that question’s correctness, explanation, and available source.” |
+| 1:00–1:12 | Bookmark a question and open **সংরক্ষিত প্রশ্ন**. | “A learner can bookmark a question and find it later in their own saved-question collection, where it can be practised again.” |
+| 1:12–1:28 | Back to the hub, then open **সময়বদ্ধ কুইজ**; show the start card and the ten-question timer UI. | “The timed mode is separate. It waits on the start card; the learner presses **কুইজ শুরু করুন**. The browser timer is only a guide—answer validation, deadlines, and scoring are enforced on the server.” |
+| 1:28–1:42 | Show the progress screen or subscription page. | “Progress summarizes completed attempts for the signed-in learner. On this deployment the subscription page clearly says mock mode with no real subscription. On a live allowlisted host it shows the AppLink subscription status and cancellation.” |
+| 1:42–2:00 | Open `/about`, point to the coverage disclosure, then close. | “The bank currently has 277 verified questions across the ten BCS preliminary subjects. The AppLink live adapter is implemented and covered by contract tests, but a successful real OTP call is still pending source-IP allowlist confirmation, so we are not claiming live AppLink verification yet.” |
 
 ## Recording checklist
 
@@ -26,3 +28,20 @@
 - Avoid claiming that every answer was independently checked against an official key. The content audit records the actual verification limits.
 - Verify the final video link opens in a signed-out/private browser window before adding it to a submission form.
 - If the demo flow fails, stop and fix/retest before recording rather than editing around an incorrect claim.
+
+## Demonstrating to the AppLink team
+
+### If a live allowlist is confirmed before the meeting
+
+- Get explicit team approval first: each real OTP verify can activate and charge the configured subscription. Confirm the price and frequency shown on the login screen match the portal exactly, and confirm the demo number is whitelisted.
+- From the demo machine, confirm its outbound IP is in the portal’s Allowed Host Address(es). Use `npm run build` and `npm start` locally in `AUTH_MODE=applink`; the `next dev` login reload loop was previously unstable.
+- Run one controlled flow: root → login shows **AppLink OTP** and the unticked consent box → request OTP → real SMS code → verify → practice hub → subscription page showing active status.
+- If AppLink returns `E1303`, stop immediately. Record only the status code and ask AppLink support for the observed source IP. Do not repeat live attempts or retry with fresh requests until the allowlist is confirmed.
+
+### If live OTP is still blocked
+
+- Use the deployed mock flow above and keep the **মক OTP মোড** label visible.
+- Show the server-side integration pieces without exposing secrets: the live adapter (`lib/applink/live.js`, OTP and subscription route handlers), the callback URL `https://prostuti-alpha.vercel.app/api/applink/subscription/notify`, and the portal configuration.
+- State plainly that previous live attempts returned `E1303` (source IP not allowlisted), and ask the AppLink team to confirm the observed source IP / allowlist the demo machine.
+- Do not retry live OTP or claim live AppLink success while the blocker remains.
+- Never show `.env` files, `APPLINK_PASSWORD`, session tokens, `referenceNo`, or real subscriber data on screen.

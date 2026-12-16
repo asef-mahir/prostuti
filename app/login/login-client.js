@@ -129,8 +129,8 @@ export default function LoginClient({ mode = "mock", terms = null }) {
 
   return (
     <main className={styles.page}>
-      <Link className={styles.backLink} href="/">
-        ← PROSTUTI-তে ফিরে যান
+      <Link className={styles.backLink} href="/about">
+        ← PROSTUTI সম্পর্কে জানুন
       </Link>
 
       <section className={styles.card} aria-labelledby="login-title">

@@ -19,7 +19,8 @@ function formatTime(seconds) {
   return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
 }
 
-export default function QuizClient() {
+export default function QuizClient({ mode = "mock" }) {
+  const isLive = mode === "applink";
   const router = useRouter();
   const [state, setState] = useState("ready");
   const [questions, setQuestions] = useState([]);
@@ -89,7 +90,7 @@ export default function QuizClient() {
       const result = await response.json();
 
       if (response.status === 401) {
-        setError("অনুশীলন শুরু করতে আগে মক OTP দিয়ে সাইন ইন করুন।");
+        setError("অনুশীলন শুরু করতে আগে সাইন ইন করুন।");
         setState("unauthenticated");
         return;
       }
@@ -197,14 +198,16 @@ export default function QuizClient() {
           </p>
           {error && <p className={styles.error} role="alert">{error}</p>}
           {state === "unauthenticated" ? (
-            <Link className={styles.primaryButton} href="/login">মক OTP দিয়ে সাইন ইন</Link>
+            <Link className={styles.primaryButton} href="/login">সাইন ইন করুন</Link>
           ) : (
             <button className={styles.primaryButton} type="button" onClick={startQuiz} disabled={state === "starting"}>
               {state === "starting" ? "প্রশ্ন প্রস্তুত হচ্ছে…" : "কুইজ শুরু করুন"}
             </button>
           )}
           <p className={styles.mockNote}>
-            সাইন-ইন বর্তমানে ডেভেলপমেন্ট মক মোডে চলে; কোনো SMS পাঠানো হয় না।
+            {isLive
+              ? "সাইন-ইন AppLink OTP-এর মাধ্যমে হয়; কোড যাচাই হলে সাবস্ক্রিপশন সক্রিয় হয়।"
+              : "সাইন-ইন বর্তমানে মক OTP মোডে চলে; কোনো SMS পাঠানো হয় না।"}
           </p>
         </section>
       ) : (
