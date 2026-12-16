@@ -115,7 +115,8 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Confirm shared Supabase has 277 verified BCS rows plus 2 inactive review rows; Vercel's anonymous preparation page correctly requires sign-in (401 from the protected catalog API)
 - [x] Validate content import and catalog coverage (69 tests pass; lint and production build pass)
 - [x] Add rotation regression tests for fresh visits, no-repeat pagination, and small topics (71 tests; lint and production build pass)
-- [ ] Push the topic-rotation change and confirm the production deployment is live
+- [x] Push the topic-rotation change (`0a48d96`)
+- [x] Confirm the Vercel deployment for the topic-rotation change completed successfully
 
 ## Current handoff status — 16 Dec 2026
 Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. Vercel now serves the updated landing disclosure. Its question catalog is protected and requires sign-in; an anonymous browser receives the expected 401, so the team should confirm the topic list while signed in.
