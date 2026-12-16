@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./login.module.css";
 
@@ -12,7 +11,6 @@ function toBanglaDigits(value) {
 }
 
 export default function LoginClient({ mode = "mock", terms = null }) {
-  const router = useRouter();
   const isLive = mode === "applink";
   const [phoneE164, setPhoneE164] = useState("");
   const [code, setCode] = useState("");
@@ -119,9 +117,9 @@ export default function LoginClient({ mode = "mock", terms = null }) {
         throw new Error("সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
       }
 
-      // Replace the login history entry so Back does not reopen OTP, and render
-      // the home page using the newly set HttpOnly session cookie.
-      router.replace("/");
+      // Force a request-time render so the server sees the new HttpOnly cookie;
+      // a client transition can reuse data prefetched while signed out.
+      window.location.replace("/");
     } catch (verifyError) {
       setError(verifyError.message || "সাইন ইন করা যায়নি। আবার চেষ্টা করুন।");
     } finally {
