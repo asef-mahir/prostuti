@@ -42,7 +42,7 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Paste `https://prostuti-alpha.vercel.app/api/applink/subscription/notify` in the portal
 - [ ] Verify notification URL and OTP-based subscription toggle in the submitted portal configuration
 - [x] Submit app for approval and receive AppQuest 2 testing approval
-- [ ] Test real approved number (AppLink updated the allowed-IP list and whitelisted the tester's number on Dec 11; retry pending)
+- [ ] Test real approved number (blocked: AppLink source-IP/allowlist behavior remains unresolved; no retry until actionable support confirmation and explicit user approval)
 - [ ] Capture redacted evidence
 - [x] Ensure mock mode is visibly labelled
 - [x] Use the same login layout for mock and live modes with separate demo acknowledgement vs. paid-subscription consent; show the mock OTP after requesting it
@@ -51,16 +51,16 @@ Update this file after every coding session. Mark only work that is actually com
 - [ ] Confirm core app and real OTP are stable
 - [ ] Confirm official SMS contract and consent
 - [ ] Send and verify one real message
-- [ ] Drop SMS if it threatens core reliability
+- [x] Defer/drop SMS for this delivery: the real-OTP prerequisite is not met; no SMS was sent
 
 ## Phase 5 — Release
 - [x] Deploy to Vercel (https://prostuti-alpha.vercel.app)
 - [x] Test full flow on deployed URL (mock sign-in, quiz start, progress)
 - [x] Test mobile layout at 320px and ~375px CSS viewport widths
-- [ ] Record 2-minute English demo
-- [ ] Finish 8-page English proposal PDF
-- [ ] Verify public repo/video/deployed URL
-- [ ] Submit before deadline
+- [ ] Record 2-minute English demo (script prepared; recording must be made by the team)
+- [x] Finish 8-page English proposal PDF (prepared 16 Dec 2026; AppQuest deadline has passed)
+- [x] Verify public repo and deployed URL are accessible (16 Dec 2026); video remains unverified until recorded
+- [ ] Submit before deadline (deadline was 30 Nov 2026; submission status is unknown and must not be represented as complete)
 
 ## Phase 6 — BCS preparation platform (approved 14 Dec 2026)
 
@@ -107,10 +107,16 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Push the finalized question bank and subject-selection UI; verify the live page shows the 159-question coverage
 - [x] Polish subject selection: no default subject, hover/focus feedback, persistent clicked state, and automatic scroll to topic list; checked at 320px and 375px
 
-## Current next task
-Preparation-platform Milestone 4's release checks are complete. The active seed and shared database have 159 verified questions across ten subjects: the 22 earlier questions plus 137 of the 50th BCS set. The 61 originally flagged items remain absent; Q141 and Q150 are unverified and excluded. User-finalized Q19, Q126, Q132 and Q145 are applied locally and in the database. The subject browser starts unselected, gives hover/focus feedback, and scrolls to topics after selection; 320px and 375px checks show no horizontal overflow. Commit `f9a949f` is pushed, and the live page shows the updated 159-question coverage.
+## Current handoff status — 16 Dec 2026
+Phases 0–2 and Phase 6 Milestones 0–4 are complete. The active question bank has 159 verified learner-facing questions; the 61 flagged questions remain absent, and Q141/Q150 remain inactive and unverified. The release commit is pushed and the production landing page was fetched successfully with the 159-question disclosure.
 
-The AppLink source-IP issue remains an independent external blocker. Support has been contacted; do not retry live OTP until their response gives a useful change or source-IP confirmation. Vercel remains in mock mode.
+Phase 3 implementation is present, but the required real live OTP test, redacted evidence, and portal callback/toggle verification are not complete. The source-IP/allowlist issue remains an external blocker. Do not retry live OTP or enable live mode on Vercel without actionable support confirmation and explicit user approval. Public Vercel remains in labelled mock mode. No claim is made that the AppQuest real-API acceptance criterion has passed.
+
+Phase 4 SMS is deferred/dropped for this delivery: its prerequisite (stable real OTP) is not met, and SMS is explicitly optional. Do not start SMS work now.
+
+Phase 5: Vercel deployment, deployed mock flow, responsive checks, and current public repo/deployed URL accessibility are verified. An eight-page English proposal PDF and truthful demo script are prepared under `submission/`. The video has not been recorded; the team must capture it. The listed 30 Nov 2026 submission deadline has passed; actual submission status is unknown, so do not claim it was submitted.
+
+Next smallest task: team records the two-minute demo using `submission/DEMO_SCRIPT.md`, then decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
 
 ## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.
