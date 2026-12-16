@@ -123,10 +123,11 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Redirect successful OTP sign-in to the home hub, not directly into the quiz
 - [x] Re-run tests, lint, and production build after the landing/home flow update (71 tests pass)
 - [x] Smoke-test signed-out landing and signed-in home rendering with a synthetic signed cookie; no database writes
-- [ ] Push the signed-in home flow and confirm the Vercel deployment
+- [x] Push the signed-in home flow (`5c803b4`); Vercel reports deployment completed
+- [x] Confirm production deployment status; production authenticated-session UI smoke remains for the team to verify while signed in
 
 ## Current handoff status — 16 Dec 2026
-Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. The local app now keeps the public landing for signed-out visitors and serves an action hub for valid sessions after OTP; Vercel deployment is pending. Vercel's question catalog remains protected and requires sign-in; an anonymous browser receives the expected 401.
+Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. Vercel reports the public landing/home update deployed: signed-out visitors see the marketing landing, while a valid session renders the practice-choice hub after OTP. The catalog remains protected and requires sign-in; an anonymous browser receives the expected 401. The signed-in page branch was smoke-tested locally with a synthetic valid session, not a production user session.
 
 Phase 3 implementation is present, but the required real live OTP test, redacted evidence, and portal callback/toggle verification are not complete. The source-IP/allowlist issue remains an external blocker. Do not retry live OTP or enable live mode on Vercel without actionable support confirmation and explicit user approval. Public Vercel remains in labelled mock mode. No claim is made that the AppQuest real-API acceptance criterion has passed.
 
@@ -134,7 +135,7 @@ Phase 4 SMS is deferred/dropped for this delivery: its prerequisite (stable real
 
 Phase 5: Vercel deployment, deployed mock flow, responsive checks, and current public repo/deployed URL accessibility are verified. An eight-page English proposal PDF and truthful demo script are prepared under `submission/`. The video has not been recorded; the team must capture it. The listed 30 Nov 2026 submission deadline has passed; actual submission status is unknown, so do not claim it was submitted.
 
-Next smallest task: push and verify the landing/home flow, then the team verifies the expanded subject/topic list in Vercel while signed in. Separately, the team records the two-minute demo using `submission/DEMO_SCRIPT.md` and decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
+Next smallest task: the team verifies the expanded topic list in Vercel while signed in, then records the two-minute demo using `submission/DEMO_SCRIPT.md` and decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
 
 ## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.
