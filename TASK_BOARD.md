@@ -106,9 +106,11 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Reseed the shared database with the 159-question active seed; park Q141/Q150 as unverified, excluded records
 - [x] Push the finalized question bank and subject-selection UI; verify the live page shows the 159-question coverage
 - [x] Polish subject selection: no default subject, hover/focus feedback, persistent clicked state, and automatic scroll to topic list; checked at 320px and 375px
+- [x] Import 118 retained 45th/46th BCS questions into the local active seed; preserve the two exclusions and answer-archive caveats (no shared-database reseed or deployment)
+- [x] Validate content import and catalog coverage (69 tests pass; lint and production build pass)
 
 ## Current handoff status — 16 Dec 2026
-Phases 0–2 and Phase 6 Milestones 0–4 are complete. The active question bank has 159 verified learner-facing questions; the 61 flagged questions remain absent, and Q141/Q150 remain inactive and unverified. The release commit is pushed and the production landing page was fetched successfully with the 159-question disclosure.
+Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local active question seed now has 277 verified records, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive and unverified. The shared database and public deployment remain at the prior 159-question version because this content import was not reseeded or deployed.
 
 Phase 3 implementation is present, but the required real live OTP test, redacted evidence, and portal callback/toggle verification are not complete. The source-IP/allowlist issue remains an external blocker. Do not retry live OTP or enable live mode on Vercel without actionable support confirmation and explicit user approval. Public Vercel remains in labelled mock mode. No claim is made that the AppQuest real-API acceptance criterion has passed.
 
@@ -116,7 +118,7 @@ Phase 4 SMS is deferred/dropped for this delivery: its prerequisite (stable real
 
 Phase 5: Vercel deployment, deployed mock flow, responsive checks, and current public repo/deployed URL accessibility are verified. An eight-page English proposal PDF and truthful demo script are prepared under `submission/`. The video has not been recorded; the team must capture it. The listed 30 Nov 2026 submission deadline has passed; actual submission status is unknown, so do not claim it was submitted.
 
-Next smallest task: team records the two-minute demo using `submission/DEMO_SCRIPT.md`, then decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
+Next smallest task: decide whether to promote the 118-question local import to the shared database and public deployment; that requires explicit reseed/release authorization. Separately, the team records the two-minute demo using `submission/DEMO_SCRIPT.md` and decides whether any post-deadline submission/archive action is still wanted. AppLink/API issues remain parked until explicitly resumed.
 
 ## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.

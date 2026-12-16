@@ -35,22 +35,24 @@ test("BCS catalog follows the official 10-subject, 200-mark preliminary structur
   assert.equal(catalog.length, 10);
   assert.deepEqual(
     catalog.map(({ questionCount }) => questionCount),
-    [25, 16, 38, 20, 6, 16, 9, 5, 10, 14],
+    [65, 45, 59, 39, 6, 16, 9, 5, 10, 23],
   );
-  assert.equal(catalog.reduce((total, subject) => total + subject.questionCount, 0), 159);
+  assert.equal(catalog.reduce((total, subject) => total + subject.questionCount, 0), 277);
   assert.equal(catalog[2].name, "বাংলাদেশ বিষয়াবলি");
   assert.equal(catalog[2].marks, 30);
   const bangladeshTopics = new Map(catalog[2].topics.map(({ topic, questionCount }) => [topic, questionCount]));
-  assert.equal(bangladeshTopics.get("সুন্দরবন"), 5);
-  assert.equal(bangladeshTopics.get("সংবিধান"), 17);
-  assert.equal(bangladeshTopics.get("বাংলাদেশের অর্থনীতি"), 6);
+  assert.equal(bangladeshTopics.get("সুন্দরবন"), 6);
+  assert.equal(bangladeshTopics.get("সংবিধান"), 20);
+  assert.equal(bangladeshTopics.get("বাংলাদেশের অর্থনীতি"), 9);
   assert.equal(bangladeshTopics.get("কৃষি"), 2);
+  assert.equal(bangladeshTopics.get("মুক্তিযুদ্ধ ও শান্তিচুক্তি"), 7);
   assert.equal(bangladeshTopics.has("নাগরিক অধিকার"), false);
   assert.equal(bangladeshTopics.has("৫০তম BCS"), false);
 
   const internationalTopics = new Map(catalog[3].topics.map(({ topic, questionCount }) => [topic, questionCount]));
-  assert.equal(internationalTopics.get("জাতিসংঘ"), 1);
-  assert.equal(internationalTopics.get("জলবায়ু কূটনীতি"), 3);
+  assert.equal(internationalTopics.get("জাতিসংঘ"), 3);
+  assert.equal(internationalTopics.get("জলবায়ু কূটনীতি"), 5);
+  assert.equal(internationalTopics.get("আন্তর্জাতিক নিরাপত্তা"), 7);
   assert.equal(internationalTopics.get("BRICS"), 2);
   assert.equal(internationalTopics.has("৫০তম BCS"), false);
 

@@ -3,7 +3,7 @@
 ## Scope and boundary
 
 - Audited all 161 records that were active before this revision: the 22 earlier questions and 139 retained 50th BCS questions.
-- The current local seed has 159 active questions: 22 earlier questions plus 137 retained 50th BCS questions. The 61 originally flagged numbers remain omitted; Q141 and Q150 are parked in a review export, not the active seed.
+- Before the 45th/46th BCS import, the local seed had 159 active questions: 22 earlier questions plus 137 retained 50th BCS questions. The 61 originally flagged numbers remain omitted; Q141 and Q150 are parked in a review export, not the active seed.
 - Compared the 139 retained questions with a separate, checked-but-nonofficial 50th BCS transcription/answer page. This was used to find text and option-extraction damage, not as a BPSC answer key.
 - Before repairs, that comparison found prompt/choice transcription differences in 98 of 139 records, including 55 option lists. It also exposed 20 cases where the selected answer text did not match the cross-check's answer text; two were actual answer-index errors (Q40 and Q46), while the others involved OCR-damaged or merged choice text.
 - At the end of the initial audit, corrections were local only. After the user finalized Q19/Q126/Q132/Q145 and authorized release, the 159-question seed was applied to the shared database and pushed in commit `f9a949f`; the live page was verified to show the updated coverage.
@@ -84,3 +84,10 @@ At the user's direction, this item is parked in the review export and not active
 ## Checks
 
 The regression suite checks recovered Q19/Q29/Q31/Q40/Q46/Q60/Q82/Q93/Q119/Q126/Q132/Q145/Q150/Q159 decisions, plus common OCR-artifact patterns. The 68-test suite, lint, and production build pass; a scan for the known OCR markers returns zero hits across active prompt/option/explanation fields. This is not a complete independent fact-check of every answer. The final active database count is 159; Q141/Q150 are inactive, and none of the originally flagged questions is present. Production was updated through commit `f9a949f`.
+
+## 45th/46th BCS question import — local seed only
+
+- Added the 118 supplied retained items to `data/seed-45th-46th-bcs-questions.js` and preserved the supplied source document in `data/45th-46th-bcs-verified-questions-source.md`.
+- Kept the document's exclusions (curated items 78 and 112) out of the active seed. Used the supplied checked answers, including Q35 (`pretentious`) and Q80 (`preposition`) where those override the archive key.
+- Each imported record notes that it is a paraphrased reconstruction and that its solution archive is not an official BPSC answer key.
+- The local active seed now has 277 questions (65 Bangla, 45 English, 59 Bangladesh affairs, 39 international affairs, 23 ethics/governance, and unchanged counts for the other subjects). Shared database and production remain at the earlier 159-question version; no database reseed or deployment was performed for this import.

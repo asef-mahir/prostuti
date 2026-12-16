@@ -1,6 +1,7 @@
 // Active BCS learner seed in Bangla; parked review entries are not spread into this list.
 // Keep this server-side seed data out of browser bundles and quiz-start responses.
 import { fiftiethBcsQuestions } from "./seed-50th-bcs-questions.js";
+import { fortyFifthFortySixthBcsQuestions } from "./seed-45th-46th-bcs-questions.js";
 const constitutionSource =
   "বাংলাদেশের সংবিধান, অনুচ্ছেদ ";
 const constitutionUrl = "https://bdlaws.minlaw.gov.bd/act-367.html";
@@ -284,4 +285,5 @@ export const seedQuestions = [
     verified: true,
   },
   ...fiftiethBcsQuestions,
+  ...fortyFifthFortySixthBcsQuestions,
 ];

@@ -1,22 +1,22 @@
 # BCS preliminary question-bank coverage
 
-Snapshot from the final active seed on 16 December 2026. The shared database has 159 verified active questions; Q141 and Q150 remain as unverified, inactive review records, and the 61 originally flagged records are absent.
+Snapshot from the local active seed on 16 December 2026. It now has 277 verified active questions. The shared database and public deployment have not been reseeded or updated for this batch and remain at 159 questions; Q141 and Q150 remain inactive review records, and the 61 originally flagged 50th BCS records are absent.
 
 The ten subject names and mark weights follow the [official BPSC BCS examination page](https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf).
 
 | Preliminary subject | Marks | Verified questions in current seed | Current topic coverage |
 | --- | ---: | ---: | --- |
-| বাংলা ভাষা ও সাহিত্য | 35 | 25 | সাহিত্য (12); বাংলা ব্যাকরণ (7); শব্দার্থ (4); বাংলা ভাষা ও লিপি (2) |
-| ইংরেজি ভাষা ও সাহিত্য | 35 | 16 | English Literature (7); English Grammar (5); English Vocabulary (3); Idioms and Proverbs (1) |
-| বাংলাদেশ বিষয়াবলি | 30 | 38 | সংবিধান (17); সুন্দরবন (5); বাংলাদেশের অর্থনীতি (6); কৃষি (2); অন্যান্য 7টি টপিক (8) |
-| আন্তর্জাতিক বিষয়াবলি | 20 | 20 | জাতিসংঘ (1); জলবায়ু কূটনীতি (3); আন্তর্জাতিক নিরাপত্তা (5); অন্যান্য 6টি টপিক (11) |
+| বাংলা ভাষা ও সাহিত্য | 35 | 65 | Existing coverage plus 40 imported 45th/46th BCS questions |
+| ইংরেজি ভাষা ও সাহিত্য | 35 | 45 | Existing coverage plus 29 imported 45th/46th BCS questions |
+| বাংলাদেশ বিষয়াবলি | 30 | 59 | Existing coverage plus 21 imported 45th BCS questions |
+| আন্তর্জাতিক বিষয়াবলি | 20 | 39 | Existing coverage plus 19 imported 45th/46th BCS questions |
 | ভূগোল (বাংলাদেশ ও বিশ্ব), পরিবেশ ও দুর্যোগ ব্যবস্থাপনা | 10 | 6 | ভৌত ভূগোল (3); বাংলাদেশের ভূগোল (1); দুর্যোগ ব্যবস্থাপনা (2) |
 | সাধারণ বিজ্ঞান | 15 | 16 | ভাইরাস (2); জীববিজ্ঞান (3); রসায়ন (2); পদার্থবিজ্ঞান (3); অন্যান্য 4টি টপিক (6) |
 | কম্পিউটার ও তথ্য প্রযুক্তি | 15 | 9 | 8টি কম্পিউটার ও তথ্যপ্রযুক্তি টপিক (9) |
 | গাণিতিক যুক্তি | 15 | 5 | জ্যামিতি (1); বীজগণিত (2); অনুপাত ও সমানুপাত (1); অসমতা (1) |
 | মানসিক দক্ষতা | 15 | 10 | পরিমাণগত যুক্তি (3); স্থানিক দক্ষতা (2); অন্যান্য 3টি টপিক (5) |
-| নৈতিকতা, মূল্যবোধ ও সু-শাসন | 10 | 14 | সুশাসন (7); মূল্যবোধ (4); প্রশাসনিক নৈতিকতা (1); গণতন্ত্র (1); টেকসই উন্নয়ন (1) |
-| **মোট** | **200** | **159** | **All ten active subjects have reviewed seed questions** |
+| নৈতিকতা, মূল্যবোধ ও সু-শাসন | 10 | 23 | Existing coverage plus 9 imported 46th BCS questions |
+| **মোট** | **200** | **277** | **All ten active subjects have reviewed seed questions** |
 
 ## Content review gate
 
@@ -34,3 +34,9 @@ Two general-section question concepts were taken from the supplied 48th Special 
 The supplied DOCX question transcription (`D:\Downloads\pdf to docx\50th_BCS_Preliminary_200_Questions.docx`) contains all 200 numbered items. The user flagged 61 entries for omission; the other 139 were initially confirmed by the user, then Q141 and Q150 were additionally parked outside the active seed per the user's latest decision. The active bank now has 137 of those items plus the 22 earlier questions (159 total). The two parked questions remain in the review export, not in learner catalog responses. The retained items are categorized by subject matter into the same topic groups as the existing bank; exam-paper name is retained only in provenance. The DOCX says it is a LiveMCQ conversion rather than an official BPSC paper/key. Original omissions and the two parked review numbers are recorded in `data/seed-50th-bcs-questions.js`.
 
 Continue adding only small, manually reviewed batches with confirmed answers, concise explanations, and dependable sources. Do not add questions solely to increase the coverage counts.
+
+## Imported batch — 45th and 46th BCS Preliminary
+
+The supplied [paraphrased question set](data/45th-46th-bcs-verified-questions-source.md) contributes 118 active seed records: 40 Bangla, 29 English, 21 Bangladesh affairs, 19 international affairs, and 9 ethics/governance questions. Its two exclusions (curated items 78 and 112) remain excluded. These are paraphrased reconstructions checked in the supplied document against question reproductions and references; the answer archives are secondary sources, not official BPSC keys. The checked answers—not archive keys—are used for Q35 (`pretentious`) and Q80 (`preposition`). The source note on every imported record preserves the non-official-key caveat.
+
+The import updates the local seed and coverage snapshot only. Do not consider the shared database or public deployment updated until a separately authorized reseed and release.

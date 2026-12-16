@@ -7,9 +7,9 @@ import {
   fiftiethBcsReviewQuestions,
 } from "../data/seed-50th-bcs-questions.js";
 
-test("the active BCS seed bank has 159 verified questions", () => {
-  assert.equal(seedQuestions.length, 159);
-  assert.equal(new Set(seedQuestions.map((question) => question.id)).size, 159);
+test("the active BCS seed bank has 277 verified questions", () => {
+  assert.equal(seedQuestions.length, 277);
+  assert.equal(new Set(seedQuestions.map((question) => question.id)).size, 277);
 
   for (const question of seedQuestions) {
     assert.equal(question.examTrack, "BCS");
@@ -29,8 +29,33 @@ test("the active BCS seed bank has 159 verified questions", () => {
     }
   }
 
-  assert.equal(seedQuestions.filter((question) => question.verified).length, 159);
+  assert.equal(seedQuestions.filter((question) => question.verified).length, 277);
   assert.equal(seedQuestions.filter((question) => !question.verified).length, 0);
+});
+
+test("the 45th/46th BCS batch retains 118 checked items and applies corrected keys", () => {
+  const questions = seedQuestions.filter(({ id }) => id.startsWith("bcs-45-46-"));
+  const questionsById = new Map(questions.map((question) => [question.id, question]));
+
+  assert.equal(questions.length, 118);
+  assert.deepEqual(
+    questions.map(({ id }) => id),
+    Array.from({ length: 120 }, (_, index) => index + 1)
+      .filter((number) => number !== 78 && number !== 112)
+      .map((number) => `bcs-45-46-${String(number).padStart(3, "0")}`),
+  );
+  assert.equal(questionsById.has("bcs-45-46-078"), false);
+  assert.equal(questionsById.has("bcs-45-46-112"), false);
+
+  const arrogant = questionsById.get("bcs-45-46-035");
+  assert.equal(arrogant.options[arrogant.correctOptionIndex], "pretentious");
+  assert.match(arrogant.sourceNote, /Checked answer D is used instead of the archive key A/);
+
+  const following = questionsById.get("bcs-45-46-080");
+  assert.equal(following.options[following.correctOptionIndex], "preposition");
+  assert.match(following.sourceNote, /Checked answer D is used instead of the archive key C/);
+
+  assert.ok(questions.every(({ sourceNote, verified }) => verified && /not an official BPSC answer key/.test(sourceNote)));
 });
 
 test("the new international-affairs and science questions use confirmed sources and answers", () => {
