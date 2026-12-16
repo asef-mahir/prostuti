@@ -1,6 +1,6 @@
 # BCS preliminary question-bank coverage
 
-Snapshot from the local active seed on 16 December 2026. It now has 277 verified active questions. The shared database and public deployment have not been reseeded or updated for this batch and remain at 159 questions; Q141 and Q150 remain inactive review records, and the 61 originally flagged 50th BCS records are absent.
+Snapshot from the local active seed and shared database on 16 December 2026: both now contain 277 verified active questions. Q141 and Q150 remain inactive review records, and the 61 originally flagged 50th BCS records are absent. The public subject catalog reads from this shared database; the landing-page count update is included in the current follow-up release.
 
 The ten subject names and mark weights follow the [official BPSC BCS examination page](https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf).
 
@@ -39,4 +39,4 @@ Continue adding only small, manually reviewed batches with confirmed answers, co
 
 The supplied [paraphrased question set](data/45th-46th-bcs-verified-questions-source.md) contributes 118 active seed records: 40 Bangla, 29 English, 21 Bangladesh affairs, 19 international affairs, and 9 ethics/governance questions. Its two exclusions (curated items 78 and 112) remain excluded. These are paraphrased reconstructions checked in the supplied document against question reproductions and references; the answer archives are secondary sources, not official BPSC keys. The checked answers—not archive keys—are used for Q35 (`pretentious`) and Q80 (`preposition`). The source note on every imported record preserves the non-official-key caveat.
 
-The import updates the local seed and coverage snapshot only. Do not consider the shared database or public deployment updated until a separately authorized reseed and release.
+After user authorization, only the 118 new question IDs were inserted into shared Supabase (using duplicate-safe create-only insertion); all 118 were verified present and verified. Existing question rows and learner data were not changed. The Vercel subject catalog uses this shared database, and the landing-page disclosure is updated to match.
