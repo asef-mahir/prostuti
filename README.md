@@ -1,40 +1,127 @@
-# PROSTUTI Agent Context Pack v2
+<div align="center">
 
-This pack is aligned with `PROSTUTI_Final_Hackathon_Blueprint_v2.docx`.
+# PROSTUTI
 
-## Install
-Copy the contents of this folder into the root of the PROSTUTI repository. Keep the `phases/` and `.agent/` folders.
+### BCS preparation that makes every answer teach.
 
-## Start a coding session
-1. Open the repository root in OpenCode or Antigravity.
-2. Ask the agent to read `AGENTS.md`, `PROJECT_CONTEXT.md`, `EXECUTION_PLAN.md`, `TASK_BOARD.md`, and `DECISIONS.md`.
-3. Ask it to inspect the repository and Git status.
-4. Run only the next incomplete phase from `TASK_BOARD.md`.
-5. Require tests/checks and an accurate task-board update.
+**Bangla-first · Topic-focused · Built around understanding**
 
-## Source of truth
-This pack supersedes any older context pack. The final stack is Next.js App Router + JavaScript + Prisma + Supabase PostgreSQL + Vercel. Do not mix it with Express, Firestore, Firebase, TypeScript or the previous stack recommendation.
+PROSTUTI is a mobile-friendly preparation platform for Bangladesh Civil Service preliminary candidates. Browse a subject, practise one question at a time, understand the answer after submitting, and save questions to revisit.
 
-## Run the Phase 0 app
+[**Open the public demo**](https://prostuti-alpha.vercel.app) · [**View the AppQuest proposal**](submission/PROSTUTI_AppQuest2_Proposal_18Dec2026.pdf) · [**Read the demo script**](submission/DEMO_SCRIPT.md)
+
+</div>
+
+---
+
+## The learning loop
+
+**Choose a topic → Attempt an MCQ → Submit your answer → Read the explanation → Save it for later**
+
+The answer key stays on the server until the learner submits. Untimed study and the separate timed quiz serve different needs, without forcing every learner into a countdown.
+
+## What learners can do
+
+- **Study by subject and topic** with an untimed, scrollable question flow.
+- **Learn after answering:** correctness, explanation, and available source details are revealed after submission.
+- **Save questions** to a personal collection and practise them again later.
+- **Take a separate 10-question timed quiz** with server-enforced deadlines and scoring.
+- **Review progress** from completed timed quizzes.
+
+## A growing, reviewed question bank
+
+The current active bank contains **277 verified questions across all 10 BCS preliminary subjects**:
+
+| Coverage | Questions |
+|---|---:|
+| Bangladesh affairs | 59 |
+| International affairs and science | 55 |
+| Other seven subjects | 163 |
+| **Total** | **277** |
+
+**277 is today’s reviewed baseline, not a content ceiling.** The relational question model, paginated browse APIs, syllabus-aligned taxonomy, and reviewed seed workflow support continued growth in checked batches without changing the learner’s core experience. New questions become active only after their wording, answer, explanation, and available sources have been reviewed.
+
+## Try the demo
+
+The public Vercel deployment opens on the product landing page. Sign-in is clearly labelled **মক OTP মোড**: it sends no SMS and creates no paid subscription. For the mock flow, use a demo-format Banglalink number beginning with `019` and the on-screen code `123456`.
+
+### AppLink integration status
+
+The server-side AppLink adapter implements the published OTP request and verification contract. A controlled live request through the allowlisted egress path delivered an OTP SMS once. Verification is contract-tested against AppLink’s official local mock; live verification evidence is still being established. The public deployment remains in mock mode.
+
+Live OTP verification activates the AppLink subscription. The configured offer is **1 BDT per day**, shown before the user gives explicit consent. Never use a real number or verify an OTP unless the subscriber understands and accepts those terms.
+
+## How the application is structured
+
+```text
+Browser
+  └── Next.js App Router pages
+        └── authenticated route handlers
+              ├── Prisma → Supabase PostgreSQL
+              └── server-side AppLink adapter
+```
+
+- The browser never receives AppLink credentials, the OTP reference, or answer keys before the allowed reveal.
+- Protected operations derive identity from a verified, HttpOnly session cookie.
+- Quiz deadlines, answer validation, and scores are enforced on the server.
+- Saved questions and attempts are scoped to their owner.
+- AppLink credentials remain server-side; do not put them in `NEXT_PUBLIC_` variables.
+
+## Technology
+
+**Next.js App Router · JavaScript · Prisma · Supabase PostgreSQL · Vercel**
+
+Mock and live OTP modes use the same server-side adapter interface. The Vercel preview stays in labelled mock mode; live AppLink testing is restricted to an allowlisted server path.
+
+## Run locally
 
 Requirements: Node.js 20.12 or newer and npm.
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env` and replace the database URL placeholders using the Supabase dashboard. Keep `.env` private; never paste its values into chat or commit it.
-3. On a new/empty Supabase database, run `npm run db:migrate` to create the initial tables. Do not approve a reset prompt for a database that already contains data.
-4. Run `npm run db:seed` to add the 20 team-verified Bangla BCS questions. It is safe to rerun; it updates the same stable question IDs.
-5. Run `npm run db:check` to test a temporary database write and read. The check deletes its temporary row in the same transaction.
-6. Start the site with `npm run dev`, then open `http://localhost:3000`. Signed-out visitors are redirected to `/login`; the public product overview is at `/about`. Check `http://localhost:3000/api/health` for the health endpoint.
+1. Install dependencies:
 
-The mock OTP adapter is development-only, uses code `123456`, and does not send an SMS. It is not a real Applink integration.
-The login form accepts only a Banglalink number beginning with `019`: local `019XXXXXXXX` or international `+88019XXXXXXXX`. The server enforces this for both mock and live OTP; other operator prefixes are rejected. In live mode, successful OTP verification subscribes the user; signed-in users can manage cancellation from the Subscription page linked in the app header.
+   ```bash
+   npm install
+   ```
 
-The current development login uses a signed, stateless HTTP-only cookie with a seven-day expiry. Logout clears the browser cookie, but individual sessions are not server-revocable before expiry.
+2. Copy `.env.example` to `.env.local`. Configure a development database and a private `SESSION_SECRET` of at least 32 bytes. Keep `.env.local` private and out of Git.
 
-## Phase 1 quiz API
+3. Keep `AUTH_MODE="mock"` for ordinary local development. On a new, empty development database only, run the project migration and seed commands after confirming the database target:
 
-- Open `/` (or `/login`) for the development-only mock OTP flow. Signed-out visitors are redirected to `/login`; it clearly states that no SMS is sent.
-- Open `/quiz` to start a 10-question attempt. `POST /api/quiz/start` requires the signed session cookie and returns only question IDs, prompts, and options.
-- `POST /api/quiz/[id]/submit` accepts `{ "answers": [{ "questionId": "...", "selectedOptionIndex": 0 }] }`. The server checks ownership, answer membership, duplicates, option indexes, and the 150-second deadline plus 10-second grace; unanswered questions count as incorrect. Client-supplied scores are ignored.
-- The quiz page sends selected answers to the server, then navigates to the owner-protected result page. Correct answers and explanations are loaded only for a completed attempt belonging to the signed-in user.
-- The UI shows a 15-second per-question target and a 2:30 total countdown. At the question target it advances with no answer selected; when total time reaches zero it submits the current answers. These client timers are display controls only; the server enforces the real deadline and grace period.
+   ```bash
+   npm run db:migrate
+   npm run db:seed
+   ```
+
+4. Start the application:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000). Signed-out visitors see the landing page; **/login** starts mock OTP sign-in. The public product overview is also available at **/about**.
+
+> **Live mode is not a mock.** `AUTH_MODE="applink"` sends real provider requests. It requires approved credentials, an allowlisted static egress IP, a whitelisted `019` test number, and the subscriber’s informed consent to the displayed charge. Do not use it for routine testing or repeated requests.
+
+## Quality checks
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+## Project guide
+
+- `PROJECT_CONTEXT.md` — product scope and architecture
+- `EXECUTION_PLAN.md` — staged implementation plan
+- `TASK_BOARD.md` — current project and release status
+- `DECISIONS.md` — approved technical/product decisions
+- `QUESTION_BANK_COVERAGE.md` — current subject and topic coverage
+- `CONTENT_BANK_AUDIT.md` — content review notes and limitations
+- `submission/PROSTUTI_AppQuest2_Proposal_18Dec2026.pdf` — current eight-page proposal
+
+## Team
+
+**Team ADALINE · Inter-University · Shahjalal University of Science and Technology**
+
+Muhammad Mahir Asef · Saifuddin Mamon · Sarwer Kamal

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROSTUTI | AppQuest 2.0 Proposal</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    :root {
+      --forest: #0b3f35;
+      --forest-2: #155c4b;
+      --mint: #e8f2ed;
+      --mint-2: #d7e9df;
+      --gold: #d9a944;
+      --gold-pale: #f5ebd2;
+      --ink: #172a26;
+      --muted: #64736e;
+      --paper: #fbfaf6;
+      --line: #d9e1db;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      color: var(--ink);
+      background: #e9ece8;
+      font-family: "Aptos", "Nirmala UI", "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 17mm 17mm;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet:last-child { page-break-after: auto; break-after: auto; }
+    .sheet.dark { background: var(--forest); color: #f8f7ef; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 5mm; border-bottom: 1px solid var(--line);
+      color: var(--forest); font-size: 8pt; letter-spacing: .12em;
+      text-transform: uppercase; font-weight: 700;
+    }
+    .dark .topbar { border-color: rgba(255,255,255,.22); color: #e9e4d4; }
+    .brand { display: flex; align-items: center; gap: 2.5mm; letter-spacing: .16em; }
+    .brandmark {
+      width: 8mm; height: 8mm; display: inline-flex; align-items: center;
+      justify-content: center; border-radius: 50%; background: var(--gold);
+      color: var(--forest); font-size: 12pt; font-weight: 800; letter-spacing: 0;
+    }
+    .folio { color: var(--muted); }
+    .dark .folio { color: rgba(255,255,255,.62); }
+    .eyebrow {
+      margin: 0 0 3mm; color: var(--forest-2); font-size: 8pt;
+      font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .dark .eyebrow { color: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 5mm; color: var(--forest); font-size: 28pt; line-height: 1.08; letter-spacing: -.035em; }
+    .dark h1 { color: #fffdf6; }
+    h2 { margin-bottom: 3mm; color: var(--forest); font-size: 19pt; line-height: 1.12; letter-spacing: -.025em; }
+    h3 { margin-bottom: 2mm; color: var(--forest); font-size: 11pt; line-height: 1.2; }
+    p { margin-bottom: 3mm; font-size: 9.2pt; line-height: 1.48; }
+    .lead { max-width: 165mm; color: #3f514b; font-size: 12pt; line-height: 1.48; }
+    .dark .lead { color: #e5e9df; }
+    .muted { color: var(--muted); }
+    .dark .muted { color: #c3d0c9; }
+    .rule { height: 1px; background: var(--line); margin: 5mm 0; }
+    .dark .rule { background: rgba(255,255,255,.2); }
+    .footer {
+      position: absolute; left: 17mm; right: 17mm; bottom: 8mm;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--line); padding-top: 3mm;
+      color: #7c8983; font-size: 7.2pt; letter-spacing: .04em;
+    }
+    .dark .footer { border-color: rgba(255,255,255,.22); color: #c3d0c9; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+    .card {
+      padding: 4mm; border: 1px solid var(--line); border-radius: 3mm;
+      background: #fff; break-inside: avoid;
+    }
+    .card.tint { background: var(--mint); border-color: var(--mint-2); }
+    .card.gold { background: var(--gold-pale); border-color: #ead9ad; }
+    .card.darkcard { background: #123f35; border-color: rgba(255,255,255,.2); color: #f8f7ef; }
+    .card.darkcard h3 { color: #fff; }
+    .card p:last-child { margin-bottom: 0; }
+    .tag {
+      display: inline-block; padding: 1.5mm 2.5mm; border-radius: 99px;
+      background: var(--mint); color: var(--forest); font-size: 7pt;
+      letter-spacing: .08em; text-transform: uppercase; font-weight: 800;
+    }
+    .metric { padding: 4mm; border-radius: 3mm; background: var(--forest); color: #fff; }
+    .metric strong { display: block; margin-bottom: 1mm; color: var(--gold); font-size: 25pt; line-height: 1; }
+    .metric span { display: block; font-size: 7.5pt; line-height: 1.25; letter-spacing: .07em; text-transform: uppercase; }
+    .list { margin: 0; padding-left: 5mm; }
+    .list li { margin: 0 0 2.1mm; font-size: 8.8pt; line-height: 1.4; }
+    .callout {
+      padding: 4mm 5mm; border-left: 1.4mm solid var(--gold);
+      background: var(--mint); border-radius: 0 2mm 2mm 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .small { font-size: 7.6pt; line-height: 1.4; }
+    .cover-title { margin: 22mm 0 5mm; color: #fffdf6; font-size: 42pt; line-height: .98; letter-spacing: -.05em; }
+    .cover-title span { color: var(--gold); }
+    .cover-sub { max-width: 152mm; font-size: 17pt; line-height: 1.25; color: #e6ede5; }
+    .cover-art {
+      position: absolute; top: 30mm; right: 15mm; width: 48mm; height: 48mm;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 50%;
+      box-shadow: 0 0 0 8mm rgba(255,255,255,.035), 0 0 0 16mm rgba(255,255,255,.025);
+    }
+    .cover-art:before, .cover-art:after { content: ""; position: absolute; background: var(--gold); border-radius: 50%; }
+    .cover-art:before { width: 15mm; height: 15mm; left: 16mm; top: 16mm; }
+    .cover-art:after { width: 4mm; height: 4mm; right: 4mm; top: 6mm; background: #e8f2ed; }
+    .cover-grid { position: absolute; left: 17mm; right: 17mm; bottom: 25mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+    .cover-cell { padding: 3.5mm; border-top: 1px solid rgba(255,255,255,.3); }
+    .cover-cell label { display: block; margin-bottom: 1.5mm; color: var(--gold); font-size: 7pt; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .cover-cell strong { display: block; color: #fff; font-size: 9pt; line-height: 1.35; font-weight: 600; }
+    .cover-kicker { margin-top: 18mm; color: var(--gold); font-size: 9pt; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0; }
+    .stat {
+      padding: 4mm 3mm; border-radius: 3mm; background: var(--mint);
+      text-align: center; border: 1px solid var(--mint-2);
+    }
+    .stat strong { display: block; color: var(--forest); font-size: 21pt; line-height: 1; }
+    .stat span { display: block; margin-top: 2mm; color: var(--muted); font-size: 7pt; line-height: 1.25; text-transform: uppercase; letter-spacing: .06em; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; margin: 5mm 0; align-items: stretch; }
+    .flow-step { position: relative; padding: 4mm 3mm; min-height: 34mm; border: 1px solid var(--line); background: #fff; border-radius: 3mm; }
+    .flow-step .num { display: block; margin-bottom: 3mm; color: var(--gold); font-size: 8pt; font-weight: 900; }
+    .flow-step strong { display: block; color: var(--forest); font-size: 8.5pt; line-height: 1.25; }
+    .flow-step small { display: block; margin-top: 1.5mm; color: var(--muted); font-size: 7pt; line-height: 1.3; }
+    .arrow { position: absolute; right: -3mm; top: 13mm; z-index: 1; color: var(--gold); font-size: 14pt; font-weight: 800; }
+    .flow-step:last-child .arrow { display: none; }
+    .arch { display: grid; grid-template-columns: 1fr 8mm 1.15fr 8mm 1fr; align-items: center; gap: 1mm; margin: 5mm 0; }
+    .arch-box { padding: 5mm 3mm; border-radius: 3mm; text-align: center; background: var(--forest); color: #fff; min-height: 27mm; }
+    .arch-box.light { background: var(--mint); color: var(--forest); border: 1px solid var(--mint-2); }
+    .arch-box strong { display: block; font-size: 9pt; }
+    .arch-box span { display: block; margin-top: 1.5mm; font-size: 7pt; line-height: 1.3; opacity: .82; }
+    .arch-arrow { color: var(--gold); font-size: 16pt; text-align: center; font-weight: 800; }
+    .timeline { display: grid; grid-template-columns: 13mm 1fr; gap: 2mm 4mm; position: relative; }
+    .timeline:before { content: ""; position: absolute; left: 6mm; top: 5mm; bottom: 5mm; width: .5mm; background: var(--mint-2); }
+    .month { z-index: 1; width: 12mm; height: 12mm; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--forest); color: #fff; font-size: 7pt; font-weight: 800; }
+    .milestone { padding: 1mm 0 3mm; }
+    .milestone strong { color: var(--forest); font-size: 8.5pt; }
+    .milestone p { margin: 1mm 0 0; color: var(--muted); font-size: 7.5pt; line-height: 1.3; }
+    .p8-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 8mm 0 6mm; }
+    .p8-step { min-height: 34mm; padding: 4mm; border-radius: 3mm; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+    .p8-step strong { display: block; color: var(--gold); font-size: 10pt; margin-bottom: 2mm; }
+    .p8-step span { color: #e4ebe4; font-size: 8pt; line-height: 1.35; }
+    .question-card { max-width: 150mm; margin: 0 auto; padding: 6mm; border-radius: 4mm; background: #fff; color: var(--ink); box-shadow: 0 8mm 20mm rgba(0,0,0,.16); }
+    .question-card .qtag { color: var(--forest-2); font-size: 7pt; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .question-card h3 { margin: 3mm 0; font-size: 12pt; }
+    .option { display: inline-block; margin: 1mm 1mm 0 0; padding: 2mm 3mm; border: 1px solid var(--line); border-radius: 2mm; font-size: 7.5pt; }
+    .option.selected { color: var(--forest); background: var(--mint); border-color: var(--forest-2); }
+    .reveal { margin-top: 4mm; padding: 3mm; border-radius: 2mm; background: var(--mint); color: var(--forest); font-size: 7.5pt; }
+    .p8-statement { margin-top: 7mm; text-align: center; color: var(--gold); font-size: 10pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .p8-footer-line { margin: 4mm auto 0; max-width: 155mm; text-align: center; color: #e5ebe4; font-size: 9pt; line-height: 1.45; }
+    @media screen {
+      body { padding: 8mm 0; }
+      .sheet { margin: 0 auto 8mm; box-shadow: 0 4mm 15mm rgba(0,0,0,.14); }
+    }
+    @media print {
+      html, body { width: 210mm; background: #fff; }
+      .sheet { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="sheet dark">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span>AppQuest 2.0 · Project proposal</span></div>
+    <div class="cover-art"></div>
+    <p class="cover-kicker">Bangla-first BCS preparation · 18 December 2026</p>
+    <h1 class="cover-title">Learn the answer.<br><span>Understand why.</span></h1>
+    <p class="cover-sub">A focused, trustworthy BCS study experience—one question, one explanation, one step forward.</p>
+    <div class="rule" style="margin-top:9mm"></div>
+    <div class="grid3" style="margin-top:5mm">
+      <div class="metric"><strong>277</strong><span>reviewed active questions</span></div>
+      <div class="metric"><strong>10</strong><span>BCS preliminary subjects</span></div>
+      <div class="metric"><strong>1</strong><span>question at a time</span></div>
+    </div>
+    <div class="cover-grid">
+      <div class="cover-cell"><label>Team</label><strong>Team ADALINE</strong></div>
+      <div class="cover-cell"><label>Track</label><strong>Inter-University</strong></div>
+      <div class="cover-cell"><label>University</label><strong>Shahjalal University of Science and Technology</strong></div>
+      <div class="cover-cell"><label>Members</label><strong>Muhammad Mahir Asef · Saifuddin Mamon · Sarwer Kamal</strong></div>
+    </div>
+    <div class="footer"><span>PROSTUTI · AppQuest 2.0</span><span>01 / 08</span></div>
+  </section>
+
+  <section class="sheet">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span class="folio">01 · EXECUTIVE SUMMARY</span></div>
+    <p class="eyebrow" style="margin-top:11mm">A focused preparation companion</p>
+    <h1>Preparation that makes<br>every answer teach.</h1>
+    <p class="lead">PROSTUTI helps Bangladesh Civil Service preliminary candidates study by subject and topic, check one answer at a time, learn from a clear explanation, and return to questions they saved.</p>
+    <div class="rule"></div>
+    <div class="grid2">
+      <div>
+        <h3>The opportunity</h3>
+        <p>BCS candidates work across a broad syllabus. Mixed quizzes are useful for pace, but they do not always help a learner focus on a topic or understand why an answer is correct.</p>
+        <h3 style="margin-top:5mm">The PROSTUTI approach</h3>
+        <p>Offer an untimed, scrollable study flow alongside a separate timed quiz. Learners commit an answer before seeing correctness and explanation; answer keys stay server-side until that point.</p>
+      </div>
+      <div class="card tint">
+        <span class="tag">The learning loop</span>
+        <div style="margin-top:4mm">
+          <p><strong style="color:var(--forest)">Explore</strong> a syllabus-aligned subject and topic.</p>
+          <p><strong style="color:var(--forest)">Attempt</strong> one MCQ without a countdown.</p>
+          <p><strong style="color:var(--forest)">Understand</strong> after submitting an answer.</p>
+          <p><strong style="color:var(--forest)">Keep</strong> useful questions in a personal saved set.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><strong>277</strong><span>verified active questions today</span></div>
+      <div class="stat"><strong>10</strong><span>preliminary subjects</span></div>
+      <div class="stat"><strong>2</strong><span>distinct practice modes</span></div>
+      <div class="stat"><strong>0</strong><span>answer keys shown before submit</span></div>
+    </div>
+    <div class="callout"><p><strong>Product promise</strong> — the question bank is a growing, reviewed foundation, not a fixed 277-question ceiling. New content can be added in checked batches without changing the learner’s core study flow.</p></div>
+    <div class="footer"><span>TEAM ADALINE · SUST</span><span>02 / 08</span></div>
+  </section>
+
+  <section class="sheet">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span class="folio">02 · PROBLEM &amp; LEARNER</span></div>
+    <p class="eyebrow" style="margin-top:11mm">The learner’s context</p>
+    <h1>Turn practice into<br>understanding.</h1>
+    <p class="lead">BCS preparation is a sustained effort across many subjects. Learners need more than a score: they need focused practice, trustworthy feedback, and a way to revisit useful questions.</p>
+    <div class="grid3" style="margin-top:7mm">
+      <div class="card"><span class="tag">01 · Focus</span><h3 style="margin-top:4mm">Find a useful starting point</h3><p class="muted">A syllabus-aligned subject and topic view helps learners focus their next study session.</p></div>
+      <div class="card"><span class="tag">02 · Feedback</span><h3 style="margin-top:4mm">Know why, not only whether</h3><p class="muted">An explanation after submission turns an answer check into a small learning moment.</p></div>
+      <div class="card"><span class="tag">03 · Continuity</span><h3 style="margin-top:4mm">Return to valuable questions</h3><p class="muted">Personal saved questions make it easy to practise a useful item again.</p></div>
+    </div>
+    <div class="rule" style="margin-top:8mm"></div>
+    <div class="grid2">
+      <div>
+        <h2>Who we serve</h2>
+        <p>Bangladeshi candidates preparing for the BCS preliminary examination, especially mobile-first learners who prefer Bangla-first navigation and short topic-focused practice.</p>
+      </div>
+      <div class="card gold">
+        <h3>What we are not</h3>
+        <p>PROSTUTI is an independent preparation product. It is not an official BPSC service and does not claim exam outcomes, learner traction, or pass-rate improvement.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:6mm"><p><strong>Design principle</strong> — protect the learner’s attempt: do not reveal the answer key before an answer is submitted; show the explanation at the moment it can help.</p></div>
+    <div class="footer"><span>PROSTUTI · BCS PRELIMINARY</span><span>03 / 08</span></div>
+  </section>
+
+  <section class="sheet">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span class="folio">03 · PRODUCT EXPERIENCE</span></div>
+    <p class="eyebrow" style="margin-top:11mm">A deliberate learning loop</p>
+    <h1>Two modes. One clear goal.</h1>
+    <p class="lead">Untimed study supports understanding; the separate timed quiz supports pace. Learners choose when to begin each mode.</p>
+    <div class="flow">
+      <div class="flow-step"><span class="num">01</span><strong>Browse</strong><small>Choose a subject and topic.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">02</span><strong>Attempt</strong><small>Read the MCQ; select an option.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">03</span><strong>Commit</strong><small>Submit before the answer is revealed.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">04</span><strong>Understand</strong><small>See correctness and explanation.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">05</span><strong>Return</strong><small>Bookmark for another session.</small></div>
+    </div>
+    <div class="grid2" style="margin-top:6mm">
+      <div class="card tint">
+        <span class="tag">Study mode · no timer</span>
+        <h3 style="margin-top:4mm">One answer at a time</h3>
+        <ul class="list"><li>Topic-specific, scrollable MCQs</li><li>No answer key in the initial question list</li><li>Explanation and available source after submission</li><li>Per-question bookmark and saved-question practice</li></ul>
+      </div>
+      <div class="card">
+        <span class="tag">Timed mode · 10 questions</span>
+        <h3 style="margin-top:4mm">A separate pace check</h3>
+        <ul class="list"><li>Explicit start; no quiz auto-start after sign-in</li><li>150-second server deadline plus 10-second grace</li><li>Server validates answers and calculates score</li><li>Results and explanations appear after submission</li></ul>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:6mm"><p><strong>Access flow</strong> — public landing → phone OTP sign-in → practice hub → learner-selected study or timed quiz. Signed-out preparation and quiz routes return the learner to sign-in.</p></div>
+    <div class="footer"><span>PROSTUTI · STUDY / SAVE / REVIEW</span><span>04 / 08</span></div>
+  </section>
+
+  <section class="sheet">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span class="folio">04 · IMPLEMENTATION &amp; CONTENT</span></div>
+    <p class="eyebrow" style="margin-top:11mm">One application · server-mediated</p>
+    <h1>Built for trust—and steady growth.</h1>
+    <p class="lead">The browser handles interaction; authenticated Next.js routes validate requests and protect answer keys, user data, and provider credentials.</p>
+    <div class="arch">
+      <div class="arch-box light"><strong>Browser</strong><span>Next.js App Router<br>learner experience</span></div><div class="arch-arrow">›</div>
+      <div class="arch-box"><strong>Next.js server</strong><span>session · validation<br>service adapters</span></div><div class="arch-arrow">›</div>
+      <div class="arch-box light"><strong>Prisma + PostgreSQL</strong><span>users · questions<br>attempts · bookmarks</span></div>
+    </div>
+    <div class="card" style="margin-bottom:5mm"><span class="tag">Provider boundary</span><p style="margin-top:3mm;margin-bottom:0"><strong style="color:var(--forest)">AppLink adapter</strong> runs server-side only. Live credentials and request references stay off the browser. Mock and live behavior share the same route interface.</p></div>
+    <div class="grid2">
+      <div>
+        <h3>Current reviewed bank</h3>
+        <div class="stat-row" style="grid-template-columns:1fr 1fr;margin:3mm 0">
+          <div class="stat"><strong>277</strong><span>active verified questions</span></div>
+          <div class="stat"><strong>10</strong><span>BCS subjects</span></div>
+        </div>
+        <p class="small">Coverage today: 59 Bangladesh-affairs questions; 55 international-affairs and science; 163 across the remaining subjects.</p>
+      </div>
+      <div class="card tint">
+        <h3>Growth path</h3>
+        <p>The current 277 is a reviewed baseline, not a hard cap. The relational question model, paginated browse APIs, syllabus taxonomy, and seed workflow support continued additions in verified batches without changing the learner flow.</p>
+        <p class="small">As volume and traffic grow, query performance and operating capacity will be measured and tuned. No untested throughput claim is made.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:4mm"><p><strong>Quality gate</strong> — review wording, answer key, explanation, and available source before a question is active. Unreviewed items are kept out of learner-facing practice.</p></div>
+    <div class="footer"><span>NEXT.JS · JAVASCRIPT · PRISMA · SUPABASE · VERCEL</span><span>05 / 08</span></div>
+  </section>
+
+  <section class="sheet">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span class="folio">05 · APPLINK INTEGRATION</span></div>
+    <p class="eyebrow" style="margin-top:11mm">OTP · Subscription · Consent</p>
+    <h1>A server-side integration,<br>with clear user consent.</h1>
+    <p class="lead">The AppLink adapter follows the published request/verify contract. Phone entry, challenge references, and credentials remain within the server-mediated flow.</p>
+    <div class="flow" style="grid-template-columns:repeat(4,1fr)">
+      <div class="flow-step"><span class="num">01</span><strong>Disclose</strong><small>Show the price and frequency; collect explicit consent.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">02</span><strong>Request</strong><small>Server requests OTP for an approved Banglalink number.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">03</span><strong>Verify</strong><small>Server verifies the subscriber-entered OTP.</small><span class="arrow">›</span></div>
+      <div class="flow-step"><span class="num">04</span><strong>Activate</strong><small>AppLink reports subscription status; app issues its own session.</small></div>
+    </div>
+    <div class="grid2" style="margin-top:5mm">
+      <div class="card tint">
+        <span class="tag">Live test evidence</span>
+        <h3 style="margin-top:4mm">OTP request delivery confirmed</h3>
+        <p>One controlled request from the allowlisted static-egress path delivered an OTP SMS to the approved test handset.</p>
+        <p class="small">The OTP verification adapter is implemented and contract-tested against the official local mock. The live evidence in this proposal is limited to the OTP request and SMS delivery.</p>
+      </div>
+      <div class="card gold">
+        <span class="tag">Subscriber protection</span>
+        <h3 style="margin-top:4mm">Consent before activation</h3>
+        <p>The configured live offer is 1 BDT per day. Verification activates the subscription, so the price and frequency are shown before the unticked consent checkbox.</p>
+        <p class="small">No subscription was activated and no charge was made during the recorded live request test.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:5mm"><p><strong>Deployment boundary</strong> — the public Vercel experience is clearly labelled mock OTP and sends no SMS. The local live test uses the allowlisted egress route. Mock behavior is not presented as a live AppLink result.</p></div>
+    <div class="footer"><span>LIVE REQUEST EVIDENCE · MOCK PUBLIC DEMO</span><span>06 / 08</span></div>
+  </section>
+
+  <section class="sheet">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span class="folio">06 · SIX-MONTH PLAN</span></div>
+    <p class="eyebrow" style="margin-top:11mm">A measured path from MVP to pilot</p>
+    <h1>Grow content. Learn from use.</h1>
+    <div class="grid2" style="margin-top:5mm">
+      <div>
+        <div class="timeline">
+          <div class="month">M1</div><div class="milestone"><strong>Prepare a small learner pilot</strong><p>Confirm onboarding, capture feedback on clarity and topic discovery, establish baseline completion measures.</p></div>
+          <div class="month">M2</div><div class="milestone"><strong>Improve the study loop</strong><p>Review learner friction; refine question explanations, mobile navigation, and saved-question reuse.</p></div>
+          <div class="month">M3</div><div class="milestone"><strong>Expand verified coverage</strong><p>Add source-checked BCS batches through the existing review and release workflow.</p></div>
+          <div class="month">M4</div><div class="milestone"><strong>Evaluate repeat practice</strong><p>Measure return sessions, answer checks, and topic coverage; use findings to prioritize the next batch.</p></div>
+          <div class="month">M5</div><div class="milestone"><strong>Review sustainable access</strong><p>Only after provider approval, evaluate a transparent optional AppLink subscription with clear opt-in and cancellation.</p></div>
+          <div class="month">M6</div><div class="milestone"><strong>Decide the next release</strong><p>Review quality, retention, operating costs, and support capacity before expanding scope.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="card tint">
+          <span class="tag">Proposed revenue model</span>
+          <h3 style="margin-top:4mm">Transparent, opt-in access</h3>
+          <p>Keep the public mock demo free. A future live tier may use the configured 1 BDT/day AppLink subscription only after production approval, exact terms disclosure, and explicit subscriber consent.</p>
+          <p class="small">No active revenue, conversion, or product-market-fit claim is made.</p>
+        </div>
+        <div class="card" style="margin-top:4mm">
+          <span class="tag">Promotion plan</span>
+          <h3 style="margin-top:4mm">Reach focused BCS communities</h3>
+          <ul class="list"><li>Invite a small SUST learner cohort and university career/study groups to test topic practice.</li><li>Share short Bangla explainers and topic coverage previews in relevant BCS communities.</li><li>Use learner feedback and verified coverage updates—not unsupported outcome claims—to build trust.</li></ul>
+        </div>
+        <div class="card gold" style="margin-top:4mm">
+          <h3>Measures to establish</h3>
+          <p class="small">Study completion · repeat sessions · answer-check use · bookmark reuse · topic coverage · opt-in and cancellation outcomes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>PROPOSED ROADMAP · SUBJECT TO PILOT EVIDENCE</span><span>07 / 08</span></div>
+  </section>
+
+  <section class="sheet dark">
+    <div class="topbar"><div class="brand"><span class="brandmark">প</span><span>PROSTUTI</span></div><span>07 · THE BLANK PAGE CHALLENGE</span></div>
+    <p class="eyebrow" style="margin-top:12mm">Our distinctive idea</p>
+    <h1 style="font-size:34pt">Every answer<br>earns its reveal.</h1>
+    <p class="lead" style="max-width:165mm">PROSTUTI is built around a simple promise: the learner thinks first. The answer key stays hidden until the learner commits—then a clear explanation and available source turn that moment into understanding.</p>
+    <div class="p8-flow">
+      <div class="p8-step"><strong>01 · THINK</strong><span>Read one topic-focused question without answer-key hints.</span></div>
+      <div class="p8-step"><strong>02 · COMMIT</strong><span>Choose and submit an answer; the server validates it.</span></div>
+      <div class="p8-step"><strong>03 · UNDERSTAND</strong><span>Reveal correctness, explanation, and source after submission.</span></div>
+      <div class="p8-step"><strong>04 · RETURN</strong><span>Save a useful question and practise it again later.</span></div>
+    </div>
+    <div class="question-card">
+      <span class="qtag">A PROSTUTI study moment · Bangladesh affairs</span>
+      <h3>One question. One considered answer.</h3>
+      <span class="option">ক · Review a topic</span><span class="option selected">খ · Submit a choice</span><span class="option">গ · See answer later</span>
+      <div class="reveal"><strong>After submission</strong> · show the correct option, a concise explanation, and source details where available.</div>
+    </div>
+    <p class="p8-statement">Trust is part of the learning interface.</p>
+    <p class="p8-footer-line">A reviewed question bank with visible coverage, server-protected answer keys, personal saved questions, and room to grow through human-checked batches.</p>
+    <p class="p8-footer-line" style="margin-top:5mm;font-size:8pt;color:#c9d8d0">Public demo: prostuti-alpha.vercel.app &nbsp;·&nbsp; Source: github.com/asef-mahir/prostuti</p>
+    <div class="footer"><span>277 VERIFIED QUESTIONS · GROWING BY REVIEWED BATCHES</span><span>08 / 08</span></div>
+  </section>
+</body>
+</html>
