@@ -137,8 +137,17 @@ Update this file after every coding session. Mark only work that is actually com
 - [x] Run checks: 71/71 tests pass, lint clean, production build succeeds; mock-mode smoke 9/9; live-mode page rendering 4/4 with no live AppLink calls; sign-out button click verified in headless Chrome; 320px/375px responsive checks 6/6 with no overflow
 - [x] Push the login-first flow (`d55bcfd`) and verify the Vercel deployment: production smoke 9/9 (signed-out `/` → `/login` 307, `/about`, mock OTP request/verify with existing synthetic number `01912345678`, signed-in hub with mode badge and sign-out, signed-in `/login` → `/`, quiz start card, logout API); no live AppLink calls
 
-## Current handoff status — 17 Dec 2026
-Dated update 17 Dec 2026: the login-first demo entry is pushed as `d55bcfd` and live on Vercel, verified with 9/9 production checks. Signed-out `/` redirects to `/login`; a valid session shows the practice hub with a mode badge and sign-out; the public marketing landing is at `/about`; the quiz page's sign-in copy is mode-aware. Live AppLink OTP remains blocked by `E1303`, and the public deployment remains on labelled mock mode. `submission/DEMO_SCRIPT.md` now starts at login and includes honest live/mock demo guidance.
+### Live AppLink static-IP unblock — 18 Dec 2026
+- [x] Set up temporary AWS EC2 `prostuti-egress-proxy` (`ap-south-1`, `t3.micro`) with Elastic IP `16.4.125.82` and Squid listening only on EC2 localhost `127.0.0.1:3128`
+- [x] Fix SSH access: set security-group inbound SSH (22) to the demo network's rotating egress range `45.118.68.0/29`; no other ports opened
+- [x] Verify proxy egress from the laptop through an SSH tunnel: `curl -x http://127.0.0.1:3128 https://ifconfig.me/ip` and Node `fetch` with `NODE_USE_ENV_PROXY=1` both returned `16.4.125.82`
+- [x] Build and start local production server with `AUTH_MODE=applink` + proxy env; `/login` renders AppLink OTP copy and BDT price, not mock mode; no AppLink call made
+- [x] Request AppLink allowlist confirmation for `16.4.125.82` (email sent; pending reply)
+- [ ] Confirm AppLink allowlist for `16.4.125.82`, then run one controlled live OTP request with an approved real `019` number and explicit verify/charge approval
+- [ ] Record checked evidence and update demo script/task board after result; clean up EC2/Elastic IP when finished
+
+## Current handoff status — 18 Dec 2026
+Dated update 18 Dec 2026: the login-first demo entry remains live on Vercel in labelled mock mode (`d55bcfd`), verified 9/9. A temporary static-IP egress path is ready for live AppLink verification: AWS Elastic IP `16.4.125.82` running Squid on EC2 localhost, reached through an SSH tunnel, with proxy egress confirmed from both curl and Node fetch. Local live-mode `/login` rendering was verified with no live AppLink call. AppLink has been emailed to allowlist `16.4.125.82`; no reply yet. The background tunnel/local server are currently stopped and will be restarted for the controlled test. The previous 17 Dec status below remains otherwise accurate.
 
 Phases 0–2 and Phase 6 Milestones 0–4 are complete. The local seed and shared database now have 277 verified active questions, including 118 paraphrased 45th/46th BCS items; the 61 flagged 50th BCS questions remain absent, and Q141/Q150 remain inactive. Only the 118 new rows were inserted; existing question and learner rows were untouched. Vercel serves the login-first flow: signed-out visitors to `/` are redirected to `/login`, the public marketing landing is at `/about`, and a valid session renders the practice-choice hub after OTP. A fresh document request after OTP ensures the home page sees the newly issued cookie. The catalog remains protected and requires sign-in; an anonymous browser receives the expected 401.
 
@@ -148,7 +157,7 @@ Phase 4 SMS is deferred/dropped for this delivery: its prerequisite (stable real
 
 Phase 5: Vercel deployment, deployed mock flow, responsive checks, and current public repo/deployed URL accessibility are verified. An eight-page English proposal PDF and truthful demo script are prepared under `submission/`. The video has not been recorded; the team must capture it. The listed 30 Nov 2026 submission deadline has passed; actual submission status is unknown, so do not claim it was submitted.
 
-Next smallest task: the team records the two-minute demo using the updated `submission/DEMO_SCRIPT.md` against https://prostuti-alpha.vercel.app (labelled mock mode). Live AppLink OTP remains parked until source-IP allowlist confirmation and explicit user approval.
+Next smallest task: wait for AppLink's allowlist confirmation for `16.4.125.82`, restart the SSH tunnel and local live server, then run one controlled live OTP request with an approved real `019` number (explicit approval before verify, since verify activates the 1 BDT/day subscription). If AppLink stays unconfirmed, record the two-minute demo using `submission/DEMO_SCRIPT.md` against the Vercel mock deployment. Terminate EC2 and release the Elastic IP after the live test/demo is finished.
 
 ## Existing MVP and AppLink implementation status
 Phase 0, Phase 1 and Phase 2 are complete. Phase 2 includes a session-scoped progress API, aggregate accuracy, a new-user empty state, and a two-user isolation check. AppLink has confirmed that this provisioning accepts Banglalink numbers beginning `019` only; the UI and server now reject other operator prefixes, and normalize local `019XXXXXXXX` / international `+88019XXXXXXXX` forms. The quiz UI advances unanswered questions at 15 seconds and auto-submits at 2:30; server scoring and the 10-second grace remain authoritative.

@@ -34,8 +34,14 @@
 ### If a live allowlist is confirmed before the meeting
 
 - Get explicit team approval first: each real OTP verify can activate and charge the configured subscription. Confirm the price and frequency shown on the login screen match the portal exactly, and confirm the demo number is whitelisted.
-- From the demo machine, confirm its outbound IP is in the portal’s Allowed Host Address(es). Use `npm run build` and `npm start` locally in `AUTH_MODE=applink`; the `next dev` login reload loop was previously unstable.
-- Run one controlled flow: root → login shows **AppLink OTP** and the unticked consent box → request OTP → real SMS code → verify → practice hub → subscription page showing active status.
+- The temporary live path uses a static-IP egress proxy: EC2 `prostuti-egress-proxy` in `ap-south-1` has Elastic IP **`16.4.125.82`** and Squid listening only on EC2 localhost `127.0.0.1:3128`. The laptop reaches it through an SSH tunnel (`-L 3128:127.0.0.1:3128`); the instance's SSH security group allows `45.118.68.0/29` because the demo network's public egress rotates inside that range.
+- Confirm AppLink has allowlisted **`16.4.125.82`**. From the laptop, verify proxy egress before touching the app:
+  ```powershell
+  curl.exe -x http://127.0.0.1:3128 https://ifconfig.me/ip
+  ```
+  It must print `16.4.125.82`.
+- Use `npm run build` and `npm start` locally with `AUTH_MODE=applink`, `NODE_USE_ENV_PROXY=1`, `HTTPS_PROXY=http://127.0.0.1:3128`, and `NO_PROXY=localhost,127.0.0.1`; the `next dev` login reload loop was previously unstable. The proxy is only for local live verification — Vercel stays on labelled mock mode.
+- Run one controlled flow: root → login shows **AppLink OTP** (not **মক OTP মোড**) and the unticked consent box → request OTP → real SMS code → verify → practice hub → subscription page showing active status. If verify succeeds, confirm with AppLink whether to cancel the 1 BDT/day subscription afterward via the subscription page.
 - If AppLink returns `E1303`, stop immediately. Record only the status code and ask AppLink support for the observed source IP. Do not repeat live attempts or retry with fresh requests until the allowlist is confirmed.
 
 ### If live OTP is still blocked
