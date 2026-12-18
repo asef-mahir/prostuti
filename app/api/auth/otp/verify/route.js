@@ -11,7 +11,7 @@ import {
   canUseService,
   normalizeSubscriptionStatus,
 } from "../../../../../lib/applink/subscription.js";
-import { isSixDigitCode, mockAuthIsAvailable, normalizePhoneE164, readJsonObject } from "../../../../../lib/auth/validation.js";
+import { isOtpCode, mockAuthIsAvailable, normalizePhoneE164, readJsonObject } from "../../../../../lib/auth/validation.js";
 import { prisma } from "../../../../../lib/prisma.js";
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -54,9 +54,9 @@ export async function POST(request) {
 
   const body = await readJsonObject(request);
   const phoneE164 = normalizePhoneE164(body?.phoneE164);
-  if (!phoneE164 || !isSixDigitCode(body?.code)) {
+  if (!phoneE164 || !isOtpCode(body?.code)) {
     return Response.json(
-      { error: "A valid phone number and six-digit code are required." },
+      { error: "A valid phone number and numeric OTP are required." },
       { status: 400, headers: NO_STORE },
     );
   }

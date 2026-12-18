@@ -235,16 +235,14 @@ export default function LoginClient({ mode = "mock", terms = null }) {
                 ডেমো OTP লিখুন: <strong>{developmentCode}</strong>
               </div>
             )}
-            <label htmlFor="otp">৬ সংখ্যার কোড</label>
+            <label htmlFor="otp">OTP কোড</label>
             <input
               id="otp"
               name="code"
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
-              pattern="[0-9]{6}"
-              maxLength={6}
-              placeholder="••••••"
+              placeholder="OTP"
               value={code}
               onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
               required

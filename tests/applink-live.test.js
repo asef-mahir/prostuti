@@ -60,7 +60,7 @@ before(async () => {
       }
 
       if (request.url === "/otp/verify") {
-        if (body.referenceNo !== "REF123" || body.otp !== "123456") {
+        if (body.referenceNo !== "REF123" || !["123456", "01234"].includes(body.otp)) {
           response.end(JSON.stringify({ statusCode: "E1850", statusDetail: "Invalid OTP." }));
           return;
         }
@@ -175,6 +175,18 @@ test("live OTP verify accepts the correct code", async () => {
   assert.equal(result.verified, true);
   assert.equal(result.subscriptionStatus, "REGISTERED");
   assert.equal(result.subscriberId, "tel:8801900000000");
+});
+
+test("live OTP verify accepts a five-digit code and preserves its leading zero", async () => {
+  const adapter = createLiveApplinkOtpAdapter();
+  const result = await adapter.verifyOtp({
+    phoneE164: "+8801900000000",
+    code: "01234",
+    referenceNo: "REF123",
+  });
+
+  assert.equal(result.verified, true);
+  assert.equal(result.subscriptionStatus, "REGISTERED");
 });
 
 test("subscription unregister sends the exact opaque id and string action 0", async () => {

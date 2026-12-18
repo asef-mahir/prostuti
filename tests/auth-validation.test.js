@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { normalizePhoneE164 } from "../lib/auth/validation.js";
+import { isOtpCode, normalizePhoneE164 } from "../lib/auth/validation.js";
+
+test("OTP validation accepts digit codes without assuming a fixed length", () => {
+  assert.equal(isOtpCode("12345"), true);
+  assert.equal(isOtpCode("123456"), true);
+  assert.equal(isOtpCode("123456789012345"), true);
+  assert.equal(isOtpCode(""), false);
+  assert.equal(isOtpCode("12A45"), false);
+  assert.equal(isOtpCode(12345), false);
+});
 
 test("Banglalink local numbers beginning 019 normalize to E.164", () => {
   assert.equal(normalizePhoneE164("01912345678"), "+8801912345678");
