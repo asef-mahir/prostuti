@@ -129,7 +129,7 @@ export default function LoginClient({ mode = "mock", terms = null }) {
 
   return (
     <main className={styles.page}>
-      <Link className={styles.backLink} href="/about">
+      <Link className={styles.backLink} href="/">
         ← PROSTUTI সম্পর্কে জানুন
       </Link>
 

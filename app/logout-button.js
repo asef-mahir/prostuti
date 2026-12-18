@@ -18,7 +18,7 @@ export default function LogoutButton() {
       }
 
       // Full reload so a cached signed-in page is not shown after logout.
-      window.location.replace("/login");
+      window.location.replace("/");
     } catch (logoutError) {
       setError(logoutError.message || "সাইন আউট করা যায়নি। আবার চেষ্টা করুন।");
       setBusy(false);

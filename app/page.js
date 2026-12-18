@@ -1,14 +1,14 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getAuthMode } from "../lib/applink/index.js";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "../lib/auth/session.js";
 import LogoutButton from "./logout-button.js";
+import LandingPage from "./landing-page.js";
 import styles from "./page.module.css";
 
 export const metadata = {
-  title: "হোম — PROSTUTI",
-  description: "আপনার BCS প্রস্তুতির অনুশীলন বেছে নিন।",
+  title: "PROSTUTI — BCS প্রস্তুতি",
+  description: "বিষয় ও টপিক ধরে যাচাইকৃত BCS MCQ অনুশীলন, ব্যাখ্যা, বুকমার্ক ও সময়বদ্ধ কুইজ।",
 };
 
 const homeActions = [
@@ -103,7 +103,7 @@ export default async function Home() {
   const cookieStore = await cookies();
 
   if (!readSessionUserId(cookieStore)) {
-    redirect("/login");
+    return <LandingPage />;
   }
 
   const mode = getAuthMode() === "applink" ? "applink" : "mock";
